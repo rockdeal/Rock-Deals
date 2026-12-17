@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { useScrollLock } from '../hooks/useScrollLock';
 import { 
   ArrowLeft, 
   Search, 
@@ -58,8 +59,19 @@ export const NewLaunchesView: React.FC<NewLaunchesViewProps> = ({
   const [sortBy, setSortBy] = useState<'newest' | 'price-asc' | 'price-desc' | 'roi'>('newest');
   
   const [selectedProject, setSelectedProject] = useState<NewLaunchProject | null>(null);
+  useScrollLock(!!selectedProject);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const [isFullscreenLightbox, setIsFullscreenLightbox] = useState(false);
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (isFullscreenLightbox) setIsFullscreenLightbox(false);
+      else setSelectedProject(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [selectedProject, isFullscreenLightbox]);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const modalScrollRef = useRef<HTMLDivElement>(null);
 
@@ -521,14 +533,14 @@ export const NewLaunchesView: React.FC<NewLaunchesViewProps> = ({
           const safeActiveIndex = activeGalleryIndex < safeGallery.length ? activeGalleryIndex : 0;
 
           return (
-            <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 md:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto">
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 md:p-6 bg-black/80 backdrop-blur-sm overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch]">
               <motion.div
                 ref={modalScrollRef}
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
                 transition={{ duration: 0.25 }}
-                className="bg-white w-full max-w-5xl max-h-[92vh] overflow-y-auto shadow-2xl border border-white/20 relative flex flex-col scroll-smooth"
+                className="bg-white w-full max-w-5xl max-h-[92dvh] overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] shadow-2xl border border-white/20 relative flex flex-col scroll-smooth"
               >
                 {/* Sticky Modal Header */}
                 <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md px-4 sm:px-6 py-3.5 border-b border-gray-100 flex items-center justify-between">
@@ -934,7 +946,7 @@ export const NewLaunchesView: React.FC<NewLaunchesViewProps> = ({
       {/* Fullscreen High-Resolution Lightbox Viewer */}
       <AnimatePresence>
         {isFullscreenLightbox && selectedProject && (
-          <div className="fixed inset-0 z-[150] bg-black/95 flex flex-col justify-between p-4 sm:p-8 backdrop-blur-xl select-none">
+          <div role="dialog" aria-modal="true" aria-label="Photo gallery" className="fixed inset-0 z-[150] h-[100dvh] max-h-[100dvh] overflow-hidden overscroll-contain bg-black/95 flex flex-col justify-between p-4 sm:p-8 backdrop-blur-xl select-none">
             {/* Lightbox Header */}
             <div className="flex items-center justify-between text-white border-b border-white/10 pb-4">
               <div>

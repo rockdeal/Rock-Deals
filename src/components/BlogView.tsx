@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { useScrollLock } from '../hooks/useScrollLock';
 import { 
   Calendar, 
   Clock, 
@@ -164,6 +165,13 @@ export default function BlogView({ onBack, onEnquire, initialPostId }: { onBack:
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  useScrollLock(!!selectedPost);
+  useEffect(() => {
+    if (!selectedPost) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSelectedPost(null); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [selectedPost]);
   const [emailSubscribed, setEmailSubscribed] = useState(false);
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [likes, setLikes] = useState<Record<number, number>>({ 1: 42, 2: 28, 3: 19, 4: 15, 5: 31 });
@@ -665,14 +673,15 @@ export default function BlogView({ onBack, onEnquire, initialPostId }: { onBack:
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-dark/80 backdrop-blur-md z-[500] flex items-center justify-center p-4 md:p-6 lg:p-12 overflow-y-auto"
+            role="dialog" aria-modal="true" aria-label="Article" onClick={() => setSelectedPost(null)}
+            className="fixed inset-0 bg-dark/80 backdrop-blur-md z-[500] flex items-center justify-center p-4 md:p-6 lg:p-12 overflow-y-auto overscroll-contain"
           >
             <motion.div 
               initial={{ opacity: 0, y: 50, scale: 0.95 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 50, scale: 0.95 }}
               transition={{ type: 'spring', damping: 25, stiffness: 180 }}
-              className="bg-white max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-none relative shadow-2xl"
+              className="bg-white max-w-4xl w-full max-h-[90dvh] overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] rounded-none relative shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Banner Image */}

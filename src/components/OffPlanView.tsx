@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { useScrollLock } from '../hooks/useScrollLock';
 import { 
   ArrowLeft, 
   Search, 
@@ -48,8 +49,19 @@ export const OffPlanView: React.FC<OffPlanViewProps> = ({
   const [selectedPriceRange, setSelectedPriceRange] = useState<string>('All');
   const [selectedHandover, setSelectedHandover] = useState<string>('All');
   const [selectedProject, setSelectedProject] = useState<OffPlanProject | null>(null);
+  useScrollLock(!!selectedProject);
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
   const [isFullscreenLightbox, setIsFullscreenLightbox] = useState(false);
+  useEffect(() => {
+    if (!selectedProject) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (isFullscreenLightbox) setIsFullscreenLightbox(false);
+      else setSelectedProject(null);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [selectedProject, isFullscreenLightbox]);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const modalContainerRef = useRef<HTMLDivElement>(null);
 
@@ -447,7 +459,7 @@ export const OffPlanView: React.FC<OffPlanViewProps> = ({
           return (
             <div 
               ref={modalContainerRef}
-              className="fixed inset-0 z-[120] overflow-y-auto bg-black/80 backdrop-blur-md flex items-start justify-center p-0 md:p-6 lg:p-12 scroll-smooth"
+              className="fixed inset-0 z-[120] overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] bg-black/80 backdrop-blur-md flex items-start justify-center p-0 md:p-6 lg:p-12 scroll-smooth"
             >
               <motion.div
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -842,7 +854,7 @@ export const OffPlanView: React.FC<OffPlanViewProps> = ({
       {/* Fullscreen High-Resolution Lightbox Viewer */}
       <AnimatePresence>
         {isFullscreenLightbox && selectedProject && (
-          <div className="fixed inset-0 z-[150] bg-black/95 flex flex-col justify-between p-4 sm:p-8 backdrop-blur-xl select-none">
+          <div role="dialog" aria-modal="true" aria-label="Photo gallery" className="fixed inset-0 z-[150] h-[100dvh] max-h-[100dvh] overflow-hidden overscroll-contain bg-black/95 flex flex-col justify-between p-4 sm:p-8 backdrop-blur-xl select-none">
             {/* Lightbox Header */}
             <div className="flex items-center justify-between text-white border-b border-white/10 pb-4">
               <div>

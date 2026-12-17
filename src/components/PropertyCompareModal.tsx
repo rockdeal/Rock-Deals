@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useScrollLock } from '../hooks/useScrollLock';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   X, 
@@ -61,6 +62,14 @@ export const PropertyCompareModal: React.FC<PropertyCompareModalProps> = ({
   onClear,
   onEnquire,
 }) => {
+  useScrollLock(isOpen);
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   // Find lowest price and highest ROI among compared properties for smart badges
@@ -92,13 +101,14 @@ export const PropertyCompareModal: React.FC<PropertyCompareModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[200] overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6">
+      <div role="dialog" aria-modal="true" aria-label="Compare properties" onClick={onClose} className="fixed inset-0 z-[200] overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 md:p-6">
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 20 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="bg-white w-full max-w-6xl max-h-[92vh] flex flex-col shadow-2xl border border-gray-100 overflow-hidden relative"
+          onClick={(e) => e.stopPropagation()}
+          className="bg-white w-full max-w-6xl max-h-[92dvh] flex flex-col shadow-2xl border border-gray-100 overflow-hidden relative"
         >
           {/* Top Porsche Red accent bar */}
           <div className="h-1 bg-porsche-red w-full shrink-0" />
@@ -148,7 +158,7 @@ export const PropertyCompareModal: React.FC<PropertyCompareModalProps> = ({
           </div>
 
           {/* Comparison Table / Matrix Body */}
-          <div className="flex-1 overflow-x-auto overflow-y-auto p-4 sm:p-8">
+          <div className="flex-1 min-h-0 overflow-x-auto overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] p-4 sm:p-8">
             {properties.length === 0 ? (
               <div className="py-20 text-center max-w-md mx-auto">
                 <Layers className="w-12 h-12 text-dark/20 mx-auto mb-4" />
