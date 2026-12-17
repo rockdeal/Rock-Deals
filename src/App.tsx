@@ -2783,12 +2783,20 @@ export default function App() {
     if (isDismissed !== 'true' && view !== 'blog' && view !== 'off-plan' && view !== 'new-launches') {
       const timer = setTimeout(() => {
         setShowNewsPopup(true);
-      }, 12000);
+      }, 25000);
       return () => clearTimeout(timer);
     } else {
       setShowNewsPopup(false);
     }
   }, [view]);
+
+  // Market Note hides while the visitor scrolls — never covers content mid-read
+  useEffect(() => {
+    if (!showNewsPopup) return;
+    const onScroll = () => setShowNewsPopup(false);
+    window.addEventListener('scroll', onScroll, { passive: true, once: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [showNewsPopup]);
 
   // Search Bar State
   const [searchTab, setSearchTab] = useState('RENT');
@@ -3125,7 +3133,7 @@ Furnish: ${searchFurnishStatus}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="w-full max-w-4xl bg-black/35 backdrop-blur-3xl border border-white/15 rounded-2xl p-3 sm:p-4 md:p-5 shadow-[0_10px_50px_rgba(0,0,0,0.6)] relative z-10 group"
+            className="w-full max-w-6xl bg-black/35 backdrop-blur-3xl border border-white/15 rounded-2xl p-3 sm:p-4 md:p-5 shadow-[0_10px_50px_rgba(0,0,0,0.6)] relative z-10 group"
           >
             {/* Animated Border Glow */}
             <div className="absolute inset-0 bg-gradient-to-r from-porsche-red/10 via-transparent to-porsche-red/10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none rounded-2xl"></div>
@@ -3166,7 +3174,7 @@ Furnish: ${searchFurnishStatus}
             {/* Inputs Grid - Uniform height and clear inputs */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-2 sm:gap-2 relative z-10">
               {/* Location Input */}
-              <div className="relative lg:col-span-3">
+              <div className="relative lg:col-span-2">
                 <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-porsche-red pointer-events-none" />
                 <input 
                   type="text"
@@ -3293,12 +3301,12 @@ Furnish: ${searchFurnishStatus}
               </div>
 
               {/* Furnish Status Dropdown */}
-              <div className="relative lg:col-span-1">
+              <div className="relative lg:col-span-2">
                 <button 
                   onClick={() => setActivePopover(activePopover === 'furnish' ? null : 'furnish')}
                   className="w-full h-11 sm:h-12 bg-white/10 border border-white/15 rounded-xl px-3.5 text-white text-[13px] sm:text-sm font-technical tracking-wider flex items-center justify-between hover:bg-white/15 transition-all whitespace-nowrap overflow-hidden"
                 >
-                  <span className="truncate">{searchFurnishStatus === 'Furnish Status' ? 'Furnish' : searchFurnishStatus}</span>
+                  <span className="truncate">{searchFurnishStatus}</span>
                   <ChevronDown className={`w-3.5 h-3.5 text-white/40 transition-transform shrink-0 ml-1.5 ${activePopover === 'furnish' ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence>
@@ -4016,7 +4024,7 @@ Furnish: ${searchFurnishStatus}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-24 sm:bottom-6 right-3 sm:right-6 z-[140] w-[calc(100vw-24px)] max-w-[340px] sm:w-[360px] bg-[#092634]/92 backdrop-blur-xl text-white p-5 border border-white/15 shadow-[0_24px_60px_rgba(4,20,31,0.45)] rounded-[1.6rem] overflow-hidden group cursor-pointer"
+            className="fixed bottom-24 sm:bottom-6 right-3 sm:right-6 z-[140] w-[calc(100vw-24px)] max-w-[320px] sm:w-[330px] bg-[#092634]/92 backdrop-blur-xl text-white p-4 border border-white/15 shadow-[0_24px_60px_rgba(4,20,31,0.45)] rounded-[1.6rem] overflow-hidden group cursor-pointer"
             onClick={() => {
               setSelectedBlogId(BLOG_POSTS[0].id);
               setView('blog');
