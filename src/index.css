@@ -13,7 +13,7 @@
   --color-porsche-red: #D5001C;
   --color-ink: #111111;
   --color-dark: #0A0A0A;
-  --color-off-white: #F7F7F5;
+  --color-off-white: #F5F5F4;
   --color-panel: #F0F0EE;
   --color-hairline: #E2E2E0;
   --color-soft-grey: #6B6B6B;
@@ -50,9 +50,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 152px;
+    scroll-padding-top: 184px;
     -webkit-tap-highlight-color: transparent;
   }
+  h1, h2, h3, h4 { word-spacing: 0.14em; }
+  section[id], footer[id] { scroll-margin-top: 184px; }
   body {
     @apply bg-white text-dark font-sans antialiased selection:bg-porsche-red selection:text-white overflow-x-hidden;
   }
