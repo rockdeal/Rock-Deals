@@ -1,6 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ArrowRight, Compass } from 'lucide-react';
+import { ArrowRight, Compass, Minus, Plus, RotateCcw } from 'lucide-react';
 import { DUBAI_MAP_POSTER } from '../assets/dubaiMap';
 
 /* Zone data — carried over unchanged from the existing Zone Explorer.
@@ -114,16 +114,213 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
     [filterMode],
   );
 
-  /* gentle pan/zoom toward the selected pin */
-  const cam = reduce
-    ? { scale: 1, x: '0%', y: '0%' }
-    : {
-        scale: 1.14,
-        x: `${Math.max(-7, Math.min(7, (50 - active.pin.x) * 0.16))}%`,
-        y: `${Math.max(-6, Math.min(6, (50 - active.pin.y) * 0.14))}%`,
-      };
 
-  const select = (id: string) => setActiveId(id);
+  /* ---- pan / zoom camera ---- */
+  type Cam = { scale: number; x: number; y: number };
+  const MIN_SCALE = 1;
+  const MAX_SCALE = 3.5;
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const [cam, setCam] = useState<Cam>({ scale: 1, x: 0, y: 0 });
+  const camRef = useRef(cam);
+  const [grabbing, setGrabbing] = useState(false);
+  const [interacted, setInteracted] = useState(false);
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const gesture = useRef<{ mode: 'pan' | 'pinch' | null; startX: number; startY: number; startCam: Cam; moved: number; pinchDist: number; pinchMid: { x: number; y: number } }>(
+    { mode: null, startX: 0, startY: 0, startCam: { scale: 1, x: 0, y: 0 }, moved: 0, pinchDist: 0, pinchMid: { x: 0, y: 0 } },
+  );
+  const velocity = useRef({ x: 0, y: 0, t: 0, lastX: 0, lastY: 0 });
+  const dragGuardUntil = useRef(0);
+  const animRef = useRef<number>(0);
+  const lastTap = useRef(0);
+
+  const applyCam = useCallback((next: Cam) => {
+    const el = viewportRef.current;
+    const w = el?.clientWidth ?? 0;
+    const h = el?.clientHeight ?? 0;
+    const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, next.scale));
+    const clamped: Cam = {
+      scale,
+      x: w ? Math.min(0, Math.max(w * (1 - scale), next.x)) : next.x,
+      y: h ? Math.min(0, Math.max(h * (1 - scale), next.y)) : next.y,
+    };
+    camRef.current = clamped;
+    setCam(clamped);
+    return clamped;
+  }, []);
+
+  const animateCam = useCallback((target: Cam, duration = 850) => {
+    cancelAnimationFrame(animRef.current);
+    if (reduce || duration <= 0) { applyCam(target); return; }
+    const from = { ...camRef.current };
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const e = 1 - Math.pow(1 - t, 4); /* easeOutQuart ~ Porsche curve */
+      applyCam({
+        scale: from.scale + (target.scale - from.scale) * e,
+        x: from.x + (target.x - from.x) * e,
+        y: from.y + (target.y - from.y) * e,
+      });
+      if (t < 1) animRef.current = requestAnimationFrame(tick);
+    };
+    animRef.current = requestAnimationFrame(tick);
+  }, [applyCam, reduce]);
+
+  const zoomAt = useCallback((cx: number, cy: number, factor: number, animate = false) => {
+    const cur = camRef.current;
+    const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, cur.scale * factor));
+    const ratio = scale / cur.scale;
+    const target: Cam = { scale, x: cx - (cx - cur.x) * ratio, y: cy - (cy - cur.y) * ratio };
+    if (animate) animateCam(target, 550); else applyCam(target);
+  }, [animateCam, applyCam]);
+
+  const glideToZone = useCallback((zone: Zone) => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const w = el.clientWidth; const h = el.clientHeight;
+    const scale = Math.max(camRef.current.scale, 1.55);
+    animateCam({
+      scale,
+      x: w / 2 - (zone.pin.x / 100) * w * scale,
+      y: h / 2 - (zone.pin.y / 100) * h * scale,
+    });
+  }, [animateCam]);
+
+  const select = useCallback((id: string, glide = true) => {
+    setActiveId(id);
+    const zone = ZONES.find((z) => z.id === id);
+    if (zone && glide) glideToZone(zone);
+  }, [glideToZone]);
+
+  const resetView = useCallback(() => animateCam({ scale: 1, x: 0, y: 0 }, 700), [animateCam]);
+
+  /* wheel zoom toward cursor (non-passive so page doesn't scroll) */
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      cancelAnimationFrame(animRef.current);
+      setInteracted(true);
+      const rect = el.getBoundingClientRect();
+      zoomAt(e.clientX - rect.left, e.clientY - rect.top, Math.exp(-e.deltaY * 0.0016));
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [zoomAt]);
+
+  useEffect(() => () => cancelAnimationFrame(animRef.current), []);
+
+  const localPoint = (e: React.PointerEvent) => {
+    const rect = viewportRef.current!.getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest('[data-map-control]')) return;
+    cancelAnimationFrame(animRef.current);
+    viewportRef.current?.setPointerCapture(e.pointerId);
+    pointers.current.set(e.pointerId, localPoint(e));
+    const pts = [...pointers.current.values()];
+    if (pts.length === 2) {
+      gesture.current = {
+        mode: 'pinch', startX: 0, startY: 0, startCam: { ...camRef.current }, moved: 10,
+        pinchDist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+        pinchMid: { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 },
+      };
+    } else {
+      const pt = localPoint(e);
+      gesture.current = { mode: 'pan', startX: pt.x, startY: pt.y, startCam: { ...camRef.current }, moved: 0, pinchDist: 0, pinchMid: pt };
+      velocity.current = { x: 0, y: 0, t: performance.now(), lastX: pt.x, lastY: pt.y };
+    }
+    setGrabbing(true);
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!pointers.current.has(e.pointerId)) return;
+    const pt = localPoint(e);
+    pointers.current.set(e.pointerId, pt);
+    const g = gesture.current;
+    if (g.mode === 'pinch' && pointers.current.size === 2) {
+      const pts = [...pointers.current.values()];
+      const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+      const mid = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
+      if (g.pinchDist > 0) {
+        const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, g.startCam.scale * (dist / g.pinchDist)));
+        const ratio = scale / g.startCam.scale;
+        applyCam({
+          scale,
+          x: mid.x - (g.pinchMid.x - g.startCam.x) * ratio,
+          y: mid.y - (g.pinchMid.y - g.startCam.y) * ratio,
+        });
+      }
+      setInteracted(true);
+      return;
+    }
+    if (g.mode === 'pan') {
+      const dx = pt.x - g.startX; const dy = pt.y - g.startY;
+      g.moved = Math.max(g.moved, Math.hypot(dx, dy));
+      if (g.moved > 4) setInteracted(true);
+      const now = performance.now();
+      const dt = Math.max(1, now - velocity.current.t);
+      velocity.current = {
+        x: ((pt.x - velocity.current.lastX) / dt) * 16,
+        y: ((pt.y - velocity.current.lastY) / dt) * 16,
+        t: now, lastX: pt.x, lastY: pt.y,
+      };
+      applyCam({ scale: g.startCam.scale, x: g.startCam.x + dx, y: g.startCam.y + dy });
+    }
+  };
+
+  const endPointer = (e: React.PointerEvent) => {
+    const wasPinch = gesture.current.mode === 'pinch';
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size === 1) {
+      /* pinch -> pan transition without jump */
+      const pt = [...pointers.current.values()][0];
+      gesture.current = { mode: 'pan', startX: pt.x, startY: pt.y, startCam: { ...camRef.current }, moved: 10, pinchDist: 0, pinchMid: pt };
+      return;
+    }
+    if (pointers.current.size > 0) return;
+    setGrabbing(false);
+    const g = gesture.current;
+    gesture.current.mode = null;
+    if (g.moved > 6 || wasPinch) dragGuardUntil.current = performance.now() + 250;
+    /* double-tap zoom / reset */
+    if (g.moved <= 6 && e.type === 'pointerup') {
+      const now = performance.now();
+      if (now - lastTap.current < 320) {
+        const pt = localPoint(e);
+        if (camRef.current.scale > 1.6) resetView(); else zoomAt(pt.x, pt.y, 1.9, true);
+        dragGuardUntil.current = now + 350;
+        lastTap.current = 0;
+        return;
+      }
+      lastTap.current = now;
+    }
+    /* inertia */
+    if (!reduce && g.mode === 'pan' && g.moved > 6) {
+      let vx = velocity.current.x; let vy = velocity.current.y;
+      const step = () => {
+        vx *= 0.94; vy *= 0.94;
+        if (Math.hypot(vx, vy) < 0.4) return;
+        const before = { ...camRef.current };
+        const after = applyCam({ scale: before.scale, x: before.x + vx, y: before.y + vy });
+        if (after.x === before.x) vx = 0;
+        if (after.y === before.y) vy = 0;
+        animRef.current = requestAnimationFrame(step);
+      };
+      animRef.current = requestAnimationFrame(step);
+    }
+  };
+
+  const onMapKeyDown = (e: React.KeyboardEvent) => {
+    const el = viewportRef.current; if (!el) return;
+    const cx = el.clientWidth / 2; const cy = el.clientHeight / 2;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomAt(cx, cy, 1.35, true); }
+    else if (e.key === '-') { e.preventDefault(); zoomAt(cx, cy, 1 / 1.35, true); }
+    else if (e.key === '0') { e.preventDefault(); resetView(); }
+  };
 
   return (
     <div className="space-y-6">
@@ -194,10 +391,21 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
           transition={{ duration: 0.9, ease: EASE }}
           className="relative mx-auto aspect-[857/1200] w-full max-w-[540px] overflow-hidden rounded-3xl border border-[#092634]/12 bg-white shadow-[0_30px_80px_rgba(9,38,52,0.16)] lg:col-span-5"
         >
-          <motion.div
-            className="absolute inset-0"
-            animate={cam}
-            transition={{ duration: reduce ? 0 : 0.85, ease: EASE }}
+          <div
+            ref={viewportRef}
+            role="application"
+            aria-label="Dubai investment map. Drag to explore, pinch or scroll to zoom."
+            tabIndex={0}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={endPointer}
+            onPointerCancel={endPointer}
+            onKeyDown={onMapKeyDown}
+            className={`absolute inset-0 touch-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff6e42] ${grabbing ? 'cursor-grabbing' : 'cursor-grab'}`}
+          >
+          <div
+            className="absolute inset-0 will-change-transform"
+            style={{ transform: `translate3d(${cam.x}px, ${cam.y}px, 0) scale(${cam.scale})`, transformOrigin: '0 0' }}
           >
             <img
               src={DUBAI_MAP_POSTER}
@@ -214,7 +422,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
               return (
                 <button
                   key={zone.id}
-                  onClick={() => select(zone.id)}
+                  onClick={() => { if (performance.now() < dragGuardUntil.current) return; select(zone.id); }}
                   onMouseEnter={() => setHoverId(zone.id)}
                   onMouseLeave={() => setHoverId(null)}
                   onFocus={() => setHoverId(zone.id)}
@@ -232,6 +440,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
                     />
                   )}
                   <span
+                    style={{ transform: `scale(${1 / Math.sqrt(cam.scale)})` }}
                     className={`relative flex items-center gap-2 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-500 group-focus-visible:ring-2 group-focus-visible:ring-[#ff6e42] sm:px-3.5 sm:py-2 sm:text-[11px] ${
                       zone.side === 'left' ? 'flex-row-reverse' : ''
                     } ${
@@ -249,7 +458,20 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
                 </button>
               );
             })}
-          </motion.div>
+          </div>
+          </div>
+
+          {/* zoom controls */}
+          <div data-map-control className="absolute bottom-24 right-4 z-30 flex flex-col overflow-hidden rounded-2xl border border-white/40 bg-white/60 shadow-lg backdrop-blur-md">
+            <button type="button" data-map-control aria-label="Zoom in" onClick={() => { const el = viewportRef.current; if (el) zoomAt(el.clientWidth / 2, el.clientHeight / 2, 1.45, true); }} className="flex h-10 w-10 items-center justify-center text-[#092634] transition hover:bg-white/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff6e42]"><Plus className="h-4 w-4" aria-hidden="true" /></button>
+            <button type="button" data-map-control aria-label="Zoom out" onClick={() => { const el = viewportRef.current; if (el) zoomAt(el.clientWidth / 2, el.clientHeight / 2, 1 / 1.45, true); }} className="flex h-10 w-10 items-center justify-center border-t border-[#092634]/10 text-[#092634] transition hover:bg-white/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff6e42]"><Minus className="h-4 w-4" aria-hidden="true" /></button>
+            <button type="button" data-map-control aria-label="Reset map view" onClick={resetView} className="flex h-10 w-10 items-center justify-center border-t border-[#092634]/10 text-[#092634] transition hover:bg-white/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ff6e42]"><RotateCcw className="h-4 w-4" aria-hidden="true" /></button>
+          </div>
+
+          {/* hint */}
+          <div aria-hidden="true" className={`pointer-events-none absolute left-1/2 top-4 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/40 bg-[#092634]/75 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white shadow-lg backdrop-blur-md transition-opacity duration-700 ${interacted ? 'opacity-0' : 'opacity-100'}`}>
+            Drag to explore · Pinch to zoom
+          </div>
 
           {/* compass */}
           <div className="absolute right-4 top-4 z-30 flex flex-col items-center gap-1 rounded-2xl border border-white/40 bg-white/55 px-2.5 py-2 text-[#092634] backdrop-blur-md">
