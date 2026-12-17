@@ -8,6 +8,8 @@ import { DUBAI_MAP_POSTER } from '../assets/dubaiMap';
 type Zone = {
   id: string;
   name: string;
+  /** short pin label so pills never clip or collide */
+  short: string;
   tagline: string;
   areas: string[];
   yield: string;
@@ -24,74 +26,74 @@ type Zone = {
 
 const ZONES: Zone[] = [
   {
-    id: 'palm-jumeirah', name: 'Palm Jumeirah', tagline: 'Iconic Waterfront Living',
+    id: 'palm-jumeirah', name: 'Palm Jumeirah', short: 'Palm', tagline: 'Iconic Waterfront Living',
     areas: ['The Fronds', 'The Crescent', 'Golden Mile', 'Atlantis', 'Palm Tower'],
     yield: '7.2%', pricePerSqft: '3,200 AED',
     description: 'Iconic waterfront living. Ultra-luxury villas and branded residences on the Arabian Gulf. Scarcity is the thesis; the supply cannot be repeated.',
-    pin: { x: 66, y: 26 }, side: 'left', lat: '25.1124° N', lng: '55.1390° E', waterfront: true,
+    pin: { x: 69, y: 25.5 }, side: 'left', lat: '25.1124° N', lng: '55.1390° E', waterfront: true,
   },
   {
-    id: 'marina', name: 'Dubai Marina', tagline: 'Riviera High-Rise Living',
+    id: 'marina', name: 'Dubai Marina', short: 'Marina', tagline: 'Riviera High-Rise Living',
     areas: ['Dubai Marina Promenade', 'JBR Beach', 'Bluewaters Island', 'Marsa Dubai'],
     yield: '7.8%', pricePerSqft: '2,100 AED',
     description: 'A vibrant waterfront community known for its high-rise towers, luxury yachts, and a bustling promenade with world-class dining and high rental demand.',
-    pin: { x: 73, y: 35 }, side: 'right', lat: '25.0805° N', lng: '55.1403° E', waterfront: true,
+    pin: { x: 75.5, y: 33 }, side: 'right', lat: '25.0805° N', lng: '55.1403° E', waterfront: true,
   },
   {
-    id: 'downtown', name: 'Downtown Dubai', tagline: 'The Center of Now',
+    id: 'downtown', name: 'Downtown Dubai', short: 'Downtown', tagline: 'The Center of Now',
     areas: ['Burj Khalifa', 'Dubai Mall', 'Opera District', 'Old Town', 'The Address'],
     yield: '6.5%', pricePerSqft: '2,800 AED',
     description: 'The prestigious epicenter of Dubai, home to the Burj Khalifa and Dubai Mall. Offers premium urban living with iconic skyline views and unmatched global prestige.',
-    pin: { x: 83, y: 42 }, side: 'left', lat: '25.1951° N', lng: '55.2796° E', waterfront: false,
+    pin: { x: 88, y: 38.5 }, side: 'left', lat: '25.1951° N', lng: '55.2796° E', waterfront: false,
   },
   {
-    id: 'business-bay', name: 'Business Bay', tagline: 'Metropolitan Canal Enclave',
+    id: 'business-bay', name: 'Business Bay', short: 'Business Bay', tagline: 'Metropolitan Canal Enclave',
     areas: ['Executive Towers', 'Bay Square', 'Marasi Drive', 'Canal Front Residences'],
     yield: '7.4%', pricePerSqft: '1,850 AED',
     description: "Dubai's central commercial and luxury residential artery running alongside the Dubai Water Canal, bordering Downtown with exceptional capital growth.",
-    pin: { x: 84, y: 48 }, side: 'left', lat: '25.1880° N', lng: '55.2630° E', waterfront: true,
+    pin: { x: 85.5, y: 45 }, side: 'left', lat: '25.1880° N', lng: '55.2630° E', waterfront: true,
   },
   {
-    id: 'creek-harbour', name: 'Creek Harbour', tagline: 'Future Waterfront Masterpiece',
+    id: 'creek-harbour', name: 'Creek Harbour', short: 'Creek Harbour', tagline: 'Future Waterfront Masterpiece',
     areas: ['Creek Island', 'The Island District', 'Creek Beach', 'Address Grand'],
     yield: '8.1%', pricePerSqft: '1,950 AED',
     description: 'A forward-looking waterfront master development by Emaar, offering modern luxury residences overlooking the Ras Al Khor sanctuary and Dubai skyline.',
-    pin: { x: 93, y: 31 }, side: 'left', lat: '25.2050° N', lng: '55.3470° E', waterfront: true,
+    pin: { x: 92, y: 25 }, side: 'left', lat: '25.2050° N', lng: '55.3470° E', waterfront: true,
   },
   {
-    id: 'hills-estate', name: 'Dubai Hills Estate', tagline: 'Green Heart of Dubai',
+    id: 'hills-estate', name: 'Dubai Hills Estate', short: 'Dubai Hills', tagline: 'Green Heart of Dubai',
     areas: ['Sidra Villas', 'Maple', 'Park Heights', 'Golf Grove', 'Park Point'],
     yield: '6.8%', pricePerSqft: '1,650 AED',
     description: 'A master-planned family golf community centered around an 18-hole championship course, Dubai Hills Mall, and vast rolling green parks.',
-    pin: { x: 76, y: 55 }, side: 'left', lat: '25.1100° N', lng: '55.2400° E', waterfront: false,
+    pin: { x: 79, y: 52 }, side: 'left', lat: '25.1100° N', lng: '55.2400° E', waterfront: false,
   },
   {
-    id: 'arabian-ranches', name: 'Arabian Ranches', tagline: 'Premier Desert Oasis',
+    id: 'arabian-ranches', name: 'Arabian Ranches', short: 'Ranches', tagline: 'Premier Desert Oasis',
     areas: ['Ranches 1', 'Ranches 2', 'Ranches 3', 'Polo Club'],
     yield: '6.2%', pricePerSqft: '1,450 AED',
     description: "Dubai's benchmark gated villa community offering spacious family villas, world-class polo club, golf facilities, and tranquil suburban security.",
-    pin: { x: 64, y: 64 }, side: 'right', lat: '25.0550° N', lng: '55.2700° E', waterfront: false,
+    pin: { x: 68, y: 62 }, side: 'right', lat: '25.0550° N', lng: '55.2700° E', waterfront: false,
   },
   {
-    id: 'jumeirah-beach', name: 'Jumeirah Beach', tagline: 'Exclusive Coastal Strip',
+    id: 'jumeirah-beach', name: 'Jumeirah Beach', short: 'Jumeirah Beach', tagline: 'Exclusive Coastal Strip',
     areas: ['La Mer', 'Pearl Jumeirah', 'Jumeirah Bay Island', 'Kite Beach'],
     yield: '7.0%', pricePerSqft: '2,400 AED',
     description: 'Prestigious low-rise coastal strip featuring private mansions, five-star resorts, and ultra-prime waterfront branded residences.',
-    pin: { x: 57, y: 41 }, side: 'left', lat: '25.2200° N', lng: '55.2600° E', waterfront: true,
+    pin: { x: 81, y: 30.5 }, side: 'left', lat: '25.2200° N', lng: '55.2600° E', waterfront: true,
   },
   {
-    id: 'bur-dubai', name: 'Bur Dubai', tagline: 'Heritage & Trade Corridor',
+    id: 'bur-dubai', name: 'Bur Dubai', short: 'Bur Dubai', tagline: 'Heritage & Trade Corridor',
     areas: ['Al Mankhool', 'Al Karama', 'Oud Metha', 'Al Fahidi'],
     yield: '7.9%', pricePerSqft: '1,250 AED',
     description: 'A historic district known for diplomatic missions, cultural landmarks, high rental occupancy, and traditional trading proximity.',
-    pin: { x: 89, y: 23 }, side: 'left', lat: '25.2630° N', lng: '55.2970° E', waterfront: false,
+    pin: { x: 89, y: 15.5 }, side: 'left', lat: '25.2630° N', lng: '55.2970° E', waterfront: false,
   },
   {
-    id: 'deira', name: 'Deira & Waterfront', tagline: 'Historic Commercial Gateway',
+    id: 'deira', name: 'Deira & Waterfront', short: 'Deira', tagline: 'Historic Commercial Gateway',
     areas: ['Dubai Islands', 'Gold Souk District', 'Al Rigga', 'Deira Corniche'],
     yield: '8.5%', pricePerSqft: '1,100 AED',
     description: "Dubai's historic trading capital with new master developments at Dubai Islands, yielding some of the highest gross rental returns across the city.",
-    pin: { x: 95, y: 15 }, side: 'left', lat: '25.2700° N', lng: '55.3200° E', waterfront: true,
+    pin: { x: 94, y: 9 }, side: 'left', lat: '25.2700° N', lng: '55.3200° E', waterfront: true,
   },
 ];
 
@@ -356,7 +358,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
       </div>
 
       {/* chips */}
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-none sm:mx-0 sm:px-0" role="group" aria-label="Select area">
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 lg:flex-wrap lg:overflow-visible" role="group" aria-label="Select area">
         {ZONES.map((zone) => {
           const isActive = zone.id === activeId;
           return (
@@ -440,7 +442,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
                     />
                   )}
                   <span
-                    style={{ transform: `scale(${1 / Math.sqrt(cam.scale)})` }}
+                    style={{ transform: `translateX(${zone.side === 'left' ? -86 : -14}%) scale(${1 / Math.sqrt(cam.scale)})` }}
                     className={`relative flex items-center gap-2 whitespace-nowrap rounded-full border px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-500 group-focus-visible:ring-2 group-focus-visible:ring-[#ff6e42] sm:px-3.5 sm:py-2 sm:text-[11px] ${
                       zone.side === 'left' ? 'flex-row-reverse' : ''
                     } ${
@@ -452,7 +454,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
                     }`}
                   >
                     <span className={`h-2 w-2 shrink-0 rounded-full ${isActive ? 'bg-white' : 'bg-[#ff6e42]'}`} />
-                    <span className={isActive ? '' : 'hidden sm:inline'}>{zone.name}</span>
+                    <span className={isActive ? '' : 'hidden sm:inline'}>{zone.short}</span>
                     <span className={`hidden font-mono text-[9px] sm:inline ${isActive ? 'text-white/90' : 'text-emerald-300'}`}>{zone.yield}</span>
                   </span>
                 </button>
@@ -480,7 +482,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
           </div>
 
           {/* legend */}
-          <div className="absolute bottom-4 left-4 z-30 rounded-2xl border border-white/40 bg-[#092634]/80 px-4 py-3 text-white shadow-xl backdrop-blur-md">
+          <div className="absolute left-4 top-16 z-30 rounded-2xl border border-white/25 bg-[#092634]/80 px-4 py-3 text-white shadow-xl backdrop-blur-md">
             <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#ff6e42]" /> Dubai — Investment Map
             </p>
@@ -488,10 +490,6 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
               <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-[#ff6e42]" /> Zone</span>
               <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-[#d5001c]" /> Active zone</span>
             </p>
-            <div className="mt-2.5 flex items-center gap-2" aria-hidden="true">
-              <span className="h-1 w-10 bg-white/80" /><span className="h-1 w-10 bg-white/35" />
-              <span className="font-mono text-[9px] text-white/55">25.2048° N, 55.2708° E</span>
-            </div>
           </div>
 
           <div className="absolute bottom-4 right-4 z-30 hidden rounded-full border border-white/40 bg-white/55 px-3 py-1.5 font-mono text-[9px] tracking-widest text-[#092634]/70 backdrop-blur-md sm:block" aria-live="polite">
