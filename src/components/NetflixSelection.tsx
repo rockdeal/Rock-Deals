@@ -8,7 +8,7 @@ import type { PropertyItem } from './PropertyCompareModal';
 
 /**
  * The Selection v2 — light, quiet, Porsche-grade.
- * One focal element per viewport. Cream canvas, navy ink, one orange accent.
+ * One focal element per viewport. Off-white canvas, black ink, one brand-red accent.
  * Fan = 5 featured. Three rows below; every property appears exactly once
  * in this section (featured excluded from rows, each row assigned by priority).
  * Explore opens a glass detail sheet in Rock Deals style.
@@ -62,8 +62,8 @@ const Tag: React.FC<{ children: React.ReactNode; light?: boolean }> = ({ childre
   <span
     className={`inline-flex items-center rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] ${
       light
-        ? 'bg-white/85 text-[#092634] backdrop-blur-md'
-        : 'bg-[#092634]/[0.06] text-[#092634]/70'
+        ? 'bg-white/85 text-[#111111] backdrop-blur-md'
+        : 'bg-[#111111]/[0.06] text-[#111111]/70'
     }`}
   >
     {children}
@@ -78,16 +78,16 @@ const ExploreButton: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className={`group inline-flex min-h-[46px] items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-sm font-semibold tracking-wide transition-all duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42] focus-visible:ring-offset-2 active:scale-[0.98] ${
+    className={`group inline-flex min-h-[46px] items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-sm font-semibold tracking-wide transition-all duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C] focus-visible:ring-offset-2 active:scale-[0.98] ${
       solid
-        ? 'bg-[#092634] text-white shadow-[0_16px_36px_rgba(9,38,52,0.28)] hover:shadow-[0_20px_44px_rgba(9,38,52,0.34)]'
-        : 'border border-[#092634]/20 bg-white/70 text-[#092634] backdrop-blur-md hover:border-[#092634]/50'
+        ? 'bg-[#111111] text-white shadow-[0_16px_36px_rgba(17,17,17,0.28)] hover:shadow-[0_20px_44px_rgba(17,17,17,0.34)]'
+        : 'border border-[#111111]/20 bg-white/70 text-[#111111] backdrop-blur-md hover:border-[#111111]/50'
     }`}
   >
     {label}
     <span
       className={`flex h-8 w-8 items-center justify-center rounded-full transition-transform duration-500 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0.5 ${
-        solid ? 'bg-[#ff6e42] text-white' : 'bg-[#092634] text-white'
+        solid ? 'bg-[#D5001C] text-white' : 'bg-[#111111] text-white'
       }`}
     >
       <ArrowRight className="h-4 w-4" />
@@ -136,7 +136,7 @@ const FanStage: React.FC<{
       onBlur={() => setPaused(false)}
     >
       <div
-        className="relative mx-auto h-[440px] max-w-6xl rounded-[2rem] [perspective:1600px] touch-pan-y select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42] sm:h-[520px] lg:h-[580px]"
+        className="relative mx-auto h-[440px] max-w-6xl rounded-[2rem] [perspective:1600px] touch-pan-y select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C] sm:h-[520px] lg:h-[580px]"
         role="region"
         aria-roledescription="carousel"
         aria-label="Featured properties"
@@ -155,7 +155,7 @@ const FanStage: React.FC<{
         }}
       >
         {/* soft ground shadow / light pool */}
-        <div className="pointer-events-none absolute left-1/2 top-[86%] h-24 w-[70%] -translate-x-1/2 rounded-[100%] bg-[#092634]/15 blur-3xl" />
+        <div className="pointer-events-none absolute left-1/2 top-[86%] h-24 w-[70%] -translate-x-1/2 rounded-[100%] bg-[#111111]/15 blur-3xl" />
         {items.map((p, i) => {
           const d = offsetOf(i);
           const abs = Math.abs(d);
@@ -165,7 +165,7 @@ const FanStage: React.FC<{
             <motion.article
               key={p.id}
               aria-hidden={!isActive}
-              className="absolute left-1/2 top-1/2 aspect-[4/5] w-[80vw] max-w-[350px] overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_70px_rgba(9,38,52,0.22)] ring-1 ring-[#092634]/10 will-change-transform sm:max-w-[410px] lg:max-w-[450px]"
+              className="absolute left-1/2 top-1/2 aspect-[4/5] w-[80vw] max-w-[350px] overflow-hidden rounded-[1.75rem] bg-white shadow-[0_30px_70px_rgba(17,17,17,0.22)] ring-1 ring-[#111111]/10 will-change-transform sm:max-w-[410px] lg:max-w-[450px]"
               initial={false}
               animate={{
                 x: `calc(-50% + ${d * 64}%)`,
@@ -188,24 +188,24 @@ const FanStage: React.FC<{
                 draggable={false}
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#04141f]/55 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/55 via-transparent to-transparent" />
               <div className="absolute left-5 top-5">
                 <Tag light>{tagFor(p)}</Tag>
               </div>
               {/* Side cards: image + tag only. Centre card: glass caption. */}
               {isActive && (
-                <div className="absolute inset-x-4 bottom-4 rounded-3xl border border-white/35 bg-white/75 p-5 shadow-[0_18px_44px_rgba(4,20,31,0.28)] backdrop-blur-xl sm:inset-x-5 sm:bottom-5 sm:p-6">
-                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.28em] text-[#092634]/55">
-                    <MapPin className="h-3.5 w-3.5 text-[#ff6e42]" /> {p.location}
+                <div className="absolute inset-x-4 bottom-4 rounded-3xl border border-white/35 bg-white/75 p-5 shadow-[0_18px_44px_rgba(10,10,10,0.28)] backdrop-blur-xl sm:inset-x-5 sm:bottom-5 sm:p-6">
+                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.28em] text-[#111111]/55">
+                    <MapPin className="h-3.5 w-3.5 text-[#D5001C]" /> {p.location}
                   </p>
-                  <h3 className="mt-2 font-display text-[1.65rem] font-semibold leading-[1.08] tracking-tight text-[#092634] sm:text-3xl">
+                  <h3 className="mt-2 font-display text-[1.65rem] font-semibold leading-[1.08] tracking-tight text-[#111111] sm:text-3xl">
                     {shortName(p.title)}
                   </h3>
                   <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                    <span className="whitespace-nowrap font-display text-xl font-semibold tracking-tight text-[#092634]">
+                    <span className="whitespace-nowrap font-display text-xl font-semibold tracking-tight text-[#111111]">
                       {shortPrice(p.price)}
                     </span>
-                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#092634]/55">
+                    <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#111111]/55">
                       {p.bedrooms} · {p.builtUpArea}
                     </span>
                   </div>
@@ -225,7 +225,7 @@ const FanStage: React.FC<{
             exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.55, ease: EASE }}
           >
-            <p className="text-[15px] font-light leading-relaxed text-[#092634]/70 sm:text-base">
+            <p className="text-[15px] font-light leading-relaxed text-[#111111]/70 sm:text-base">
               {active.developer}. {active.paymentPlan}. Handover {active.handover}.
             </p>
             <div className="mt-5">
@@ -239,7 +239,7 @@ const FanStage: React.FC<{
             type="button"
             aria-label="Previous property"
             onClick={() => go(-1)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#092634]/15 bg-white/70 text-[#092634] backdrop-blur-md transition-all duration-500 hover:border-[#092634]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#111111]/15 bg-white/70 text-[#111111] backdrop-blur-md transition-all duration-500 hover:border-[#111111]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -251,11 +251,11 @@ const FanStage: React.FC<{
                 aria-current={i === index || undefined}
                 aria-label={shortName(p.title)}
                 onClick={() => setIndex(i)}
-                className="flex h-11 items-center justify-center rounded-full px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42]"
+                className="flex h-11 items-center justify-center rounded-full px-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
               >
                 <span
                   className={`h-1.5 rounded-full transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] ${
-                    i === index ? 'w-10 bg-[#ff6e42]' : 'w-3 bg-[#092634]/20 hover:bg-[#092634]/40'
+                    i === index ? 'w-10 bg-[#D5001C]' : 'w-3 bg-[#111111]/20 hover:bg-[#111111]/40'
                   }`}
                 />
               </button>
@@ -265,7 +265,7 @@ const FanStage: React.FC<{
             type="button"
             aria-label="Next property"
             onClick={() => go(1)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#092634]/15 bg-white/70 text-[#092634] backdrop-blur-md transition-all duration-500 hover:border-[#092634]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#111111]/15 bg-white/70 text-[#111111] backdrop-blur-md transition-all duration-500 hover:border-[#111111]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -305,21 +305,21 @@ const PropertyRow: React.FC<{
     >
       <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-6 px-5 sm:px-10 lg:px-16">
         <div>
-          <h3 className="font-display text-[1.7rem] font-semibold leading-none tracking-tight text-[#092634] sm:text-4xl">
+          <h3 className="font-display text-[1.7rem] font-semibold leading-none tracking-tight text-[#111111] sm:text-4xl">
             {title}
           </h3>
-          <p className="mt-2.5 text-sm font-light text-[#092634]/60">{statement}</p>
+          <p className="mt-2.5 text-sm font-light text-[#111111]/60">{statement}</p>
         </div>
         <div className="hidden shrink-0 gap-2 sm:flex">
           <button
             type="button" aria-label={`Scroll ${title} back`} onClick={() => scrollBy(-1)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#092634]/15 bg-white/70 text-[#092634] backdrop-blur-md transition-all duration-500 hover:border-[#092634]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#111111]/15 bg-white/70 text-[#111111] backdrop-blur-md transition-all duration-500 hover:border-[#111111]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
           <button
             type="button" aria-label={`Scroll ${title} forward`} onClick={() => scrollBy(1)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#092634]/15 bg-white/70 text-[#092634] backdrop-blur-md transition-all duration-500 hover:border-[#092634]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#111111]/15 bg-white/70 text-[#111111] backdrop-blur-md transition-all duration-500 hover:border-[#111111]/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -327,7 +327,7 @@ const PropertyRow: React.FC<{
       </div>
 
       <div className="relative mx-auto mt-8 max-w-[1440px]">
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#faf6ec] to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F7F7F5] to-transparent sm:w-24" />
         <div
           ref={scroller}
           className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-pl-5 px-5 pb-6 pt-1 sm:scroll-pl-10 sm:px-10 lg:scroll-pl-16 lg:px-16"
@@ -337,7 +337,7 @@ const PropertyRow: React.FC<{
             return (
               <article
                 key={p.id}
-                className="group flex w-[78vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.6rem] bg-white shadow-[0_14px_40px_rgba(9,38,52,0.10)] ring-1 ring-[#092634]/[0.07] transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(9,38,52,0.16)] focus-within:ring-2 focus-within:ring-[#ff6e42]/70 sm:w-[340px] sm:max-w-none"
+                className="group flex w-[78vw] max-w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-[1.6rem] bg-white shadow-[0_14px_40px_rgba(17,17,17,0.10)] ring-1 ring-[#111111]/[0.07] transition-all duration-700 [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_28px_60px_rgba(17,17,17,0.16)] focus-within:ring-2 focus-within:ring-[#D5001C]/70 sm:w-[340px] sm:max-w-none"
               >
                 <div className="relative aspect-[16/10] shrink-0 overflow-hidden">
                   <img
@@ -355,10 +355,10 @@ const PropertyRow: React.FC<{
                     onClick={() => onToggleCompare(p.id)}
                     aria-pressed={comparing}
                     aria-label={comparing ? `Remove ${shortName(p.title)} from comparison` : `Compare ${shortName(p.title)}`}
-                    className={`absolute right-4 top-4 flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] backdrop-blur-md transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42] ${
+                    className={`absolute right-4 top-4 flex min-h-[44px] items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] backdrop-blur-md transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C] ${
                       comparing
-                        ? 'bg-[#ff6e42] text-white'
-                        : 'bg-white/80 text-[#092634]/80 hover:bg-white hover:text-[#092634]'
+                        ? 'bg-[#D5001C] text-white'
+                        : 'bg-white/80 text-[#111111]/80 hover:bg-white hover:text-[#111111]'
                     }`}
                   >
                     <Layers className="h-3.5 w-3.5" /> {comparing ? 'Comparing' : 'Compare'}
@@ -366,26 +366,26 @@ const PropertyRow: React.FC<{
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.26em] text-[#092634]/50">
-                    <MapPin className="h-3 w-3 shrink-0 text-[#ff6e42]" />
+                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.26em] text-[#111111]/50">
+                    <MapPin className="h-3 w-3 shrink-0 text-[#D5001C]" />
                     <span className="truncate">{p.location}</span>
                   </p>
                   {/* 2-line title reserve keeps every card the same height */}
-                  <h4 className="mt-2.5 line-clamp-2 min-h-[3.4rem] font-display text-[1.3rem] font-semibold leading-[1.15] tracking-tight text-[#092634]">
+                  <h4 className="mt-2.5 line-clamp-2 min-h-[3.4rem] font-display text-[1.3rem] font-semibold leading-[1.15] tracking-tight text-[#111111]">
                     {shortName(p.title)}
                   </h4>
-                  <p className="mt-1 truncate text-sm font-light text-[#092634]/60">{p.type}</p>
+                  <p className="mt-1 truncate text-sm font-light text-[#111111]/60">{p.type}</p>
 
                   <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                    <span className="whitespace-nowrap font-display text-[1.35rem] font-semibold tracking-tight text-[#092634]">
+                    <span className="whitespace-nowrap font-display text-[1.35rem] font-semibold tracking-tight text-[#111111]">
                       {shortPrice(p.price)}
                     </span>
-                    <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-[#092634]/50">
+                    <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-[#111111]/50">
                       {p.bedrooms} · {p.builtUpArea}
                     </span>
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[#092634]/[0.08] pt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#092634]/55">
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[#111111]/[0.08] pt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#111111]/55">
                     <span className="whitespace-nowrap">{shortPlan(p.paymentPlan)} plan</span>
                     <span className="whitespace-nowrap">{p.handover}</span>
                   </div>
@@ -469,7 +469,7 @@ const DetailSheet: React.FC<{
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#04141f]/55 backdrop-blur-md"
+            className="absolute inset-0 bg-[#0A0A0A]/55 backdrop-blur-md"
           />
           <motion.div
             initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 48, scale: 0.985 }}
@@ -477,7 +477,7 @@ const DetailSheet: React.FC<{
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 32, scale: 0.99 }}
             transition={{ duration: 0.65, ease: EASE }}
             ref={sheetRef}
-            className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-t-[2rem] border border-white/50 bg-[#fdfaf3]/90 shadow-[0_50px_120px_rgba(4,20,31,0.45)] backdrop-blur-2xl sm:rounded-[2rem]"
+            className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-t-[2rem] border border-white/50 bg-[#FAFAF8]/90 shadow-[0_50px_120px_rgba(10,10,10,0.45)] backdrop-blur-2xl sm:rounded-[2rem]"
           >
             <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[21/9]">
               <img
@@ -486,7 +486,7 @@ const DetailSheet: React.FC<{
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#04141f]/45 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/45 via-transparent to-transparent" />
               <div className="absolute left-5 top-5 sm:left-7 sm:top-7">
                 <Tag light>{tagFor(p)}</Tag>
               </div>
@@ -495,13 +495,13 @@ const DetailSheet: React.FC<{
                 type="button"
                 onClick={onClose}
                 aria-label="Close details"
-                className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/80 text-[#092634] backdrop-blur-md transition-all duration-500 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42] sm:right-7 sm:top-7"
+                className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/80 text-[#111111] backdrop-blur-md transition-all duration-500 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C] sm:right-7 sm:top-7"
               >
                 <X className="h-5 w-5" />
               </button>
               <div className="absolute bottom-5 left-5 right-5 sm:bottom-7 sm:left-7">
                 <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.28em] text-white/85">
-                  <MapPin className="h-3.5 w-3.5 text-[#ff6e42]" /> {p.location}
+                  <MapPin className="h-3.5 w-3.5 text-[#D5001C]" /> {p.location}
                 </p>
                 <h3 className="mt-2 font-display text-3xl font-semibold leading-[1.05] tracking-tight text-white sm:text-[2.6rem]">
                   {shortName(p.title)}
@@ -511,27 +511,27 @@ const DetailSheet: React.FC<{
 
             <div className="px-5 pb-[max(1.75rem,env(safe-area-inset-bottom))] pt-7 sm:px-9 sm:pb-[max(2.25rem,env(safe-area-inset-bottom))] sm:pt-9">
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                <p className="whitespace-nowrap font-display text-[clamp(1.5rem,7vw,1.9rem)] font-semibold tracking-tight text-[#092634] sm:text-4xl">
+                <p className="whitespace-nowrap font-display text-[clamp(1.5rem,7vw,1.9rem)] font-semibold tracking-tight text-[#111111] sm:text-4xl">
                   {p.price}
                 </p>
-                <p className="text-sm font-light text-[#092634]/60">
+                <p className="text-sm font-light text-[#111111]/60">
                   {p.developer} · {p.type}
                 </p>
               </div>
 
-              <p className="mt-5 max-w-2xl text-[15px] font-light leading-relaxed text-[#092634]/75">
+              <p className="mt-5 max-w-2xl text-[15px] font-light leading-relaxed text-[#111111]/75">
                 Selected on evidence: developer standing, payment structure, and exit.
                 Estimated return {p.estimatedROI}. Terms are stated as they are — confirm
                 current availability before you commit.
               </p>
 
-              <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-[#092634]/[0.08] ring-1 ring-[#092634]/[0.08] sm:grid-cols-3">
+              <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-[#111111]/[0.08] ring-1 ring-[#111111]/[0.08] sm:grid-cols-3">
                 {specs.map(({ icon: Icon, label, value }) => (
                   <div key={label} className="bg-white/80 px-5 py-5 backdrop-blur-md">
-                    <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#092634]/45">
-                      <Icon className="h-3.5 w-3.5 text-[#ff6e42]" /> {label}
+                    <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#111111]/45">
+                      <Icon className="h-3.5 w-3.5 text-[#D5001C]" /> {label}
                     </p>
-                    <p className="mt-2 break-words text-[15px] font-semibold leading-snug text-[#092634]">
+                    <p className="mt-2 break-words text-[15px] font-semibold leading-snug text-[#111111]">
                       {value}
                     </p>
                   </div>
@@ -540,14 +540,14 @@ const DetailSheet: React.FC<{
 
               {p.amenities.length > 0 && (
                 <div className="mt-8">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#092634]/45">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#111111]/45">
                     In the file
                   </p>
                   <div className="mt-3.5 flex flex-wrap gap-2">
                     {p.amenities.map((a) => (
                       <span
                         key={a}
-                        className="rounded-full border border-[#092634]/12 bg-white/70 px-3.5 py-1.5 text-[13px] font-light text-[#092634]/80 backdrop-blur-md"
+                        className="rounded-full border border-[#111111]/12 bg-white/70 px-3.5 py-1.5 text-[13px] font-light text-[#111111]/80 backdrop-blur-md"
                       >
                         {a}
                       </span>
@@ -556,7 +556,7 @@ const DetailSheet: React.FC<{
                 </div>
               )}
 
-              <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-[#092634]/[0.08] pt-7">
+              <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-[#111111]/[0.08] pt-7">
                 <ExploreButton
                   solid
                   label="Request the file"
@@ -566,17 +566,17 @@ const DetailSheet: React.FC<{
                   type="button"
                   onClick={() => onToggleCompare(p.id)}
                   aria-pressed={comparing}
-                  className={`inline-flex min-h-[46px] items-center gap-2 rounded-full border px-6 text-sm font-semibold transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42] ${
+                  className={`inline-flex min-h-[46px] items-center gap-2 rounded-full border px-6 text-sm font-semibold transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C] ${
                     comparing
-                      ? 'border-[#ff6e42] bg-[#ff6e42]/10 text-[#092634]'
-                      : 'border-[#092634]/20 bg-white/70 text-[#092634] backdrop-blur-md hover:border-[#092634]/50'
+                      ? 'border-[#D5001C] bg-[#D5001C]/10 text-[#111111]'
+                      : 'border-[#111111]/20 bg-white/70 text-[#111111] backdrop-blur-md hover:border-[#111111]/50'
                   }`}
                 >
                   <Layers className="h-4 w-4" /> {comparing ? 'In comparison' : 'Compare'}
                 </button>
-                <p className="ml-auto hidden text-[10px] font-bold uppercase tracking-[0.32em] text-[#092634]/40 sm:block">
-                  Find <span className="text-[#ff6e42]">•</span> Invest{' '}
-                  <span className="text-[#ff6e42]">•</span> Grow
+                <p className="ml-auto hidden text-[10px] font-bold uppercase tracking-[0.32em] text-[#111111]/40 sm:block">
+                  Find <span className="text-[#D5001C]">•</span> Invest{' '}
+                  <span className="text-[#D5001C]">•</span> Grow
                 </p>
               </div>
             </div>
@@ -642,12 +642,12 @@ export const NetflixSelection: React.FC<NetflixSelectionProps> = ({
     <section
       id="selection"
       aria-label="Property selection"
-      className="relative overflow-hidden bg-[#faf6ec] pb-24 pt-20 sm:pt-28"
+      className="relative overflow-hidden bg-[#F7F7F5] pb-24 pt-20 sm:pt-28"
     >
       {/* Canvas light: one warm source, very quiet */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_40%_at_50%_6%,rgba(255,110,66,0.10),transparent_65%)]" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#092634]/15 to-transparent" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_40%_at_50%_6%,rgba(213,0,28,0.10),transparent_65%)]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#111111]/15 to-transparent" />
       </div>
 
       <motion.div
@@ -657,13 +657,13 @@ export const NetflixSelection: React.FC<NetflixSelectionProps> = ({
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, ease: EASE }}
       >
-        <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-[#ff6e42]">
+        <p className="text-[11px] font-bold uppercase tracking-[0.42em] text-[#D5001C]">
           The Selection
         </p>
-        <h2 className="mt-5 font-display text-[2.6rem] font-semibold leading-[1.04] tracking-tight text-[#092634] sm:text-6xl">
+        <h2 className="mt-5 font-display text-[2.6rem] font-semibold leading-[1.04] tracking-tight text-[#111111] sm:text-6xl">
           Choose deliberately.
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-base font-light leading-relaxed text-[#092634]/65 sm:text-lg">
+        <p className="mx-auto mt-5 max-w-xl text-base font-light leading-relaxed text-[#111111]/65 sm:text-lg">
           Access is the advantage. We curate it daily — five positions on stage,
           the rest in order. Nothing repeated.
         </p>
@@ -694,7 +694,7 @@ export const NetflixSelection: React.FC<NetflixSelectionProps> = ({
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.8, ease: EASE }}
       >
-        <p className="font-display text-2xl font-semibold tracking-tight text-[#092634] sm:text-3xl">
+        <p className="font-display text-2xl font-semibold tracking-tight text-[#111111] sm:text-3xl">
           The file is open. Read it properly.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -702,21 +702,21 @@ export const NetflixSelection: React.FC<NetflixSelectionProps> = ({
           <button
             type="button"
             onClick={onOpenNewLaunches}
-            className="inline-flex min-h-[46px] items-center rounded-full border border-[#092634]/20 bg-white/70 px-7 text-sm font-semibold text-[#092634] backdrop-blur-md transition-all duration-500 hover:border-[#092634]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42]"
+            className="inline-flex min-h-[46px] items-center rounded-full border border-[#111111]/20 bg-white/70 px-7 text-sm font-semibold text-[#111111] backdrop-blur-md transition-all duration-500 hover:border-[#111111]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
           >
             New launches
           </button>
           <button
             type="button"
             onClick={onOpenOffPlan}
-            className="inline-flex min-h-[46px] items-center rounded-full border border-[#092634]/20 bg-white/70 px-7 text-sm font-semibold text-[#092634] backdrop-blur-md transition-all duration-500 hover:border-[#092634]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42]"
+            className="inline-flex min-h-[46px] items-center rounded-full border border-[#111111]/20 bg-white/70 px-7 text-sm font-semibold text-[#111111] backdrop-blur-md transition-all duration-500 hover:border-[#111111]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
           >
             Off-plan registry
           </button>
         </div>
-        <p className="text-[10px] font-bold uppercase tracking-[0.36em] text-[#092634]/40">
-          Find <span className="text-[#ff6e42]">•</span> Invest{' '}
-          <span className="text-[#ff6e42]">•</span> Grow
+        <p className="text-[10px] font-bold uppercase tracking-[0.36em] text-[#111111]/40">
+          Find <span className="text-[#D5001C]">•</span> Invest{' '}
+          <span className="text-[#D5001C]">•</span> Grow
         </p>
       </motion.div>
 

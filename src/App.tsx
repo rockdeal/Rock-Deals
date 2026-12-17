@@ -115,18 +115,18 @@ const InstrumentPanel = ({ index, eyebrow, title, statement, dark = false, cta, 
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: '-60px' }}
     transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-    className={`group relative flex flex-col p-7 sm:p-10 lg:p-12 transition-shadow duration-700 hover:shadow-[0_32px_64px_-24px_rgba(9,38,52,0.28)] ${dark ? 'bg-[#092634] text-white' : 'bg-white text-[#092634]'}`}
+    className={`group relative flex flex-col p-7 sm:p-10 lg:p-12 transition-shadow duration-700 hover:shadow-[0_32px_64px_-24px_rgba(17,17,17,0.28)] ${dark ? 'bg-[#111111] text-white' : 'bg-white text-[#111111]'}`}
   >
     <div className="flex items-start justify-between gap-4 mb-8 sm:mb-10">
-      <span className={`font-technical text-sm font-bold tracking-[0.35em] ${dark ? 'text-[#FF6E42]' : 'text-[#FF6E42]'}`}>{index}</span>
-      <span className={`text-[9px] sm:text-[10px] font-black tracking-[0.3em] uppercase px-3 py-1.5 rounded-full border ${dark ? 'border-white/25 text-white/70' : 'border-[#092634]/15 text-[#092634]/55'}`}>{eyebrow}</span>
+      <span className={`font-technical text-sm font-bold tracking-[0.35em] ${dark ? 'text-[#D5001C]' : 'text-[#D5001C]'}`}>{index}</span>
+      <span className={`text-[9px] sm:text-[10px] font-black tracking-[0.3em] uppercase px-3 py-1.5 rounded-full border ${dark ? 'border-white/25 text-white/70' : 'border-[#111111]/15 text-[#111111]/55'}`}>{eyebrow}</span>
     </div>
     <h3 className="font-display font-black uppercase tracking-tighter leading-[0.95] text-3xl sm:text-4xl lg:text-[2.75rem] mb-3 sm:mb-4">{title}</h3>
-    <p className={`text-sm sm:text-base leading-relaxed font-light max-w-md mb-8 sm:mb-10 ${dark ? 'text-white/65' : 'text-[#092634]/60'}`}>{statement}</p>
+    <p className={`text-sm sm:text-base leading-relaxed font-light max-w-md mb-8 sm:mb-10 ${dark ? 'text-white/65' : 'text-[#111111]/60'}`}>{statement}</p>
     <div className="flex-1">{children}</div>
     <button
       onClick={onClick}
-      className={`mt-10 sm:mt-12 self-start inline-flex items-center gap-3 rounded-full px-7 py-3.5 min-h-[48px] text-[11px] font-black tracking-[0.28em] uppercase transition-all duration-500 ${dark ? 'bg-[#FF6E42] text-[#092634] hover:bg-white' : 'bg-[#092634] text-white hover:bg-[#FF6E42] hover:text-[#092634]'}`}
+      className={`mt-10 sm:mt-12 self-start inline-flex items-center gap-3 rounded-full px-7 py-3.5 min-h-[48px] text-[11px] font-black tracking-[0.28em] uppercase transition-all duration-500 ${dark ? 'bg-[#D5001C] text-white hover:bg-white' : 'bg-[#111111] text-white hover:bg-[#D5001C] hover:text-white'}`}
     >
       {cta} <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1" />
     </button>
@@ -134,8 +134,8 @@ const InstrumentPanel = ({ index, eyebrow, title, statement, dark = false, cta, 
 );
 
 const SpecRow = ({ label, value, dark = false }: { label: string; value: string; dark?: boolean }) => (
-  <div className={`flex items-baseline justify-between gap-6 py-3.5 border-t ${dark ? 'border-white/12' : 'border-[#092634]/10'}`}>
-    <span className={`text-[10px] sm:text-[11px] font-black tracking-[0.28em] uppercase ${dark ? 'text-white/45' : 'text-[#092634]/45'}`}>{label}</span>
+  <div className={`flex items-baseline justify-between gap-6 py-3.5 border-t ${dark ? 'border-white/12' : 'border-[#111111]/10'}`}>
+    <span className={`text-[10px] sm:text-[11px] font-black tracking-[0.28em] uppercase ${dark ? 'text-white/45' : 'text-[#111111]/45'}`}>{label}</span>
     <span className="font-technical font-bold text-sm sm:text-base text-right">{value}</span>
   </div>
 );
@@ -505,10 +505,10 @@ Total ROI: ${totalROI.toFixed(1)}%
     { name: 'Capital Gain', value: capitalGain }
   ];
 
-  const COLORS = ['#B12B28', '#FFFFFF'];
+  const COLORS = ['#D5001C', '#FFFFFF'];
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-white font-sans selection:bg-[#B12B28] selection:text-white">
+    <div className="min-h-screen bg-[#0A0A0A] text-white font-sans selection:bg-[#D5001C] selection:text-white">
       {/* Header */}
       <header className="px-6 md:px-8 lg:px-24 py-4 md:py-8 border-b border-white/5 flex items-center justify-between sticky top-0 bg-[#0A0A0A]/80 backdrop-blur-xl z-[100]">
         <div className="flex items-baseline gap-1">
@@ -517,7 +517,7 @@ Total ROI: ${totalROI.toFixed(1)}%
         </div>
         <button 
           onClick={onBack}
-          className="flex items-center gap-2 md:gap-3 text-[11px] md:text-[12px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-black hover:text-[#B12B28] transition-colors min-h-[44px]"
+          className="flex items-center gap-2 md:gap-3 text-[11px] md:text-[12px] tracking-[0.2em] md:tracking-[0.3em] uppercase font-black hover:text-[#D5001C] transition-colors min-h-[44px]"
         >
           <X className="w-4 h-4" /> <span className="hidden sm:inline">Exit Calculator</span><span className="sm:hidden">Exit</span>
         </button>
@@ -525,10 +525,10 @@ Total ROI: ${totalROI.toFixed(1)}%
 
       <main className="max-w-7xl mx-auto px-6 md:px-8 py-8 md:py-16">
         <div className="max-w-3xl mb-12 md:mb-16">
-          <p className="text-[#B12B28] text-[11px] md:text-[12px] tracking-[0.4em] md:tracking-[0.5em] uppercase font-black mb-4 md:mb-6">Investment Analytics</p>
+          <p className="text-[#D5001C] text-[11px] md:text-[12px] tracking-[0.4em] md:tracking-[0.5em] uppercase font-black mb-4 md:mb-6">Investment Analytics</p>
           <h1 className="text-4xl sm:text-6xl md:text-8xl font-display font-black text-white tracking-tighter leading-none uppercase mb-6 md:mb-8">
             Property ROI<br />
-            <span className="text-[#B12B28]">Calculator.</span>
+            <span className="text-[#D5001C]">Calculator.</span>
           </h1>
           <p className="text-[#BFBFBF] text-lg md:text-xl font-light leading-relaxed">
             Calculate rental yield, ROI and future value in seconds with precision-engineered financial modeling.
@@ -538,7 +538,7 @@ Total ROI: ${totalROI.toFixed(1)}%
               setShowResults(true);
               window.scrollTo({ top: 800, behavior: 'smooth' });
             }}
-            className="mt-8 md:mt-12 bg-[#B12B28] text-white px-8 md:px-12 py-5 md:py-6 text-[11px] md:text-[12px] tracking-[0.3em] md:tracking-[0.4em] uppercase font-black hover:bg-white hover:text-black transition-all duration-500 min-h-[48px]"
+            className="mt-8 md:mt-12 bg-[#D5001C] text-white px-8 md:px-12 py-5 md:py-6 text-[11px] md:text-[12px] tracking-[0.3em] md:tracking-[0.4em] uppercase font-black hover:bg-white hover:text-black transition-all duration-500 min-h-[48px]"
           >
             Calculate ROI
           </button>
@@ -557,7 +557,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                     type="number" 
                     value={price}
                     onChange={(e) => setPrice(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full bg-transparent border-b border-white/10 py-4 text-3xl font-technical font-bold focus:border-[#B12B28] outline-none transition-all"
+                    className="w-full bg-transparent border-b border-white/10 py-4 text-3xl font-technical font-bold focus:border-[#D5001C] outline-none transition-all"
                   />
                   <div className="absolute right-0 bottom-4 text-white/20 font-technical font-bold">AED</div>
                 </div>
@@ -566,13 +566,13 @@ Total ROI: ${totalROI.toFixed(1)}%
               <div className="space-y-6">
                 <div className="flex justify-between items-center">
                   <label className="text-[12px] tracking-[0.3em] uppercase font-black text-[#BFBFBF]">Down Payment</label>
-                  <span className="text-[#B12B28] font-technical font-bold">{downPaymentPercent}%</span>
+                  <span className="text-[#D5001C] font-technical font-bold">{downPaymentPercent}%</span>
                 </div>
                 <input 
                   type="range" min="0" max="100" step="5"
                   value={downPaymentPercent}
                   onChange={(e) => setDownPaymentPercent(Number(e.target.value))}
-                  className="w-full accent-[#B12B28] h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
+                  className="w-full accent-[#D5001C] h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
                 />
               </div>
 
@@ -582,7 +582,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                   <input 
                     type="number" value={monthlyRent}
                     onChange={(e) => setMonthlyRent(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full bg-transparent border-b border-white/10 py-4 text-xl font-technical font-bold focus:border-[#B12B28] outline-none"
+                    className="w-full bg-transparent border-b border-white/10 py-4 text-xl font-technical font-bold focus:border-[#D5001C] outline-none"
                   />
                 </div>
                 <div className="space-y-6">
@@ -590,7 +590,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                   <input 
                     type="number" value={serviceCharges}
                     onChange={(e) => setServiceCharges(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full bg-transparent border-b border-white/10 py-4 text-xl font-technical font-bold focus:border-[#B12B28] outline-none"
+                    className="w-full bg-transparent border-b border-white/10 py-4 text-xl font-technical font-bold focus:border-[#D5001C] outline-none"
                   />
                 </div>
               </div>
@@ -603,13 +603,13 @@ Total ROI: ${totalROI.toFixed(1)}%
                 <div className="space-y-6">
                   <div className="flex justify-between items-center">
                     <label className="text-[12px] tracking-[0.3em] uppercase font-black text-[#BFBFBF]">Interest Rate</label>
-                    <span className="text-[#B12B28] font-technical font-bold">{interestRate}%</span>
+                    <span className="text-[#D5001C] font-technical font-bold">{interestRate}%</span>
                   </div>
                   <input 
                     type="range" min="1" max="10" step="0.1"
                     value={interestRate}
                     onChange={(e) => setInterestRate(Number(e.target.value))}
-                    className="w-full accent-[#B12B28] h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
+                    className="w-full accent-[#D5001C] h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
                   />
                 </div>
                 <div className="space-y-6">
@@ -617,7 +617,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                   <input 
                     type="number" value={loanTenure}
                     onChange={(e) => setLoanTenure(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full bg-transparent border-b border-white/10 py-4 text-xl font-technical font-bold focus:border-[#B12B28] outline-none"
+                    className="w-full bg-transparent border-b border-white/10 py-4 text-xl font-technical font-bold focus:border-[#D5001C] outline-none"
                   />
                 </div>
               </div>
@@ -626,13 +626,13 @@ Total ROI: ${totalROI.toFixed(1)}%
                 <div className="space-y-6">
                   <div className="flex justify-between items-center">
                     <label className="text-[12px] tracking-[0.3em] uppercase font-black text-[#BFBFBF]">Appreciation</label>
-                    <span className="text-[#B12B28] font-technical font-bold">{appreciation}%</span>
+                    <span className="text-[#D5001C] font-technical font-bold">{appreciation}%</span>
                   </div>
                   <input 
                     type="range" min="0" max="20" step="1"
                     value={appreciation}
                     onChange={(e) => setAppreciation(Number(e.target.value))}
-                    className="w-full accent-[#B12B28] h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
+                    className="w-full accent-[#D5001C] h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
                   />
                 </div>
                 <div className="space-y-6">
@@ -640,7 +640,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                   <input 
                     type="number" value={holdingPeriod}
                     onChange={(e) => setHoldingPeriod(e.target.value === '' ? '' : Number(e.target.value))}
-                    className="w-full bg-transparent border-b border-white/10 py-4 text-xl font-technical font-bold focus:border-[#B12B28] outline-none"
+                    className="w-full bg-transparent border-b border-white/10 py-4 text-xl font-technical font-bold focus:border-[#D5001C] outline-none"
                   />
                 </div>
               </div>
@@ -655,7 +655,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                     type="range" min="0" max="5" step="0.5"
                     value={maintenance}
                     onChange={(e) => setMaintenance(Number(e.target.value))}
-                    className="w-full accent-[#B12B28] h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
+                    className="w-full accent-[#D5001C] h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
                   />
                 </div>
                 <div className="space-y-6">
@@ -664,7 +664,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                     type="range" min="0" max="20" step="1"
                     value={vacancy}
                     onChange={(e) => setVacancy(Number(e.target.value))}
-                    className="w-full accent-[#B12B28] h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
+                    className="w-full accent-[#D5001C] h-1 bg-white/10 rounded-lg appearance-none cursor-pointer"
                   />
                 </div>
               </div>
@@ -683,8 +683,8 @@ Total ROI: ${totalROI.toFixed(1)}%
                   {/* Smart Insights */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {netYield > 7 && (
-                      <div className="bg-[#B12B28]/10 border border-[#B12B28]/20 p-6 flex items-center gap-4">
-                        <TrendingUp className="text-[#B12B28] w-6 h-6" />
+                      <div className="bg-[#D5001C]/10 border border-[#D5001C]/20 p-6 flex items-center gap-4">
+                        <TrendingUp className="text-[#D5001C] w-6 h-6" />
                         <p className="text-[12px] tracking-widest uppercase font-black">Strong Rental Investment</p>
                       </div>
                     )}
@@ -706,11 +706,11 @@ Total ROI: ${totalROI.toFixed(1)}%
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {[
                       { label: 'Gross Rental Yield', value: `${grossYield.toFixed(2)}%`, color: 'text-white' },
-                      { label: 'Net Rental Yield', value: `${netYield.toFixed(2)}%`, color: 'text-[#B12B28]' },
+                      { label: 'Net Rental Yield', value: `${netYield.toFixed(2)}%`, color: 'text-[#D5001C]' },
                       { label: 'Monthly Mortgage', value: formatCurrency(monthlyMortgage), color: 'text-white' },
                       { label: 'Annual Cash Flow', value: formatCurrency(annualCashFlow), color: 'text-white' },
                       { label: 'Future Value', value: formatCurrency(futureValue), color: 'text-white' },
-                      { label: 'Capital Gain', value: formatCurrency(capitalGain), color: 'text-[#B12B28]' },
+                      { label: 'Capital Gain', value: formatCurrency(capitalGain), color: 'text-[#D5001C]' },
                       { label: 'Total Rental Income', value: formatCurrency(totalRentalIncome), color: 'text-white' },
                       { label: 'Total Profit', value: formatCurrency(totalProfit), color: 'text-white' }
                     ].map((item, i) => (
@@ -722,7 +722,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                   </div>
 
                   {/* ROI Highlight */}
-                  <div className="bg-[#B12B28] p-8 md:p-12 flex flex-col md:flex-row justify-between items-center gap-8">
+                  <div className="bg-[#D5001C] p-8 md:p-12 flex flex-col md:flex-row justify-between items-center gap-8">
                     <div>
                       <p className="text-white/60 text-[10px] md:text-[12px] tracking-[0.3em] md:tracking-[0.4em] uppercase font-black mb-2">Total ROI over {holdingPeriod} years</p>
                       <h2 className="text-5xl md:text-7xl font-display font-black text-white tracking-tighter">{totalROI.toFixed(1)}%</h2>
@@ -744,8 +744,8 @@ Total ROI: ${totalROI.toFixed(1)}%
                           <AreaChart data={chartData}>
                             <defs>
                               <linearGradient id="colorVal" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#B12B28" stopOpacity={0.3}/>
-                                <stop offset="95%" stopColor="#B12B28" stopOpacity={0}/>
+                                <stop offset="5%" stopColor="#D5001C" stopOpacity={0.3}/>
+                                <stop offset="95%" stopColor="#D5001C" stopOpacity={0}/>
                               </linearGradient>
                             </defs>
                             <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
@@ -753,9 +753,9 @@ Total ROI: ${totalROI.toFixed(1)}%
                             <YAxis hide />
                             <Tooltip 
                               contentStyle={{ backgroundColor: '#0A0A0A', border: '1px solid rgba(255,255,255,0.1)', fontSize: '10px' }}
-                              itemStyle={{ color: '#B12B28' }}
+                              itemStyle={{ color: '#D5001C' }}
                             />
-                            <Area type="monotone" dataKey="value" stroke="#B12B28" fillOpacity={1} fill="url(#colorVal)" />
+                            <Area type="monotone" dataKey="value" stroke="#D5001C" fillOpacity={1} fill="url(#colorVal)" />
                           </AreaChart>
                         </ResponsiveContainer>
                       </div>
@@ -815,18 +815,18 @@ Total ROI: ${totalROI.toFixed(1)}%
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="relative">
                             <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/20" />
-                            <input required type="text" placeholder="Full Name" className="w-full bg-gray-50 border border-gray-100 py-4 pl-12 pr-4 text-black outline-none focus:border-[#B12B28]" />
+                            <input required type="text" placeholder="Full Name" className="w-full bg-gray-50 border border-gray-100 py-4 pl-12 pr-4 text-black outline-none focus:border-[#D5001C]" />
                           </div>
                           <div className="relative">
                             <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/20" />
-                            <input required type="tel" placeholder="Phone Number" className="w-full bg-gray-50 border border-gray-100 py-4 pl-12 pr-4 text-black outline-none focus:border-[#B12B28]" />
+                            <input required type="tel" placeholder="Phone Number" className="w-full bg-gray-50 border border-gray-100 py-4 pl-12 pr-4 text-black outline-none focus:border-[#D5001C]" />
                           </div>
                         </div>
                         <div className="relative">
                           <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/20" />
-                          <input required type="email" placeholder="Email Address" className="w-full bg-gray-50 border border-gray-100 py-4 pl-12 pr-4 text-black outline-none focus:border-[#B12B28]" />
+                          <input required type="email" placeholder="Email Address" className="w-full bg-gray-50 border border-gray-100 py-4 pl-12 pr-4 text-black outline-none focus:border-[#D5001C]" />
                         </div>
-                        <button type="submit" className="w-full bg-[#B12B28] text-white py-6 text-[12px] tracking-[0.4em] uppercase font-black hover:bg-black transition-all duration-500">
+                        <button type="submit" className="w-full bg-[#D5001C] text-white py-6 text-[12px] tracking-[0.4em] uppercase font-black hover:bg-black transition-all duration-500">
                           Get Investment Deals
                         </button>
                       </form>
@@ -959,24 +959,24 @@ const JourneyStep = ({ number, title, description, index }: { number: string; ti
   >
     {/* Phase Label */}
     <div className="h-12 flex items-center justify-center mb-6">
-      <span className="text-[#FF6E42] text-[12px] tracking-[0.6em] font-black uppercase opacity-60 group-hover:opacity-100 transition-opacity duration-500">Phase {number}</span>
+      <span className="text-[#D5001C] text-[12px] tracking-[0.6em] font-black uppercase opacity-60 group-hover:opacity-100 transition-opacity duration-500">Phase {number}</span>
     </div>
     
     {/* Node Container */}
     <div className="relative flex flex-col items-center mb-14 h-16 w-full">
-      <div className="w-16 h-16 bg-white border border-[#092634]/5 flex items-center justify-center z-10 shadow-2xl group-hover:border-[#FF6E42]/30 transition-colors duration-500">
-        <div className="w-4 h-4 bg-[#092634] group-hover:bg-[#FF6E42] transition-all duration-700 group-hover:rotate-45"></div>
+      <div className="w-16 h-16 bg-white border border-[#111111]/5 flex items-center justify-center z-10 shadow-2xl group-hover:border-[#D5001C]/30 transition-colors duration-500">
+        <div className="w-4 h-4 bg-[#111111] group-hover:bg-[#D5001C] transition-all duration-700 group-hover:rotate-45"></div>
       </div>
       
       {/* Technical Coordinates */}
       <div className="absolute -top-12 left-1/2 -translate-x-1/2 whitespace-nowrap">
-        <span className="text-[8px] font-mono text-[#092634]/10 tracking-[0.5em] uppercase group-hover:text-[#FF6E42]/20 transition-colors duration-500">NODE_REF_0{number}</span>
+        <span className="text-[8px] font-mono text-[#111111]/10 tracking-[0.5em] uppercase group-hover:text-[#D5001C]/20 transition-colors duration-500">NODE_REF_0{number}</span>
       </div>
     </div>
 
     {/* Content */}
-    <h3 className="text-[#092634] font-display font-black text-2xl mb-6 tracking-tighter uppercase leading-none min-h-[3rem] flex items-center justify-center group-hover:text-[#FF6E42] transition-colors duration-500">{title}</h3>
-    <p className="text-[#092634]/40 text-sm leading-relaxed font-light max-w-[240px] group-hover:text-[#092634]/60 transition-colors duration-500">
+    <h3 className="text-[#111111] font-display font-black text-2xl mb-6 tracking-tighter uppercase leading-none min-h-[3rem] flex items-center justify-center group-hover:text-[#D5001C] transition-colors duration-500">{title}</h3>
+    <p className="text-[#111111]/40 text-sm leading-relaxed font-light max-w-[240px] group-hover:text-[#111111]/60 transition-colors duration-500">
       {description}
     </p>
   </motion.div>
@@ -1749,13 +1749,13 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
   const selectedCommunity = COMMUNITIES.find(c => c.id === selectedId);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-white font-sans selection:bg-[#FF6E42]">
+    <div className="min-h-screen bg-[#0A0A0A] text-white font-sans selection:bg-[#D5001C] selection:text-white">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-[100] bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-white/5">
         <div className="px-4 md:px-12 lg:px-24 py-6 flex items-center justify-between">
           <button 
             onClick={() => selectedId ? setSelectedId(null) : onBack()}
-            className="group flex items-center gap-3 text-white/40 hover:text-[#FF6E42] transition-colors"
+            className="group flex items-center gap-3 text-white/40 hover:text-[#D5001C] transition-colors"
           >
             <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             <span className="text-[12px] font-black tracking-[0.3em] uppercase">
@@ -1779,10 +1779,10 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
               exit={{ opacity: 0, y: -20 }}
             >
               <div className="mb-12 md:mb-16">
-                <p className="text-[#FF6E42] text-[12px] tracking-[0.5em] uppercase font-black mb-6">Area Guide</p>
+                <p className="text-[#D5001C] text-[12px] tracking-[0.5em] uppercase font-black mb-6">Area Guide</p>
                 <h1 className="text-4xl sm:text-6xl md:text-8xl font-display font-black text-white tracking-tighter leading-[1.1] uppercase">
                   Explore Dubai<br />
-                  <span className="text-[#FF6E42]">Communities.</span>
+                  <span className="text-[#D5001C]">Communities.</span>
                 </h1>
               </div>
 
@@ -1802,7 +1802,7 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
                     <div className="absolute bottom-6 left-6 right-6 md:bottom-10 md:left-10 md:right-10">
-                      <p className="text-[#FF6E42] text-[10px] font-black tracking-[0.4em] uppercase mb-2">{community.tagline}</p>
+                      <p className="text-[#D5001C] text-[10px] font-black tracking-[0.4em] uppercase mb-2">{community.tagline}</p>
                       <h3 className="text-3xl md:text-4xl font-display font-black text-white uppercase tracking-tighter mb-4">{community.name}</h3>
                       <div className="flex items-center gap-6 md:gap-8">
                         <div>
@@ -1838,9 +1838,9 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent"></div>
                 <div className="absolute bottom-6 left-6 md:bottom-12 md:left-12">
-                  <p className="text-[#FF6E42] text-[10px] md:text-[12px] tracking-[0.4em] md:tracking-[0.5em] uppercase font-black mb-4">{selectedCommunity?.tagline}</p>
+                  <p className="text-[#D5001C] text-[10px] md:text-[12px] tracking-[0.4em] md:tracking-[0.5em] uppercase font-black mb-4">{selectedCommunity?.tagline}</p>
                   <h2 className="text-4xl md:text-6xl lg:text-8xl font-display font-black text-white tracking-tighter leading-none uppercase">
-                    {selectedCommunity?.name}<span className="text-[#FF6E42]">.</span>
+                    {selectedCommunity?.name}<span className="text-[#D5001C]">.</span>
                   </h2>
                 </div>
               </div>
@@ -1849,7 +1849,7 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
                 <div className="lg:col-span-8 space-y-16">
                   {/* Overview */}
                   <div>
-                    <h3 className="text-[#FF6E42] text-[12px] tracking-[0.4em] uppercase font-black mb-8">Overview</h3>
+                    <h3 className="text-[#D5001C] text-[12px] tracking-[0.4em] uppercase font-black mb-8">Overview</h3>
                     <p className="text-white/60 text-xl md:text-2xl font-light leading-relaxed">
                       {selectedCommunity?.description}
                     </p>
@@ -1858,8 +1858,8 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
                   {/* Highlights */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {selectedCommunity?.highlights.map((h, i) => (
-                      <div key={i} className="flex items-center gap-4 p-6 bg-white/5 rounded-2xl border border-white/5 hover:border-[#FF6E42]/20 transition-all">
-                        <CheckCircle2 className="w-5 h-5 text-[#FF6E42]" />
+                      <div key={i} className="flex items-center gap-4 p-6 bg-white/5 rounded-2xl border border-white/5 hover:border-[#D5001C]/20 transition-all">
+                        <CheckCircle2 className="w-5 h-5 text-[#D5001C]" />
                         <span className="text-white font-technical font-bold text-xs uppercase tracking-widest">{h}</span>
                       </div>
                     ))}
@@ -1867,7 +1867,7 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
 
                   {/* Amenities */}
                   <div>
-                    <h3 className="text-[#FF6E42] text-[12px] tracking-[0.4em] uppercase font-black mb-8">Key Amenities</h3>
+                    <h3 className="text-[#D5001C] text-[12px] tracking-[0.4em] uppercase font-black mb-8">Key Amenities</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                       {selectedCommunity?.amenities.map((a, i) => (
                         <div key={i} className="space-y-2">
@@ -1885,7 +1885,7 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
                     <div className="space-y-8">
                       <div>
                         <p className="text-white/20 text-[10px] font-black tracking-widest uppercase mb-2">Investment Potential</p>
-                        <p className="text-[#FF6E42] font-display font-black text-4xl">{selectedCommunity?.roi}</p>
+                        <p className="text-[#D5001C] font-display font-black text-4xl">{selectedCommunity?.roi}</p>
                         <p className="text-white/40 text-[10px] font-light mt-1">Average Annual Rental Yield</p>
                       </div>
                       <div className="pt-8 border-t border-white/5">
@@ -1897,7 +1897,7 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
                   </div>
 
                   {/* Connectivity */}
-                  <div className="bg-[#FF6E42] p-6 md:p-10 rounded-[2.5rem] shadow-2xl shadow-[#FF6E42]/10">
+                  <div className="bg-[#D5001C] p-6 md:p-10 rounded-[2.5rem] shadow-2xl shadow-[#D5001C]/10">
                     <h4 className="text-white text-[12px] tracking-[0.3em] uppercase font-black mb-8">Connectivity</h4>
                     <div className="space-y-6">
                       {selectedCommunity?.connectivity.map((c, i) => (
@@ -2344,7 +2344,7 @@ const DevelopersView = ({ onBack, onEnquire }: { onBack: () => void; onEnquire: 
                         href="https://wa.me/971529178630" 
                         target="_blank" 
                         rel="noreferrer"
-                        className="bg-green-500 text-white p-4 md:p-5 rounded-full hover:bg-green-600 transition-all shadow-xl flex items-center justify-center"
+                        className="bg-[#111111] text-white p-4 md:p-5 rounded-full hover:bg-[#D5001C] transition-all shadow-xl flex items-center justify-center"
                       >
                         <MessageSquare className="w-5 h-5 md:w-6 md:h-6" />
                       </a>
@@ -3353,8 +3353,8 @@ Furnish: ${searchFurnishStatus}
             <div className="flex flex-wrap items-center justify-between gap-2.5 mt-3 pt-3 border-t border-white/10 text-xs relative z-10">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D5001C] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D5001C]"></span>
                 </span>
                 <span className="text-white/70 font-technical text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">
                   Nine units. Selected this morning. Gone tomorrow.
@@ -3481,34 +3481,34 @@ Furnish: ${searchFurnishStatus}
               viewport={{ once: true }}
               className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6"
             >
-              <div className="w-8 sm:w-12 h-[1px] bg-[#FF6E42]"></div>
-              <span className="text-[#FF6E42] text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">Philosophy</span>
+              <div className="w-8 sm:w-12 h-[1px] bg-[#D5001C]"></div>
+              <span className="text-[#D5001C] text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">Philosophy</span>
             </motion.div>
-            <h2 className="text-3xl sm:text-5xl md:text-7xl font-display font-black text-[#092634] leading-[0.95] mb-5 sm:mb-8 md:mb-12 tracking-tighter">
+            <h2 className="text-3xl sm:text-5xl md:text-7xl font-display font-black text-[#111111] leading-[0.95] mb-5 sm:mb-8 md:mb-12 tracking-tighter">
               THE MARKET<br />
-              <span className="text-[#FF6E42]">REWARDS</span><br />
+              <span className="text-[#D5001C]">REWARDS</span><br />
               CLARITY.
             </h2>
-            <p className="text-[#092634]/60 text-sm sm:text-base md:text-xl leading-relaxed font-light max-w-xl mb-6 sm:mb-8 md:mb-12">
+            <p className="text-[#111111]/60 text-sm sm:text-base md:text-xl leading-relaxed font-light max-w-xl mb-6 sm:mb-8 md:mb-12">
               Rock Deals works where value is mispriced — distressed stock, early allocations, and off-plan releases before they reach the open market. Every unit is checked against DLD records, developer standing, and resale evidence. What we present, we can defend.
             </p>
             <motion.button
               whileHover={{ x: 10 }}
-              className="flex items-center gap-3 sm:gap-4 text-[#092634] text-[11px] sm:text-[12px] font-black tracking-[0.35em] uppercase group min-h-[44px]"
+              className="flex items-center gap-3 sm:gap-4 text-[#111111] text-[11px] sm:text-[12px] font-black tracking-[0.35em] uppercase group min-h-[44px]"
             >
-              Learn Our Method <ArrowRight className="w-4 h-4 text-[#FF6E42] group-hover:translate-x-2 transition-transform" />
+              Learn Our Method <ArrowRight className="w-4 h-4 text-[#D5001C] group-hover:translate-x-2 transition-transform" />
             </motion.button>
           </div>
-          <div className="grid grid-cols-2 gap-px bg-[#092634]/10 border border-[#092634]/10">
+          <div className="grid grid-cols-2 gap-px bg-[#111111]/10 border border-[#111111]/10">
             {[
               { label: 'Legal Transparency', value: '100%' },
               { label: 'Expert Support', value: '24/7' },
               { label: 'Developer Standing', value: 'Checked' },
               { label: 'Verified Listings', value: 'DLD' }
             ].map((stat, i) => (
-              <div key={i} className="bg-white p-4 sm:p-8 md:p-12 hover:bg-[#faf6ec] transition-colors group">
-                <div className="text-2xl sm:text-4xl md:text-5xl font-display font-black text-[#092634] mb-1 sm:mb-3 group-hover:text-[#FF6E42] transition-colors">{stat.value}</div>
-                <div className="text-[#092634]/40 text-[9px] sm:text-[11px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-black">{stat.label}</div>
+              <div key={i} className="bg-white p-4 sm:p-8 md:p-12 hover:bg-[#F7F7F5] transition-colors group">
+                <div className="text-2xl sm:text-4xl md:text-5xl font-display font-black text-[#111111] mb-1 sm:mb-3 group-hover:text-[#D5001C] transition-colors">{stat.value}</div>
+                <div className="text-[#111111]/40 text-[9px] sm:text-[11px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-black">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -3516,19 +3516,19 @@ Furnish: ${searchFurnishStatus}
       </section>
 
       {/* Features — New Launches registry + The Instruments */}
-      <section id="features" className="px-4 sm:px-8 lg:px-24 py-14 sm:py-20 md:py-28 bg-[#faf6ec]">
+      <section id="features" className="px-4 sm:px-8 lg:px-24 py-14 sm:py-20 md:py-28 bg-[#F7F7F5]">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-14 md:mb-16 gap-5 sm:gap-8 md:gap-12">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-                <div className="w-8 sm:w-12 h-[2px] bg-[#FF6E42]"></div>
-                <span className="text-[#092634]/60 text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">New Launches</span>
+                <div className="w-8 sm:w-12 h-[2px] bg-[#D5001C]"></div>
+                <span className="text-[#111111]/60 text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">New Launches</span>
               </div>
-              <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-black text-[#092634] tracking-tighter leading-[0.92]">
+              <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-black text-[#111111] tracking-tighter leading-[0.92]">
                 NEW LAUNCHES,<br />READ PROPERLY.
               </h2>
             </div>
-            <p className="text-[#092634]/55 text-sm sm:text-base max-w-md font-light leading-relaxed md:pb-2">
+            <p className="text-[#111111]/55 text-sm sm:text-base max-w-md font-light leading-relaxed md:pb-2">
               41 current releases from Dubai and Abu Dhabi master developers — Nakheel, Binghatti, DAMAC and others — each reduced to what matters: location, payment plan, handover, and the case for and against. Launch prices are a claim. We check them against the record.
             </p>
           </div>
@@ -3536,11 +3536,11 @@ Furnish: ${searchFurnishStatus}
           {/* Registry banner */}
           <button
             onClick={() => setView('new-launches')}
-            className="w-full text-left mb-14 sm:mb-20 md:mb-24 bg-[#092634] text-white rounded-[4px] px-6 py-7 sm:px-10 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6 group transition-shadow duration-700 hover:shadow-[0_32px_64px_-24px_rgba(9,38,52,0.45)]"
+            className="w-full text-left mb-14 sm:mb-20 md:mb-24 bg-[#111111] text-white rounded-[4px] px-6 py-7 sm:px-10 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6 group transition-shadow duration-700 hover:shadow-[0_32px_64px_-24px_rgba(17,17,17,0.45)]"
           >
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-3">
-                <span className="px-2.5 py-1 bg-[#FF6E42] text-[#092634] text-[9px] font-black uppercase tracking-[0.25em] rounded-full">Live Registry</span>
+                <span className="px-2.5 py-1 bg-[#D5001C] text-white text-[9px] font-black uppercase tracking-[0.25em] rounded-full">Live Registry</span>
                 <span className="text-[10px] sm:text-[11px] font-technical uppercase tracking-[0.25em] text-white/50">41 current releases</span>
               </div>
               <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-black uppercase tracking-tight leading-tight">
@@ -3550,7 +3550,7 @@ Furnish: ${searchFurnishStatus}
                 Nakheel, Binghatti, DAMAC and others. Location, payment plan, handover — and the case for and against.
               </p>
             </div>
-            <span className="inline-flex items-center gap-3 shrink-0 rounded-full border border-white/30 px-7 py-3.5 min-h-[48px] text-[11px] font-black tracking-[0.28em] uppercase transition-all duration-500 group-hover:bg-[#FF6E42] group-hover:border-[#FF6E42] group-hover:text-[#092634]">
+            <span className="inline-flex items-center gap-3 shrink-0 rounded-full border border-white/30 px-7 py-3.5 min-h-[48px] text-[11px] font-black tracking-[0.28em] uppercase transition-all duration-500 group-hover:bg-[#D5001C] group-hover:border-[#D5001C] group-hover:text-white">
               Explore the registry <ArrowRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1" />
             </span>
           </button>
@@ -3559,14 +3559,14 @@ Furnish: ${searchFurnishStatus}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-12 gap-4 sm:gap-8">
             <div>
               <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-5">
-                <div className="w-8 sm:w-12 h-[2px] bg-[#FF6E42]"></div>
-                <span className="text-[#092634]/60 text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">The Instruments</span>
+                <div className="w-8 sm:w-12 h-[2px] bg-[#D5001C]"></div>
+                <span className="text-[#111111]/60 text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">The Instruments</span>
               </div>
-              <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-black text-[#092634] tracking-tighter leading-[0.95]">
+              <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-black text-[#111111] tracking-tighter leading-[0.95]">
                 DECIDE WITH NUMBERS.
               </h2>
             </div>
-            <p className="text-[#092634]/55 text-sm sm:text-base max-w-sm font-light leading-relaxed md:pb-1">
+            <p className="text-[#111111]/55 text-sm sm:text-base max-w-sm font-light leading-relaxed md:pb-1">
               Four instruments. No guesswork. Budget first, yield second, news daily, terms in writing.
             </p>
           </div>
@@ -3583,10 +3583,10 @@ Furnish: ${searchFurnishStatus}
                   { n: '2', t: 'Assess', d: 'Banking partners review your file.' },
                   { n: '3', t: 'Approved', d: 'A number you can negotiate with.' },
                 ].map((s) => (
-                  <div key={s.n} className="border-t-2 border-[#092634] pt-4">
-                    <div className="font-display font-black text-3xl sm:text-4xl tracking-tighter text-[#092634]">{s.n}<span className="text-[#FF6E42]">.</span></div>
+                  <div key={s.n} className="border-t-2 border-[#111111] pt-4">
+                    <div className="font-display font-black text-3xl sm:text-4xl tracking-tighter text-[#111111]">{s.n}<span className="text-[#D5001C]">.</span></div>
                     <div className="text-[10px] sm:text-[11px] font-black tracking-[0.25em] uppercase mt-2 mb-1.5">{s.t}</div>
-                    <p className="text-xs sm:text-sm text-[#092634]/55 font-light leading-relaxed">{s.d}</p>
+                    <p className="text-xs sm:text-sm text-[#111111]/55 font-light leading-relaxed">{s.d}</p>
                   </div>
                 ))}
               </div>
@@ -3623,12 +3623,12 @@ Furnish: ${searchFurnishStatus}
             >
               <div>
                 {BLOG_POSTS.slice(0, 3).map((post) => (
-                  <button key={post.id} onClick={() => setView('blog')} className="w-full text-left group/post border-t border-[#092634]/10 py-4 first:border-t-0 first:pt-0">
+                  <button key={post.id} onClick={() => setView('blog')} className="w-full text-left group/post border-t border-[#111111]/10 py-4 first:border-t-0 first:pt-0">
                     <div className="flex items-center gap-3 mb-1.5">
-                      <span className="text-[9px] sm:text-[10px] font-black tracking-[0.28em] uppercase text-[#FF6E42]">{post.category}</span>
-                      <span className="text-[10px] font-technical uppercase tracking-widest text-[#092634]/40">{post.date} · {post.readTime}</span>
+                      <span className="text-[9px] sm:text-[10px] font-black tracking-[0.28em] uppercase text-[#D5001C]">{post.category}</span>
+                      <span className="text-[10px] font-technical uppercase tracking-widest text-[#111111]/40">{post.date} · {post.readTime}</span>
                     </div>
-                    <p className="font-display font-bold text-base sm:text-lg leading-snug tracking-tight text-[#092634] group-hover/post:text-[#0C324A] transition-colors line-clamp-2">{post.title}</p>
+                    <p className="font-display font-bold text-base sm:text-lg leading-snug tracking-tight text-[#111111] group-hover/post:text-[#1A1A1A] transition-colors line-clamp-2">{post.title}</p>
                   </button>
                 ))}
               </div>
@@ -3640,13 +3640,13 @@ Furnish: ${searchFurnishStatus}
               cta="Model a plan" onClick={() => setView('calculator')}
             >
               <div className="mb-3 flex items-baseline justify-between">
-                <span className="text-[10px] sm:text-[11px] font-black tracking-[0.28em] uppercase text-[#092634]/45">A typical structure</span>
+                <span className="text-[10px] sm:text-[11px] font-black tracking-[0.28em] uppercase text-[#111111]/45">A typical structure</span>
                 <span className="font-technical font-bold text-sm">1% monthly</span>
               </div>
-              <div className="flex h-3 rounded-full overflow-hidden bg-[#092634]/8" role="img" aria-label="Typical payment plan: 10 percent booking, 1 percent monthly during construction, balance on handover">
-                <motion.div initial={{ width: 0 }} whileInView={{ width: '14%' }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="bg-[#092634]" />
-                <motion.div initial={{ width: 0 }} whileInView={{ width: '56%' }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }} className="bg-[#FF6E42]" />
-                <motion.div initial={{ width: 0 }} whileInView={{ width: '30%' }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} className="bg-[#679CBC]" />
+              <div className="flex h-3 rounded-full overflow-hidden bg-[#111111]/8" role="img" aria-label="Typical payment plan: 10 percent booking, 1 percent monthly during construction, balance on handover">
+                <motion.div initial={{ width: 0 }} whileInView={{ width: '14%' }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="bg-[#111111]" />
+                <motion.div initial={{ width: 0 }} whileInView={{ width: '56%' }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }} className="bg-[#D5001C]" />
+                <motion.div initial={{ width: 0 }} whileInView={{ width: '30%' }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} className="bg-[#8A8A8A]" />
               </div>
               <div className="grid grid-cols-3 gap-4 mt-5">
                 {[
@@ -3656,7 +3656,7 @@ Furnish: ${searchFurnishStatus}
                 ].map((s) => (
                   <div key={s.l}>
                     <div className="font-display font-black text-xl sm:text-2xl tracking-tighter">{s.v}</div>
-                    <div className="text-[9px] sm:text-[10px] font-black tracking-[0.25em] uppercase text-[#092634]/45 mt-1">{s.l}</div>
+                    <div className="text-[9px] sm:text-[10px] font-black tracking-[0.25em] uppercase text-[#111111]/45 mt-1">{s.l}</div>
                   </div>
                 ))}
               </div>
@@ -3677,13 +3677,13 @@ Furnish: ${searchFurnishStatus}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="inline-block border border-[#092634]/15 px-4 sm:px-8 md:px-10 py-2 sm:py-3 md:py-4 mb-4 sm:mb-8 md:mb-12"
+              className="inline-block border border-[#111111]/15 px-4 sm:px-8 md:px-10 py-2 sm:py-3 md:py-4 mb-4 sm:mb-8 md:mb-12"
             >
-              <span className="text-[#092634] text-[10px] sm:text-[12px] md:text-[13px] tracking-[0.4em] sm:tracking-[0.6em] md:tracking-[0.8em] uppercase font-black">A Disciplined Process</span>
+              <span className="text-[#111111] text-[10px] sm:text-[12px] md:text-[13px] tracking-[0.4em] sm:tracking-[0.6em] md:tracking-[0.8em] uppercase font-black">A Disciplined Process</span>
             </motion.div>
-            <h2 className="text-4xl sm:text-6xl md:text-[8rem] lg:text-[11rem] font-display font-black text-[#092634] tracking-tighter leading-none">
+            <h2 className="text-4xl sm:text-6xl md:text-[8rem] lg:text-[11rem] font-display font-black text-[#111111] tracking-tighter leading-none">
               THE<br />
-              <span className="text-[#FF6E42]">JOURNEY.</span>
+              <span className="text-[#D5001C]">JOURNEY.</span>
             </h2>
           </div>
 
@@ -3695,14 +3695,14 @@ Furnish: ${searchFurnishStatus}
                 whileInView={{ width: '100%' }}
                 viewport={{ once: true }}
                 transition={{ duration: 2.5, ease: "easeInOut" }}
-                className="h-full bg-[#092634]/15 origin-left"
+                className="h-full bg-[#111111]/15 origin-left"
               />
               <motion.div 
                 initial={{ width: 0 }}
                 whileInView={{ width: '100%' }}
                 viewport={{ once: true }}
                 transition={{ duration: 3, delay: 0.5, ease: "easeInOut" }}
-                className="h-full bg-[#FF6E42] w-1/4 absolute top-0 left-0 "
+                className="h-full bg-[#D5001C] w-1/4 absolute top-0 left-0 "
               />
             </div>
 
@@ -3749,26 +3749,26 @@ Furnish: ${searchFurnishStatus}
               transition={{ delay: 1.5 }}
               className="flex flex-col items-center mt-12 sm:mt-20 md:mt-32"
             >
-              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-[#FF6E42] rotate-45 mb-4 sm:mb-8 shadow-[0_16px_32px_-12px_rgba(255,110,66,0.55)] flex items-center justify-center">
+              <div className="w-7 h-7 sm:w-8 sm:h-8 bg-[#D5001C] rotate-45 mb-4 sm:mb-8 shadow-[0_16px_32px_-12px_rgba(213,0,28,0.55)] flex items-center justify-center">
                 <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rotate-45"></div>
               </div>
-              <span className="text-[#092634] font-display font-black text-[10px] sm:text-[11px] tracking-[0.4em] sm:tracking-[0.6em] uppercase">Find • Invest • Grow</span>
+              <span className="text-[#111111] font-display font-black text-[10px] sm:text-[11px] tracking-[0.4em] sm:tracking-[0.6em] uppercase">Find • Invest • Grow</span>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Area Guide Section - Interactive Map */}
-      <section id="explore" className="px-4 sm:px-8 lg:px-24 py-10 sm:py-16 md:py-24 bg-[#faf6ec]">
+      <section id="explore" className="px-4 sm:px-8 lg:px-24 py-10 sm:py-16 md:py-24 bg-[#F7F7F5]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 md:gap-12 mb-8 sm:mb-12 md:mb-20">
           <div className="max-w-3xl">
             <p className="text-porsche-red text-[10px] sm:text-[12px] tracking-[0.4em] sm:tracking-[0.5em] uppercase font-black mb-3 sm:mb-5">Location Intelligence</p>
-            <h2 className="text-3xl sm:text-6xl md:text-8xl lg:text-[10rem] font-display font-black text-[#092634] tracking-tighter leading-[0.85]">
+            <h2 className="text-3xl sm:text-6xl md:text-8xl lg:text-[10rem] font-display font-black text-[#111111] tracking-tighter leading-[0.85]">
               ZONE<br />
               <span className="text-porsche-red">EXPLORER.</span>
             </h2>
           </div>
-          <p className="text-[#092634]/55 text-xs sm:text-sm md:text-base max-w-md leading-relaxed font-light">
+          <p className="text-[#111111]/55 text-xs sm:text-sm md:text-base max-w-md leading-relaxed font-light">
             Location is a position. Take it deliberately. District intelligence across the UAE's investment zones — yields, supply, and who the buyer is at exit.
           </p>
         </div>
@@ -4024,7 +4024,7 @@ Furnish: ${searchFurnishStatus}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-24 sm:bottom-6 right-3 sm:right-6 z-[140] w-[calc(100vw-24px)] max-w-[320px] sm:w-[330px] bg-[#092634]/92 backdrop-blur-xl text-white p-4 border border-white/15 shadow-[0_24px_60px_rgba(4,20,31,0.45)] rounded-[1.6rem] overflow-hidden group cursor-pointer"
+            className="fixed bottom-24 sm:bottom-6 right-3 sm:right-6 z-[140] w-[calc(100vw-24px)] max-w-[320px] sm:w-[330px] bg-[#111111]/92 backdrop-blur-xl text-white p-4 border border-white/15 shadow-[0_24px_60px_rgba(10,10,10,0.45)] rounded-[1.6rem] overflow-hidden group cursor-pointer"
             onClick={() => {
               setSelectedBlogId(BLOG_POSTS[0].id);
               setView('blog');
@@ -4034,13 +4034,13 @@ Furnish: ${searchFurnishStatus}
             }}
           >
             {/* Top red Accent bar */}
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#ff6e42]" />
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#D5001C]" />
             
             <div className="flex items-start justify-between gap-3 mb-2.5">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff6e42] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff6e42]"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D5001C] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D5001C]"></span>
                 </span>
                 <span className="text-[9px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-black text-white/50">
                   Market Note • {BLOG_POSTS[0].date}
@@ -4052,14 +4052,14 @@ Furnish: ${searchFurnishStatus}
                   setShowNewsPopup(false);
                   localStorage.setItem('news-popup-dismissed-v2', 'true');
                 }}
-                className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/40 transition-colors hover:bg-white/5 hover:text-[#ff6e42] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42]"
+                className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/40 transition-colors hover:bg-white/5 hover:text-[#D5001C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
                 aria-label="Dismiss news alert"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <h4 className="text-sm font-display font-black uppercase tracking-tight leading-snug group-hover:text-[#ff6e42] transition-colors duration-500 mb-1.5 line-clamp-2">
+            <h4 className="text-sm font-display font-black uppercase tracking-tight leading-snug group-hover:text-[#D5001C] transition-colors duration-500 mb-1.5 line-clamp-2">
               {BLOG_POSTS[0].title}
             </h4>
             
@@ -4081,7 +4081,7 @@ Furnish: ${searchFurnishStatus}
               />
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] tracking-widest uppercase font-black text-[#ff6e42] group-hover:translate-x-1 transition-transform duration-500">
+            <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] tracking-widest uppercase font-black text-[#D5001C] group-hover:translate-x-1 transition-transform duration-500">
               <span>Read the note</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>

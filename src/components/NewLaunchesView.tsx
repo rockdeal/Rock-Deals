@@ -460,7 +460,7 @@ export const NewLaunchesView: React.FC<NewLaunchesViewProps> = ({
                       </div>
                       <div>
                         <p className="text-[9px] font-technical uppercase tracking-widest text-dark/40">Est. ROI</p>
-                        <p className="text-xs font-technical font-bold text-emerald-600 flex items-center gap-0.5">
+                        <p className="text-xs font-technical font-bold text-[#D5001C] flex items-center gap-0.5">
                           <TrendingUp className="w-3 h-3" />
                           {project.roiEstimate}
                         </p>
@@ -488,7 +488,7 @@ export const NewLaunchesView: React.FC<NewLaunchesViewProps> = ({
 
                     <button
                       onClick={() => openWhatsApp(project)}
-                      className="px-3 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white transition-colors flex items-center justify-center min-h-[44px]"
+                      className="px-3 py-2.5 bg-[#111111] hover:bg-[#D5001C] text-white transition-colors flex items-center justify-center min-h-[44px]"
                       title="Direct WhatsApp Allocation"
                       aria-label="Direct WhatsApp Allocation"
                     >
@@ -702,7 +702,7 @@ export const NewLaunchesView: React.FC<NewLaunchesViewProps> = ({
                     </div>
                     <div>
                       <p className="text-[10px] font-technical uppercase tracking-widest text-dark/40 mb-1">Estimated ROI</p>
-                      <p className="text-xl font-display font-black text-emerald-600">{selectedProject.roiEstimate}</p>
+                      <p className="text-xl font-display font-black text-[#D5001C]">{selectedProject.roiEstimate}</p>
                       <p className="text-[10px] text-dark/50 mt-0.5">High Rental Yield</p>
                     </div>
                   </div>
@@ -779,7 +779,7 @@ export const NewLaunchesView: React.FC<NewLaunchesViewProps> = ({
                     </div>
                     <div className="flex items-center justify-between text-[11px] font-technical uppercase tracking-wider text-dark/50 pt-1">
                       <span>Tap any image to inspect high-resolution render</span>
-                      <span className="text-emerald-700 font-bold">Official Direct Developer Imagery</span>
+                      <span className="text-[#111111] font-bold">Official Direct Developer Imagery</span>
                     </div>
                   </div>
 
@@ -797,7 +797,7 @@ export const NewLaunchesView: React.FC<NewLaunchesViewProps> = ({
                       </div>
                     ))}
                     <div className="flex items-start gap-2.5 p-3 bg-gray-50 border border-gray-100 text-xs font-medium text-dark/80">
-                      <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <ShieldCheck className="w-4 h-4 text-[#D5001C] shrink-0 mt-0.5" />
                       <span>DLD Approved & RERA Escrow Account Guaranteed</span>
                     </div>
                   </div>
@@ -884,7 +884,7 @@ export const NewLaunchesView: React.FC<NewLaunchesViewProps> = ({
 
                   <button
                     onClick={() => openWhatsApp(selectedProject)}
-                    className="w-full sm:w-auto px-6 py-4 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black tracking-[0.15em] uppercase transition-colors flex items-center justify-center gap-2 min-h-[48px]"
+                    className="w-full sm:w-auto px-6 py-4 bg-[#111111] hover:bg-[#D5001C] text-white text-xs font-black tracking-[0.15em] uppercase transition-colors flex items-center justify-center gap-2 min-h-[48px]"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>Instant WhatsApp VIP Desk</span>
@@ -909,7 +909,7 @@ export const NewLaunchesView: React.FC<NewLaunchesViewProps> = ({
               <div className="sm:hidden sticky bottom-0 left-0 right-0 p-3 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-2xl flex items-center gap-2 z-40">
                 <button
                   onClick={() => openWhatsApp(selectedProject)}
-                  className="flex-1 py-3 bg-emerald-600 active:bg-emerald-700 text-white text-[11px] font-technical font-black tracking-wider uppercase rounded-xl flex items-center justify-center gap-1.5 shadow-md"
+                  className="flex-1 py-3 bg-[#111111] active:bg-[#D5001C] text-white text-[11px] font-technical font-black tracking-wider uppercase rounded-xl flex items-center justify-center gap-1.5 shadow-md"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp</span>

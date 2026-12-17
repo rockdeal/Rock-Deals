@@ -8,9 +8,15 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-luxury: "Playfair Display", serif;
   --font-script: "Satisfy", cursive;
-  --color-gold: #C9A84C;
-  --color-dark: #0a0a0a;
-  --color-porsche-red: #d5001c;
+  /* Rock Deals brand palette — red, white, off-white, greys, black only */
+  --color-brand-red: #D5001C;
+  --color-porsche-red: #D5001C;
+  --color-ink: #111111;
+  --color-dark: #0A0A0A;
+  --color-off-white: #F7F7F5;
+  --color-panel: #F0F0EE;
+  --color-hairline: #E2E2E0;
+  --color-soft-grey: #6B6B6B;
 }
 
 @layer utilities {
