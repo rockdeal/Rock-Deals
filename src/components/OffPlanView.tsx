@@ -424,7 +424,7 @@ export const OffPlanView: React.FC<OffPlanViewProps> = ({
                     </button>
                     <button
                       onClick={() => openWhatsApp(project)}
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-technical font-black tracking-widest uppercase py-3 rounded-xl transition-colors flex items-center justify-center gap-1.5"
+                      className="w-full bg-[#111111] hover:bg-[#D5001C] text-white text-[11px] font-technical font-black tracking-widest uppercase py-3 rounded-xl transition-colors flex items-center justify-center gap-1.5"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       WhatsApp
@@ -698,7 +698,7 @@ export const OffPlanView: React.FC<OffPlanViewProps> = ({
                     </div>
                     <div className="flex items-center justify-between text-[11px] font-technical uppercase tracking-wider text-dark/50 pt-1">
                       <span>Tap any image to inspect high-resolution render</span>
-                      <span className="text-emerald-700 font-bold">Official Direct Developer Imagery</span>
+                      <span className="text-[#111111] font-bold">Official Direct Developer Imagery</span>
                     </div>
                   </div>
 
@@ -795,7 +795,7 @@ export const OffPlanView: React.FC<OffPlanViewProps> = ({
                   <div className="flex items-center gap-3 w-full md:w-auto">
                     <button
                       onClick={() => openWhatsApp(selectedProject)}
-                      className="flex-1 md:flex-none bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-technical font-black tracking-widest uppercase px-6 py-4 rounded-xl transition-colors flex items-center justify-center gap-2"
+                      className="flex-1 md:flex-none bg-[#111111] hover:bg-[#D5001C] text-white text-xs font-technical font-black tracking-widest uppercase px-6 py-4 rounded-xl transition-colors flex items-center justify-center gap-2"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>WhatsApp Brochure</span>
@@ -805,7 +805,7 @@ export const OffPlanView: React.FC<OffPlanViewProps> = ({
                         setSelectedProject(null);
                         onEnquire(selectedProject.name);
                       }}
-                      className="flex-1 md:flex-none bg-porsche-red hover:bg-red-700 text-white text-xs font-technical font-black tracking-widest uppercase px-6 py-4 rounded-xl transition-colors"
+                      className="flex-1 md:flex-none bg-porsche-red hover:bg-[#D5001C] text-white text-xs font-technical font-black tracking-widest uppercase px-6 py-4 rounded-xl transition-colors"
                     >
                       Request Callback
                     </button>
@@ -817,7 +817,7 @@ export const OffPlanView: React.FC<OffPlanViewProps> = ({
               <div className="sm:hidden sticky bottom-0 left-0 right-0 p-3 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-2xl flex items-center gap-2 z-40">
                 <button
                   onClick={() => openWhatsApp(selectedProject)}
-                  className="flex-1 py-3 bg-emerald-600 active:bg-emerald-700 text-white text-[11px] font-technical font-black tracking-wider uppercase rounded-xl flex items-center justify-center gap-1.5 shadow-md"
+                  className="flex-1 py-3 bg-[#111111] active:bg-[#D5001C] text-white text-[11px] font-technical font-black tracking-wider uppercase rounded-xl flex items-center justify-center gap-1.5 shadow-md"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>WhatsApp</span>

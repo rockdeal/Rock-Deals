@@ -193,7 +193,7 @@ export const PropertyCompareModal: React.FC<PropertyCompareModalProps> = ({
                             />
                             <div className="absolute bottom-2 left-2 flex flex-wrap gap-1">
                               {isLowestPrice && (
-                                <span className="px-2 py-0.5 bg-emerald-600 text-white text-[8px] font-black uppercase tracking-wider">
+                                <span className="px-2 py-0.5 bg-[#111111] text-white text-[8px] font-black uppercase tracking-wider">
                                   Best Price Point
                                 </span>
                               )}
@@ -330,10 +330,10 @@ export const PropertyCompareModal: React.FC<PropertyCompareModalProps> = ({
                     </p>
                     <div className="grid grid-cols-3 gap-4 font-technical text-dark">
                       {properties.map(p => (
-                        <div key={p.id} className="flex items-center gap-1.5 bg-emerald-50/70 border border-emerald-200/50 p-2.5">
-                          <TrendingUp className="w-3.5 h-3.5 text-emerald-600" />
-                          <span className="font-black text-emerald-700">{p.estimatedROI}</span>
-                          <span className="text-[10px] text-emerald-600/70 ml-auto uppercase font-bold">Projected</span>
+                        <div key={p.id} className="flex items-center gap-1.5 bg-[#F0F0EE] border border-[#E2E2E0] p-2.5">
+                          <TrendingUp className="w-3.5 h-3.5 text-[#D5001C]" />
+                          <span className="font-black text-[#111111]">{p.estimatedROI}</span>
+                          <span className="text-[10px] text-[#D5001C]/70 ml-auto uppercase font-bold">Projected</span>
                         </div>
                       ))}
                     </div>
@@ -377,8 +377,8 @@ export const PropertyCompareModal: React.FC<PropertyCompareModalProps> = ({
                     <div className="grid grid-cols-3 gap-4 font-technical text-dark">
                       {properties.map(p => (
                         <div key={p.id} className="flex items-center gap-1.5 bg-gray-50 p-2.5">
-                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                          <span className="font-bold text-emerald-700">0% Commission</span>
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#D5001C]" />
+                          <span className="font-bold text-[#111111]">0% Commission</span>
                           <span className="text-[10px] text-dark/50 ml-auto">Free DLD Advisory</span>
                         </div>
                       ))}

@@ -145,7 +145,7 @@ export const SocialShare: React.FC<SocialShareProps> = ({
           title={copied ? 'Link Copied!' : 'Copy Link'}
           className={`h-7 px-2 flex items-center gap-1 transition-all duration-300 border text-[9px] font-black uppercase tracking-wider ${
             copied
-              ? 'bg-green-600 border-green-600 text-white'
+              ? 'bg-[#111111] border-[#111111] text-white'
               : theme === 'dark'
                 ? 'bg-white/5 border-white/10 text-white/70 hover:bg-porsche-red hover:border-porsche-red hover:text-white'
                 : 'bg-gray-100 border-gray-200 text-dark/70 hover:bg-porsche-red hover:border-porsche-red hover:text-white'
@@ -195,7 +195,7 @@ export const SocialShare: React.FC<SocialShareProps> = ({
           title={copied ? 'Link Copied!' : 'Copy Link'}
           className={`w-6 h-6 flex items-center justify-center transition-all duration-300 border ${
             copied
-              ? 'bg-green-600 border-green-600 text-white'
+              ? 'bg-[#111111] border-[#111111] text-white'
               : theme === 'dark'
                 ? 'bg-white/5 border-white/10 text-white/60 hover:bg-porsche-red hover:border-porsche-red hover:text-white'
                 : 'bg-gray-50 border-gray-200 text-dark/60 hover:bg-porsche-red hover:border-porsche-red hover:text-white'
@@ -248,7 +248,7 @@ export const SocialShare: React.FC<SocialShareProps> = ({
             onClick={handleCopyLink}
             className={`flex items-center gap-2 px-3.5 py-2 border text-[10px] font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${
               copied
-                ? 'bg-green-600 border-green-600 text-white'
+                ? 'bg-[#111111] border-[#111111] text-white'
                 : 'bg-dark border-dark text-white hover:bg-porsche-red hover:border-porsche-red'
             }`}
           >

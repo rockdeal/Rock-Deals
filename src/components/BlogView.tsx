@@ -316,7 +316,7 @@ export default function BlogView({ onBack, onEnquire, initialPostId }: { onBack:
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6 mb-8">
                 <div className="flex items-center gap-3">
-                  <div className="w-3 h-3 bg-green-500 rounded-full animate-ping"></div>
+                  <div className="w-3 h-3 bg-[#111111] rounded-full animate-ping"></div>
                   <span className="text-[11px] tracking-[0.3em] uppercase font-black text-white/50">DLD Real-Time Feed</span>
                 </div>
                 <span className="text-[11px] tracking-widest font-technical text-porsche-red uppercase font-bold bg-porsche-red/10 px-3 py-1.5">{feedDate}</span>
@@ -446,7 +446,7 @@ export default function BlogView({ onBack, onEnquire, initialPostId }: { onBack:
                 <button 
                   type="submit"
                   disabled={emailSubscribed}
-                  className={`w-full py-3.5 text-[10px] tracking-[0.3em] uppercase font-black transition-all duration-500 flex items-center justify-center gap-2 ${emailSubscribed ? 'bg-green-600 text-white' : 'bg-dark text-white hover:bg-porsche-red'}`}
+                  className={`w-full py-3.5 text-[10px] tracking-[0.3em] uppercase font-black transition-all duration-500 flex items-center justify-center gap-2 ${emailSubscribed ? 'bg-[#111111] text-white' : 'bg-dark text-white hover:bg-porsche-red'}`}
                 >
                   {emailSubscribed ? (
                     <>
