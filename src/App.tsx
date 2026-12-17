@@ -1578,7 +1578,7 @@ const DubaiMap = ({ onSearch }: { onSearch?: (filter: string) => void }) => {
               {/* Direct Actions */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-4 border-t border-white/10">
                 <motion.a
-                  href="#property-types"
+                  href="#selection"
                   onClick={() => onSearch?.(activeZone.name)}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
@@ -1855,7 +1855,7 @@ const PROPERTIES: PropertyItem[] = [
     paymentPlan: 'Cash or Mortgage',
     estimatedROI: '8.6% - 10.1%',
     amenities: ['Creek Marina Boardwalk', 'Creek Beach Access', 'Infinity Pool', 'Central Park Views', 'Supermarket & Cafes'],
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800' 
+    image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&q=80&w=800' 
   },
   { 
     id: 14, 
@@ -1874,7 +1874,7 @@ const PROPERTIES: PropertyItem[] = [
     paymentPlan: 'Immediate Cash Settlement',
     estimatedROI: '8.0% - 9.8%',
     amenities: ['Private Mooring Jetty', 'Direct Open Sea Views', 'Private Cinema & Spa', 'Basement 4-Car Garage', 'Smart Automation'],
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=800' 
+    image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&q=80&w=800' 
   },
   { 
     id: 15, 
@@ -1893,7 +1893,7 @@ const PROPERTIES: PropertyItem[] = [
     paymentPlan: '80/20 Payment Scheme',
     estimatedROI: '8.4% - 10.2%',
     amenities: ['360° Cruise Terminal Views', 'Private Infinity Sky Pool', 'Superyacht Berths', 'Valet & Concierge', 'Executive Lounge'],
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=800' 
+    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&q=80&w=800' 
   },
   { 
     id: 16, 
@@ -1912,7 +1912,7 @@ const PROPERTIES: PropertyItem[] = [
     paymentPlan: '60/40 Plan',
     estimatedROI: '7.8% - 9.5%',
     amenities: ['Double Private Beachfront', 'Private Sunset Deck', 'Elevator to All Floors', 'Rooftop Solarium', 'Smart Home AI Integration'],
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800' 
+    image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&q=80&w=800' 
   },
   { 
     id: 17, 
@@ -1931,7 +1931,7 @@ const PROPERTIES: PropertyItem[] = [
     paymentPlan: '70/30 Handover',
     estimatedROI: '6.5% - 8.2%',
     amenities: ['Bulgari Resort Privileges', 'Private Island Marina', 'Dedicated Butler Team', 'Private Heated Pool', 'Private Yacht Slip'],
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=800' 
+    image: 'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&q=80&w=800' 
   },
   { 
     id: 18, 
@@ -1950,7 +1950,7 @@ const PROPERTIES: PropertyItem[] = [
     paymentPlan: '80/20 with 10% Down',
     estimatedROI: '8.9% - 11.2%',
     amenities: ['Unobstructed Skyline Views', 'Resort-Style Infinity Pool', 'Direct Island Park Access', 'Concierge & Valet', 'State-of-the-Art Gym'],
-    image: 'https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&q=80&w=800' 
+    image: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=800' 
   },
   { 
     id: 19, 
@@ -1969,7 +1969,7 @@ const PROPERTIES: PropertyItem[] = [
     paymentPlan: '1% Monthly Payment Plan',
     estimatedROI: '9.2% - 11.8%',
     amenities: ['Crystal Blue Swimmable Lagoons', 'Moroccan Spa & Hammam', 'Private Floating Amphitheatre', 'Kids Water Park', 'Sandy Beaches'],
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&q=80&w=800' 
+    image: 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&q=80&w=800' 
   },
   { 
     id: 20, 
@@ -2007,7 +2007,7 @@ const PROPERTIES: PropertyItem[] = [
     paymentPlan: '50/50 Payment Scheme',
     estimatedROI: '8.7% - 10.5%',
     amenities: ['5-Star Kempinski Hotel Concierge', 'Marina Water Taxi Access', 'Zen Gardens & Padel Courts', 'Private Chef Services', 'Panoramic Balcony'],
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800' 
+    image: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80&w=800' 
   },
   { 
     id: 22, 
@@ -2026,7 +2026,7 @@ const PROPERTIES: PropertyItem[] = [
     paymentPlan: '80/20 Direct Developer',
     estimatedROI: '7.8% - 9.6%',
     amenities: ['Swimmable Water Canals', 'Private Gated Compound', 'Wellness Center & Spa', 'Jogging & Cycling Trails', 'International Golf Course Nearby'],
-    image: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=800' 
+    image: 'https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&q=80&w=800' 
   },
 ];
 
@@ -3341,7 +3341,6 @@ export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeFilter, setActiveFilter] = useState('All Properties');
-  const [showAllProperties, setShowAllProperties] = useState(false);
 
   // Deterministic daily rotation seed based on calendar date so top 8-10 listings rotate fresh every single day
   const dailyRotatedProperties = useMemo(() => {
@@ -3351,15 +3350,6 @@ export default function App() {
     return [...PROPERTIES.slice(offset), ...PROPERTIES.slice(0, offset)];
   }, []);
 
-  const displayProperties = useMemo(() => {
-    const filtered = dailyRotatedProperties.filter(
-      p => activeFilter === 'All Properties' || p.category === activeFilter
-    );
-    if (!showAllProperties && filtered.length > 9) {
-      return filtered.slice(0, 9);
-    }
-    return filtered;
-  }, [dailyRotatedProperties, activeFilter, showAllProperties]);
   
   // Compare Properties State (Max 3 units side-by-side)
   const [compareList, setCompareList] = useState<number[]>([]);
@@ -3416,11 +3406,11 @@ export default function App() {
       }
     }
 
-    const isDismissed = sessionStorage.getItem('news-popup-dismissed');
+    const isDismissed = localStorage.getItem('news-popup-dismissed-v2');
     if (isDismissed !== 'true' && view !== 'blog' && view !== 'off-plan' && view !== 'new-launches') {
       const timer = setTimeout(() => {
         setShowNewsPopup(true);
-      }, 4000);
+      }, 12000);
       return () => clearTimeout(timer);
     } else {
       setShowNewsPopup(false);
@@ -3449,17 +3439,18 @@ export default function App() {
 
   // Enquiry Modal State
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
-  const [enquiryForm, setEnquiryForm] = useState({ name: '', email: '', mobile: '' });
+  const [enquiryForm, setEnquiryForm] = useState({ name: '', email: '', mobile: '', property: '' });
 
   const handleEnquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = `New Property Enquiry from ${enquiryForm.name}`;
+    const subject = enquiryForm.property ? `Property Enquiry: ${enquiryForm.property}` : `New Property Enquiry from ${enquiryForm.name}`;
     const body = `
 Enquiry Details:
 ----------------
 Name: ${enquiryForm.name}
 Email: ${enquiryForm.email}
 Mobile: ${enquiryForm.mobile}
+Property: ${enquiryForm.property || 'General enquiry'}
 
 Search Criteria:
 ----------------
@@ -3474,7 +3465,7 @@ Furnish: ${searchFurnishStatus}
     
     window.location.href = `mailto:info@rock-deals.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setIsEnquiryModalOpen(false);
-    setEnquiryForm({ name: '', email: '', mobile: '' });
+    setEnquiryForm({ name: '', email: '', mobile: '', property: '' });
   };
 
   useEffect(() => {
@@ -3570,7 +3561,7 @@ Furnish: ${searchFurnishStatus}
             <div className="hidden lg:flex items-center justify-end flex-1">
               <div className={`flex items-center transition-all duration-500 ${isScrolled ? 'gap-6 xl:gap-10' : 'gap-8 xl:gap-12'}`}>
                 {[
-                  { name: 'Properties', href: '#property-types' },
+                  { name: 'Properties', href: '#selection' },
                   { 
                     name: 'NEW LAUNCHES', 
                     onClick: () => setView('new-launches'),
@@ -3645,7 +3636,7 @@ Furnish: ${searchFurnishStatus}
               </div>
               <div className="flex flex-col gap-6 md:gap-8">
                 {[
-                  { name: 'Properties', href: '#property-types' },
+                  { name: 'Properties', href: '#selection' },
                   { name: 'NEW LAUNCHES (41 LIVE)', onClick: () => setView('new-launches'), highlight: true },
                   { name: 'OFF PLAN PROJECTS', onClick: () => { setOffPlanInitialSearch(''); setView('off-plan'); }, highlight: false },
                   { name: 'Daily News', onClick: () => setView('blog') },
@@ -3780,13 +3771,11 @@ Furnish: ${searchFurnishStatus}
                       setView('off-plan');
                     } else if (tab === 'BUY') {
                       setActiveFilter('All Properties');
-                      setShowAllProperties(false);
-                      const el = document.getElementById('property-types');
+                      const el = document.getElementById('selection');
                       el?.scrollIntoView({ behavior: 'smooth' });
                     } else if (tab === 'RENT') {
                       setActiveFilter('Apartments');
-                      setShowAllProperties(false);
-                      const el = document.getElementById('property-types');
+                      const el = document.getElementById('selection');
                       el?.scrollIntoView({ behavior: 'smooth' });
                     }
                   }}
@@ -3995,8 +3984,7 @@ Furnish: ${searchFurnishStatus}
                   type="button"
                   onClick={() => {
                     setActiveFilter('All Properties');
-                    setShowAllProperties(false);
-                    const el = document.getElementById('property-types');
+                    const el = document.getElementById('selection');
                     el?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className="px-2.5 sm:px-3 py-1 bg-white/10 hover:bg-porsche-red hover:text-white border border-white/15 rounded-full text-white/90 text-[10px] font-technical uppercase tracking-wider transition-all flex items-center gap-1 shadow-sm active:scale-95"
@@ -4008,8 +3996,7 @@ Furnish: ${searchFurnishStatus}
                   type="button"
                   onClick={() => {
                     setActiveFilter('Luxury Villas');
-                    setShowAllProperties(false);
-                    const el = document.getElementById('property-types');
+                    const el = document.getElementById('selection');
                     el?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className="px-2.5 sm:px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/15 rounded-full text-white/80 hover:text-white text-[10px] font-technical uppercase tracking-wider transition-all active:scale-95"
@@ -4020,8 +4007,7 @@ Furnish: ${searchFurnishStatus}
                   type="button"
                   onClick={() => {
                     setActiveFilter('Apartments');
-                    setShowAllProperties(false);
-                    const el = document.getElementById('property-types');
+                    const el = document.getElementById('selection');
                     el?.scrollIntoView({ behavior: 'smooth' });
                   }}
                   className="px-2.5 sm:px-3 py-1 bg-white/10 hover:bg-white/20 border border-white/15 rounded-full text-white/80 hover:text-white text-[10px] font-technical uppercase tracking-wider transition-all active:scale-95"
@@ -4049,9 +4035,9 @@ Furnish: ${searchFurnishStatus}
         daily={dailyRotatedProperties.slice(0, 9)}
         compareList={compareList}
         onToggleCompare={toggleCompare}
-        onEnquire={() => setIsEnquiryModalOpen(true)}
+        onEnquire={(title) => { setEnquiryForm(prev => ({ ...prev, property: title })); setIsEnquiryModalOpen(true); }}
         onExploreAll={() => {
-          const el = document.getElementById('property-types');
+          const el = document.getElementById('selection');
           el?.scrollIntoView({ behavior: 'smooth' });
         }}
         onOpenOffPlan={() => { setOffPlanInitialSearch(''); setView('off-plan'); window.scrollTo({ top: 0 }); }}
@@ -4146,190 +4132,6 @@ Furnish: ${searchFurnishStatus}
             ))}
           </div>
         </div>
-      </section>
-
-      {/* Property Types Section (Filtered Grid) */}
-      <section id="property-types" className="px-4 sm:px-8 lg:px-24 py-10 sm:py-16 md:py-24 bg-white">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-14 md:mb-20 gap-6 md:gap-12">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-3 sm:mb-5">
-              <span className="w-8 h-[2px] bg-porsche-red"></span>
-              <p className="text-porsche-red text-[10px] sm:text-[12px] tracking-[0.3em] sm:tracking-[0.45em] uppercase font-black flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span>
-                  {showAllProperties
-                    ? `Full Portfolio • All ${PROPERTIES.length} Verified Properties`
-                    : `Daily curation • ${displayProperties.length} units • Selected this morning`}
-                </span>
-              </p>
-            </div>
-            <h2 className="text-4xl sm:text-6xl md:text-8xl lg:text-[10rem] font-display font-black text-dark tracking-tighter leading-[0.8]">
-              THE CURRENT<br />
-              <span className="text-porsche-red">FILE.</span>
-            </h2>
-          </div>
-          <div className="flex flex-col items-start md:items-end gap-3">
-            <p className="text-dark/50 text-xs sm:text-sm md:text-base max-w-md leading-relaxed font-light text-left md:text-right">
-              {showAllProperties
-                ? `Browsing full inventory of ${PROPERTIES.length} verified UAE properties. Select up to 3 units to compare side-by-side.`
-                : `Today's ${displayProperties.length}. Prices and availability confirmed with the developer or owner before publication. Terms are stated as they are. Nothing is dressed up.`
-              }
-            </p>
-            <div className="flex items-center gap-2 flex-wrap">
-              {PROPERTIES.filter(p => activeFilter === 'All Properties' || p.category === activeFilter).length > 9 && (
-                <button
-                  onClick={() => setShowAllProperties(!showAllProperties)}
-                  className="px-4 py-2 rounded-full border border-dark/20 text-dark hover:border-porsche-red hover:text-porsche-red text-[11px] font-technical font-bold uppercase tracking-wider transition-all shadow-sm"
-                >
-                  {showAllProperties ? 'Show Daily Top 9' : `View All (${PROPERTIES.filter(p => activeFilter === 'All Properties' || p.category === activeFilter).length})`}
-                </button>
-              )}
-              {compareList.length > 0 && (
-                <button
-                  onClick={() => setIsCompareModalOpen(true)}
-                  className="px-4 py-2 bg-dark hover:bg-porsche-red text-white text-[11px] font-technical uppercase font-bold tracking-wider flex items-center gap-2 shadow-lg transition-colors rounded-full"
-                >
-                  <Layers className="w-3.5 h-3.5 text-porsche-red" />
-                  <span>Compare ({compareList.length}/3)</span>
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          <AnimatePresence mode="popLayout">
-            {displayProperties.map((prop) => (
-              <motion.div 
-                layout
-                key={prop.id}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className={`group relative aspect-[3/2] rounded-3xl md:rounded-[2rem] overflow-hidden bg-gray-100 cursor-pointer transition-all duration-300 ${
-                  compareList.includes(prop.id) ? 'ring-4 ring-porsche-red shadow-2xl' : ''
-                }`}
-              >
-                <img 
-                  src={prop.image} 
-                  className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
-                  alt={prop.title}
-                  referrerPolicy="no-referrer"
-                />
-                
-                {/* Subtle Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
-                
-                {/* Category Badge */}
-                <div className="absolute top-4 sm:top-6 left-5 sm:left-7 z-10">
-                  <span className="text-white/80 text-[11px] sm:text-[12px] font-black tracking-[0.25em] uppercase bg-dark/60 backdrop-blur-md px-2.5 py-1">
-                    {prop.category}
-                  </span>
-                </div>
-
-                {/* Compare Toggle Button */}
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    toggleCompare(prop.id);
-                  }}
-                  className={`absolute top-4 sm:top-6 right-5 sm:right-7 z-20 px-3 py-1.5 rounded-full text-[10px] font-technical uppercase font-bold tracking-wider flex items-center gap-1.5 backdrop-blur-md transition-all shadow-md ${
-                    compareList.includes(prop.id)
-                      ? 'bg-porsche-red text-white ring-2 ring-white/60 shadow-[0_0_15px_rgba(213,0,28,0.5)]'
-                      : 'bg-black/65 text-white/90 hover:bg-black/90 hover:text-white border border-white/20'
-                  }`}
-                  title={compareList.includes(prop.id) ? 'Remove from comparison' : 'Add to side-by-side comparison (max 3)'}
-                >
-                  <Layers className={`w-3.5 h-3.5 ${compareList.includes(prop.id) ? 'text-white' : 'text-porsche-red'}`} />
-                  <span>{compareList.includes(prop.id) ? 'Comparing' : '+ Compare'}</span>
-                </button>
-
-                {/* Content Overlay */}
-                <div className="absolute bottom-6 sm:bottom-8 left-5 sm:left-8 right-5 sm:right-8 flex items-center justify-between pointer-events-none">
-                  <div className="flex flex-col max-w-[80%]">
-                    <p className="text-[10px] font-technical uppercase tracking-widest text-white/60 mb-0.5">
-                      {prop.developer}
-                    </p>
-                    <h3 className="text-white font-technical font-bold text-lg sm:text-2xl tracking-tight uppercase flex items-center line-clamp-1">
-                      {prop.title}
-                      <span className="text-porsche-red ml-1">.</span>
-                    </h3>
-                    <p className="text-white/70 text-[11px] sm:text-[12px] tracking-[0.15em] uppercase font-medium mt-1 truncate">
-                      {prop.location} — <span className="text-porsche-red font-bold">{prop.price}</span> ({prop.builtUpArea})
-                    </p>
-                  </div>
-                  
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:border-white transition-all duration-500 shrink-0">
-                    <ArrowRight className="w-4 h-4 text-white group-hover:text-dark transition-colors" />
-                  </div>
-                </div>
-
-                {prop.category === 'Off-Plan' ? (
-                  <button 
-                    onClick={() => {
-                      const cleanSearch = prop.title.split('|')[0].replace('by', '').trim();
-                      setOffPlanInitialSearch(cleanSearch);
-                      setView('off-plan');
-                    }}
-                    className="absolute inset-0 z-10 w-full h-full text-transparent cursor-pointer"
-                    aria-label={`View ${prop.title}`}
-                  />
-                ) : (
-                  <button 
-                    onClick={() => {
-                      setIsEnquiryModalOpen(true);
-                    }}
-                    className="absolute inset-0 z-10 w-full h-full text-transparent cursor-pointer"
-                    aria-label={`Enquire about ${prop.title}`}
-                  />
-                )}
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
-        
-        {displayProperties.length === 0 && (
-          <div className="py-20 text-center">
-            <p className="text-dark/20 text-xl font-light tracking-widest uppercase">No properties found in this category.</p>
-          </div>
-        )}
-
-        {/* View All / Collapse Control to maintain lightweight feel */}
-        {!showAllProperties && PROPERTIES.filter(p => activeFilter === 'All Properties' || p.category === activeFilter).length > 9 && (
-          <div className="mt-12 sm:mt-16 text-center flex flex-col items-center justify-center gap-3">
-            <button
-              onClick={() => setShowAllProperties(true)}
-              className="px-8 py-4 bg-dark hover:bg-porsche-red text-white text-[11px] sm:text-xs font-technical font-bold tracking-[0.25em] uppercase rounded-xl transition-all shadow-xl hover:shadow-[0_0_25px_rgba(213,0,28,0.4)] flex items-center gap-3 group active:scale-95"
-            >
-              <span>Explore All {PROPERTIES.filter(p => activeFilter === 'All Properties' || p.category === activeFilter).length} Available Listings</span>
-              <ArrowRight className="w-4 h-4 text-porsche-red group-hover:text-white transition-colors group-hover:translate-x-1" />
-            </button>
-            <p className="text-dark/40 text-[11px] font-technical uppercase tracking-widest">
-              The list rotates every 24 hours. When a unit leaves the list, it has been taken or withdrawn.
-            </p>
-          </div>
-        )}
-
-        {showAllProperties && (
-          <div className="mt-12 sm:mt-16 text-center">
-            <button
-              onClick={() => {
-                setShowAllProperties(false);
-                const el = document.getElementById('property-types');
-                el?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-dark text-xs font-technical font-bold tracking-[0.2em] uppercase rounded-xl transition-all active:scale-95"
-            >
-              Collapse to today&apos;s nine
-            </button>
-          </div>
-        )}
       </section>
 
       {/* Features Grid */}
@@ -4571,10 +4373,10 @@ Furnish: ${searchFurnishStatus}
               <h4 className="text-dark text-[12px] tracking-[0.4em] uppercase font-black mb-10">Explore</h4>
               <ul className="space-y-5">
                 {[
-                  { name: 'Properties', href: '#property-types' },
+                  { name: 'Properties', href: '#selection' },
                   { name: 'Area Guide', onClick: () => setView('area-guide') },
                   { name: 'Developers', onClick: () => setView('developers') },
-                  { name: 'Gallery', href: '#property-types' },
+                  { name: 'Gallery', href: '#selection' },
                   { name: 'Features', href: '#features' },
                   { name: 'Contact', href: '#contact' }
                 ].map((item) => (
@@ -4602,7 +4404,7 @@ Furnish: ${searchFurnishStatus}
                 {['New Launches', 'Off-Plan', 'Luxury Villas', 'Penthouses', 'Apartments', 'Townhouses'].map((item) => (
                   <li key={item}>
                     <a 
-                      href="#property-types"
+                      href="#selection"
                       onClick={(e) => {
                         if (item === 'New Launches') {
                           e.preventDefault();
@@ -4662,7 +4464,7 @@ Furnish: ${searchFurnishStatus}
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-md bg-white rounded-[2.5rem] p-10 shadow-2xl overflow-hidden"
+              className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overflow-x-hidden bg-white rounded-[2.5rem] p-6 sm:p-10 shadow-2xl"
             >
               {/* Decorative Background */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-porsche-red/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
@@ -4670,7 +4472,7 @@ Furnish: ${searchFurnishStatus}
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <p className="text-porsche-red text-[11px] tracking-[0.4em] uppercase font-black mb-2">Enquiry Form</p>
+                    <p className="text-porsche-red text-[11px] tracking-[0.4em] uppercase font-black mb-2">{enquiryForm.property ? enquiryForm.property.split('|')[0].trim() : 'Enquiry Form'}</p>
                     <h3 className="text-3xl font-display font-black text-dark uppercase tracking-tight">Submit Details<span className="text-porsche-red">.</span></h3>
                   </div>
                   <button 
@@ -4764,43 +4566,43 @@ Furnish: ${searchFurnishStatus}
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ type: 'spring', damping: 20, stiffness: 150 }}
-            className="fixed bottom-20 sm:bottom-6 right-3 sm:right-6 z-[150] w-[calc(100vw-24px)] sm:w-[380px] bg-dark text-white p-4 sm:p-5 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] rounded-none overflow-hidden group cursor-pointer"
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed bottom-24 sm:bottom-6 right-3 sm:right-6 z-[140] w-[calc(100vw-24px)] max-w-[340px] sm:w-[360px] bg-[#092634]/92 backdrop-blur-xl text-white p-5 border border-white/15 shadow-[0_24px_60px_rgba(4,20,31,0.45)] rounded-[1.6rem] overflow-hidden group cursor-pointer"
             onClick={() => {
               setSelectedBlogId(BLOG_POSTS[0].id);
               setView('blog');
               setShowNewsPopup(false);
-              sessionStorage.setItem('news-popup-dismissed', 'true');
+              localStorage.setItem('news-popup-dismissed-v2', 'true');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
             {/* Top red Accent bar */}
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-porsche-red" />
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-[#ff6e42]" />
             
             <div className="flex items-start justify-between gap-3 mb-2.5">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-porsche-red opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-porsche-red"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff6e42] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff6e42]"></span>
                 </span>
                 <span className="text-[9px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-black text-white/50">
-                  Live Market Alert • {BLOG_POSTS[0].date}
+                  Market Note • {BLOG_POSTS[0].date}
                 </span>
               </div>
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   setShowNewsPopup(false);
-                  sessionStorage.setItem('news-popup-dismissed', 'true');
+                  localStorage.setItem('news-popup-dismissed-v2', 'true');
                 }}
-                className="text-white/40 hover:text-porsche-red p-1 transition-colors hover:bg-white/5"
+                className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/40 transition-colors hover:bg-white/5 hover:text-[#ff6e42] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff6e42]"
                 aria-label="Dismiss news alert"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
-            <h4 className="text-sm font-display font-black uppercase tracking-tight leading-snug group-hover:text-porsche-red transition-colors duration-300 mb-1.5 line-clamp-2">
+            <h4 className="text-sm font-display font-black uppercase tracking-tight leading-snug group-hover:text-[#ff6e42] transition-colors duration-500 mb-1.5 line-clamp-2">
               {BLOG_POSTS[0].title}
             </h4>
             
@@ -4822,8 +4624,8 @@ Furnish: ${searchFurnishStatus}
               />
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] tracking-widest uppercase font-black text-porsche-red group-hover:translate-x-1 transition-transform duration-300">
-              <span>Read Full Report</span>
+            <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] tracking-widest uppercase font-black text-[#ff6e42] group-hover:translate-x-1 transition-transform duration-500">
+              <span>Read the note</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
           </motion.div>
