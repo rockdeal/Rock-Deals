@@ -30,14 +30,14 @@ const ZONES: Zone[] = [
     areas: ['The Fronds', 'The Crescent', 'Golden Mile', 'Atlantis', 'Palm Tower'],
     yield: '7.2%', pricePerSqft: '3,200 AED',
     description: 'Iconic waterfront living. Ultra-luxury villas and branded residences on the Arabian Gulf. Scarcity is the thesis; the supply cannot be repeated.',
-    pin: { x: 69, y: 25.5 }, side: 'left', lat: '25.1124° N', lng: '55.1390° E', waterfront: true,
+    pin: { x: 66.5, y: 24 }, side: 'left', lat: '25.1124° N', lng: '55.1390° E', waterfront: true,
   },
   {
     id: 'marina', name: 'Dubai Marina', short: 'Marina', tagline: 'Riviera High-Rise Living',
     areas: ['Dubai Marina Promenade', 'JBR Beach', 'Bluewaters Island', 'Marsa Dubai'],
     yield: '7.8%', pricePerSqft: '2,100 AED',
     description: 'A vibrant waterfront community known for its high-rise towers, luxury yachts, and a bustling promenade with world-class dining and high rental demand.',
-    pin: { x: 75.5, y: 33 }, side: 'right', lat: '25.0805° N', lng: '55.1403° E', waterfront: true,
+    pin: { x: 75.5, y: 35 }, side: 'right', lat: '25.0805° N', lng: '55.1403° E', waterfront: true,
   },
   {
     id: 'downtown', name: 'Downtown Dubai', short: 'Downtown', tagline: 'The Center of Now',
@@ -54,11 +54,11 @@ const ZONES: Zone[] = [
     pin: { x: 85.5, y: 45 }, side: 'left', lat: '25.1880° N', lng: '55.2630° E', waterfront: true,
   },
   {
-    id: 'creek-harbour', name: 'Creek Harbour', short: 'Creek Harbour', tagline: 'Future Waterfront Masterpiece',
+    id: 'creek-harbour', name: 'Creek Harbour', short: 'Creek', tagline: 'Future Waterfront Masterpiece',
     areas: ['Creek Island', 'The Island District', 'Creek Beach', 'Address Grand'],
     yield: '8.1%', pricePerSqft: '1,950 AED',
     description: 'A forward-looking waterfront master development by Emaar, offering modern luxury residences overlooking the Ras Al Khor sanctuary and Dubai skyline.',
-    pin: { x: 92, y: 25 }, side: 'left', lat: '25.2050° N', lng: '55.3470° E', waterfront: true,
+    pin: { x: 93, y: 22.5 }, side: 'left', lat: '25.2050° N', lng: '55.3470° E', waterfront: true,
   },
   {
     id: 'hills-estate', name: 'Dubai Hills Estate', short: 'Dubai Hills', tagline: 'Green Heart of Dubai',
@@ -75,11 +75,11 @@ const ZONES: Zone[] = [
     pin: { x: 68, y: 62 }, side: 'right', lat: '25.0550° N', lng: '55.2700° E', waterfront: false,
   },
   {
-    id: 'jumeirah-beach', name: 'Jumeirah Beach', short: 'Jumeirah Beach', tagline: 'Exclusive Coastal Strip',
+    id: 'jumeirah-beach', name: 'Jumeirah Beach', short: 'Jumeirah', tagline: 'Exclusive Coastal Strip',
     areas: ['La Mer', 'Pearl Jumeirah', 'Jumeirah Bay Island', 'Kite Beach'],
     yield: '7.0%', pricePerSqft: '2,400 AED',
     description: 'Prestigious low-rise coastal strip featuring private mansions, five-star resorts, and ultra-prime waterfront branded residences.',
-    pin: { x: 81, y: 30.5 }, side: 'left', lat: '25.2200° N', lng: '55.2600° E', waterfront: true,
+    pin: { x: 82, y: 28.5 }, side: 'left', lat: '25.2200° N', lng: '55.2600° E', waterfront: true,
   },
   {
     id: 'bur-dubai', name: 'Bur Dubai', short: 'Bur Dubai', tagline: 'Heritage & Trade Corridor',
@@ -329,7 +329,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
       {/* filter + telemetry */}
       <div className="flex flex-col gap-4 border-b border-[#111111]/10 pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#111111]/50">Filter by category</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-[#111111]/70">Filter by category</span>
           <div className="inline-flex rounded-full border border-[#111111]/12 bg-white/70 p-1 backdrop-blur" role="group" aria-label="Zone filter">
             {([
               ['all', `All zones (${ZONES.length})`],
@@ -349,7 +349,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
             ))}
           </div>
         </div>
-        <div className="hidden items-center gap-3 font-mono text-[10px] tracking-wider text-[#111111]/50 md:flex" aria-live="polite">
+        <div className="hidden items-center gap-3 font-mono text-[10px] tracking-wider text-[#111111]/70 md:flex" aria-live="polite">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#D5001C]" />
           <span>{active.name.toUpperCase()}</span>
           <span className="text-[#111111]/25">|</span>
@@ -376,7 +376,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
             >
               <span className={`h-1.5 w-1.5 rounded-full ${isActive ? 'bg-white' : 'bg-[#d5001c]'}`} />
               {zone.name}
-              <span className={`rounded px-1.5 py-0.5 font-mono text-[9px] ${isActive ? 'bg-black/25 text-white' : 'bg-[#D5001C]/10 text-[#111111]'}`}>
+              <span className={`rounded px-1.5 py-0.5 font-mono text-[9px] ${isActive ? 'bg-black/25 text-white' : 'bg-[#F0F0EE] text-[#111111]'}`}>
                 {zone.yield}
               </span>
             </button>
@@ -431,12 +431,12 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
                   onBlur={() => setHoverId(null)}
                   aria-pressed={isActive}
                   aria-label={`${zone.name}, ${zone.yield} net ROI`}
-                  className="group absolute z-20 -translate-x-1/2 -translate-y-1/2 focus:outline-none"
+                  className={`group absolute -translate-x-1/2 -translate-y-1/2 focus:outline-none ${isActive ? 'z-30' : 'z-20'}`}
                   style={{ left: `${zone.pin.x}%`, top: `${zone.pin.y}%` }}
                 >
                   {isActive && !reduce && (
                     <motion.span
-                      className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#d5001c]/60"
+                      className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[#d5001c]"
                       animate={{ scale: [0.55, 1.5], opacity: [0.8, 0] }}
                       transition={{ duration: 1.9, repeat: Infinity, ease: 'easeOut' }}
                     />
@@ -455,7 +455,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
                   >
                     <span className={`h-2 w-2 shrink-0 rounded-full ${isActive ? 'bg-white' : 'bg-[#D5001C]'}`} />
                     <span className={isActive ? '' : 'hidden sm:inline'}>{zone.short}</span>
-                    <span className={`hidden font-mono text-[9px] sm:inline ${isActive ? 'text-white/90' : 'text-white'}`}>{zone.yield}</span>
+                    {isActive && <span className="hidden font-mono text-[9px] text-white/90 sm:inline">{zone.yield}</span>}
                   </span>
                 </button>
               );
@@ -486,7 +486,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
             <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D5001C]" /> Dubai — Investment Map
             </p>
-            <p className="mt-1.5 flex items-center gap-4 text-[10px] text-white/65">
+            <p className="mt-1.5 flex items-center gap-4 text-[10px] text-white/85">
               <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-[#D5001C]" /> Zone</span>
               <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-[#d5001c]" /> Active zone</span>
             </p>
@@ -498,7 +498,7 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
         </motion.div>
 
         {/* intelligence report */}
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 lg:h-full">
           <AnimatePresence mode="wait">
             <motion.article
               key={active.id}
@@ -506,13 +506,13 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: reduce ? 0 : -10 }}
               transition={{ duration: 0.55, ease: EASE }}
-              className="rounded-3xl border border-[#111111]/10 bg-white/75 p-6 shadow-[0_24px_60px_rgba(17,17,17,0.12)] backdrop-blur-xl sm:p-8"
+              className="flex h-full flex-col rounded-3xl border border-[#111111]/10 bg-white/75 p-6 shadow-[0_24px_60px_rgba(17,17,17,0.12)] backdrop-blur-xl sm:p-8"
             >
               <div className="flex items-center justify-between gap-4">
                 <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.35em] text-[#111111]/55">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#d5001c]" /> Zone Intelligence Report
                 </p>
-                <span className="rounded-full border border-[#d5001c]/30 bg-[#d5001c]/5 px-3 py-1 font-mono text-[11px] font-bold text-[#d5001c]">
+                <span className="rounded-full border border-[#111111]/15 bg-[#F0F0EE] px-3 py-1 font-mono text-[11px] font-bold text-[#d5001c]">
                   {active.yield} NET ROI
                 </span>
               </div>
@@ -523,22 +523,22 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
               <p className="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#D5001C]">{active.tagline}</p>
               <p className="mt-4 text-[15px] font-light leading-relaxed text-[#111111]/70">{active.description}</p>
 
-              <dl className="mt-7 grid grid-cols-3 divide-x divide-[#111111]/10 rounded-2xl border border-[#111111]/10 bg-[#F7F7F5]/80 py-4 text-center">
+              <dl className="mt-7 grid grid-cols-3 divide-x divide-[#111111]/10 rounded-2xl border border-[#111111]/10 bg-[#F5F5F4]/80 py-4 text-center">
                 <div className="px-2">
-                  <dt className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#111111]/45">Net ROI</dt>
+                  <dt className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#111111]/65">Net ROI</dt>
                   <dd className="mt-1 text-xl font-black text-[#111111]">{active.yield}</dd>
                 </div>
                 <div className="px-2">
-                  <dt className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#111111]/45">Price / sq ft</dt>
-                  <dd className="mt-1 text-xl font-black text-[#111111]">{active.pricePerSqft.replace(' AED', '')}<span className="ml-1 text-[10px] font-bold text-[#111111]/45">AED</span></dd>
+                  <dt className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#111111]/65">Price / sq ft</dt>
+                  <dd className="mt-1 text-xl font-black text-[#111111]">{active.pricePerSqft.replace(' AED', '')}<span className="ml-1 text-[10px] font-bold text-[#111111]/65">AED</span></dd>
                 </div>
                 <div className="px-2">
-                  <dt className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#111111]/45">Communities</dt>
+                  <dt className="text-[9px] font-bold uppercase tracking-[0.2em] text-[#111111]/65">Communities</dt>
                   <dd className="mt-1 text-xl font-black text-[#111111]">{active.areas.length}</dd>
                 </div>
               </dl>
 
-              <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.3em] text-[#111111]/45">Prime sub-communities</p>
+              <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.3em] text-[#111111]/65">Prime sub-communities</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {active.areas.map((sub) => (
                   <li key={sub} className="rounded-full border border-[#111111]/12 bg-white px-3 py-1.5 text-[11px] font-semibold text-[#111111]/75">
@@ -547,10 +547,10 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-auto flex flex-col gap-3 pt-8 sm:flex-row">
                 <button
                   onClick={() => onSearch?.(active.name)}
-                  className="group flex flex-1 items-center justify-center gap-2 rounded-full bg-[#111111] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-white transition-all duration-500 hover:bg-[#d5001c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
+                  className="group flex flex-1 items-center justify-center gap-2 rounded-full bg-[#111111] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.12em] text-white transition-all duration-500 hover:bg-[#d5001c] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
                 >
                   Explore {active.name}
                   <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true" />
@@ -559,12 +559,12 @@ export const ZoneExplorer = ({ onSearch }: { onSearch?: (filter: string) => void
                   href={`https://wa.me/971529178630?text=${encodeURIComponent(`Hello Rock Deals, I would like the file on ${active.name}.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex flex-1 items-center justify-center rounded-full border border-[#111111]/20 bg-white/70 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-[#111111] backdrop-blur transition-all duration-500 hover:border-[#111111] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
+                  className="flex flex-1 items-center justify-center rounded-full border border-[#111111]/20 bg-white/70 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.12em] text-[#111111] backdrop-blur transition-all duration-500 hover:border-[#111111] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
                 >
                   Request the file
                 </a>
               </div>
-              <p className="mt-5 font-mono text-[9px] tracking-widest text-[#111111]/40">
+              <p className="mt-5 font-mono text-[9px] tracking-widest text-[#111111]/65">
                 {active.lat} • {active.lng} — FIGURES AS PUBLISHED. VERIFY BEFORE COMMITTING CAPITAL.
               </p>
             </motion.article>

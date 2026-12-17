@@ -89,8 +89,8 @@ const NavLink = ({ href, children, active = false }: { href: string; children: R
 
 const CountUp = ({ value, decimals = 1, suffix = '%' }: { value: number; decimals?: number; suffix?: string }) => {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
-  const [display, setDisplay] = useState(0);
+  const inView = useInView(ref, { once: true, margin: '0px' });
+  const [display, setDisplay] = useState(value);
   useEffect(() => {
     if (!inView) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setDisplay(value); return; }
@@ -119,10 +119,10 @@ const InstrumentPanel = ({ index, eyebrow, title, statement, dark = false, cta, 
     className={`group relative flex flex-col p-7 sm:p-10 lg:p-12 transition-shadow duration-700 hover:shadow-[0_32px_64px_-24px_rgba(17,17,17,0.28)] ${dark ? 'bg-[#111111] text-white' : 'bg-white text-[#111111]'}`}
   >
     <div className="flex items-start justify-between gap-4 mb-8 sm:mb-10">
-      <span className={`font-technical text-sm font-bold tracking-[0.35em] ${dark ? 'text-[#D5001C]' : 'text-[#D5001C]'}`}>{index}</span>
+      <span className={`font-technical text-sm font-bold tracking-[0.35em] ${dark ? 'text-white' : 'text-[#D5001C]'}`}>{index}</span>
       <span className={`text-[9px] sm:text-[10px] font-black tracking-[0.3em] uppercase px-3 py-1.5 rounded-full border ${dark ? 'border-white/25 text-white/70' : 'border-[#111111]/15 text-[#111111]/55'}`}>{eyebrow}</span>
     </div>
-    <h3 className="font-display font-black uppercase tracking-tighter leading-[0.95] text-3xl sm:text-4xl lg:text-[2.75rem] mb-3 sm:mb-4">{title}</h3>
+    <h3 className="font-display font-black uppercase tracking-tight leading-[0.95] text-3xl sm:text-4xl lg:text-[2.75rem] mb-3 sm:mb-4">{title}</h3>
     <p className={`text-sm sm:text-base leading-relaxed font-light max-w-md mb-8 sm:mb-10 ${dark ? 'text-white/65' : 'text-[#111111]/60'}`}>{statement}</p>
     <div className="flex-1">{children}</div>
     <button
@@ -136,7 +136,7 @@ const InstrumentPanel = ({ index, eyebrow, title, statement, dark = false, cta, 
 
 const SpecRow = ({ label, value, dark = false }: { label: string; value: string; dark?: boolean }) => (
   <div className={`flex items-baseline justify-between gap-6 py-3.5 border-t ${dark ? 'border-white/12' : 'border-[#111111]/10'}`}>
-    <span className={`text-[10px] sm:text-[11px] font-black tracking-[0.28em] uppercase ${dark ? 'text-white/45' : 'text-[#111111]/45'}`}>{label}</span>
+    <span className={`text-[10px] sm:text-[11px] font-black tracking-[0.28em] uppercase ${dark ? 'text-white/70' : 'text-[#111111]/65'}`}>{label}</span>
     <span className="font-technical font-bold text-sm sm:text-base text-right">{value}</span>
   </div>
 );
@@ -174,7 +174,7 @@ const PaymentCalculator = ({ onBack }: { onBack: () => void }) => {
       <header className="px-6 md:px-8 lg:px-24 py-4 md:py-8 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white/80 backdrop-blur-xl z-[100]">
         <div className="flex items-baseline gap-1">
           <span className="text-dark font-display font-black text-xl md:text-2xl tracking-tighter">ROCK</span>
-          <span className="text-dark/40 font-display font-light text-xl md:text-2xl tracking-tighter">DEALS</span>
+          <span className="text-dark/65 font-display font-light text-xl md:text-2xl tracking-tighter">DEALS</span>
         </div>
         <button 
           onClick={onBack}
@@ -197,7 +197,7 @@ const PaymentCalculator = ({ onBack }: { onBack: () => void }) => {
           {/* Inputs */}
           <div className="space-y-10 md:space-y-12">
             <div className="space-y-4">
-              <label className="text-[12px] tracking-[0.3em] uppercase font-black text-dark/40">Property Price (AED)</label>
+              <label className="text-[12px] tracking-[0.3em] uppercase font-black text-dark/65">Property Price (AED)</label>
               <div className="relative group">
                 <input 
                   type="number" 
@@ -205,12 +205,12 @@ const PaymentCalculator = ({ onBack }: { onBack: () => void }) => {
                   onChange={(e) => setPrice(e.target.value === '' ? '' : Number(e.target.value))}
                   className="w-full bg-gray-50 border-b-2 border-gray-100 py-4 md:py-6 px-0 text-2xl md:text-3xl font-technical font-bold focus:border-porsche-red outline-none transition-all"
                 />
-                <div className="absolute right-0 bottom-4 md:bottom-6 text-dark/20 font-technical font-bold">AED</div>
+                <div className="absolute right-0 bottom-4 md:bottom-6 text-dark/60 font-technical font-bold">AED</div>
               </div>
             </div>
 
             <div className="space-y-4">
-              <label className="text-[12px] tracking-[0.3em] uppercase font-black text-dark/40">Down Payment (%)</label>
+              <label className="text-[12px] tracking-[0.3em] uppercase font-black text-dark/65">Down Payment (%)</label>
               <div className="grid grid-cols-2 sm:flex gap-3 md:gap-4">
                 {[10, 20, 25].map((pct) => (
                   <button 
@@ -234,7 +234,7 @@ const PaymentCalculator = ({ onBack }: { onBack: () => void }) => {
             </div>
 
             <div className="space-y-4">
-              <label className="text-[12px] tracking-[0.3em] uppercase font-black text-dark/40">Select Payment Plan</label>
+              <label className="text-[12px] tracking-[0.3em] uppercase font-black text-dark/65">Select Payment Plan</label>
               <select 
                 value={selectedPlan}
                 onChange={(e) => setSelectedPlan(e.target.value)}
@@ -249,14 +249,14 @@ const PaymentCalculator = ({ onBack }: { onBack: () => void }) => {
 
           {/* Results */}
           <div className="bg-dark p-6 md:p-12 rounded-none relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-porsche-red/10 blur-3xl rounded-full"></div>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#F0F0EE] blur-3xl rounded-full"></div>
             
             <h2 className="text-white font-display font-black text-xl md:text-2xl mb-8 md:mb-12 tracking-tight uppercase">Breakdown</h2>
             
             <div className="space-y-6 md:space-y-8">
               <div className="flex justify-between items-end border-b border-white/10 pb-4 md:pb-6">
                 <div>
-                  <p className="text-white/40 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black mb-1 md:mb-2">Down Payment</p>
+                  <p className="text-white/70 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black mb-1 md:mb-2">Down Payment</p>
                   <p className="text-white font-technical font-bold text-base md:text-xl">{downPaymentPercent}%</p>
                 </div>
                 <p className="text-porsche-red font-technical font-bold text-lg md:text-2xl">{formatCurrency(dpAmount)}</p>
@@ -264,7 +264,7 @@ const PaymentCalculator = ({ onBack }: { onBack: () => void }) => {
 
               <div className="flex justify-between items-end border-b border-white/10 pb-4 md:pb-6">
                 <div>
-                  <p className="text-white/40 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black mb-1 md:mb-2">During Construction</p>
+                  <p className="text-white/70 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black mb-1 md:mb-2">During Construction</p>
                   <p className="text-white font-technical font-bold text-base md:text-xl">{currentPlan.during - numDPPercent}%</p>
                 </div>
                 <p className="text-white font-technical font-bold text-lg md:text-2xl">{formatCurrency(duringAmount)}</p>
@@ -273,7 +273,7 @@ const PaymentCalculator = ({ onBack }: { onBack: () => void }) => {
               {currentPlan.handover > 0 && (
                 <div className="flex justify-between items-end border-b border-white/10 pb-4 md:pb-6">
                   <div>
-                    <p className="text-white/40 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black mb-1 md:mb-2">On Handover</p>
+                    <p className="text-white/70 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black mb-1 md:mb-2">On Handover</p>
                     <p className="text-white font-technical font-bold text-base md:text-xl">{currentPlan.handover}%</p>
                   </div>
                   <p className="text-white font-technical font-bold text-lg md:text-2xl">{formatCurrency(handoverAmount)}</p>
@@ -283,7 +283,7 @@ const PaymentCalculator = ({ onBack }: { onBack: () => void }) => {
               {currentPlan.post !== undefined && currentPlan.post > 0 && (
                 <div className="flex justify-between items-end border-b border-white/10 pb-4 md:pb-6">
                   <div>
-                    <p className="text-white/40 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black mb-1 md:mb-2">Post Handover</p>
+                    <p className="text-white/70 text-[10px] md:text-[11px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black mb-1 md:mb-2">Post Handover</p>
                     <p className="text-white font-technical font-bold text-base md:text-xl">{currentPlan.post}%</p>
                   </div>
                   <div className="text-right">
@@ -521,7 +521,7 @@ Total ROI: ${totalROI.toFixed(1)}%
       <header className="px-6 md:px-8 lg:px-24 py-4 md:py-8 border-b border-white/5 flex items-center justify-between sticky top-0 bg-[#0A0A0A]/80 backdrop-blur-xl z-[100]">
         <div className="flex items-baseline gap-1">
           <span className="text-white font-display font-black text-xl md:text-2xl tracking-tighter">ROCK</span>
-          <span className="text-white/40 font-display font-light text-xl md:text-2xl tracking-tighter">DEALS</span>
+          <span className="text-white/70 font-display font-light text-xl md:text-2xl tracking-tighter">DEALS</span>
         </div>
         <button 
           onClick={onBack}
@@ -691,7 +691,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                   {/* Smart Insights */}
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {netYield > 7 && (
-                      <div className="bg-[#D5001C]/10 border border-[#D5001C]/20 p-6 flex items-center gap-4">
+                      <div className="bg-[#F0F0EE] border border-[#111111]/15 p-6 flex items-center gap-4">
                         <TrendingUp className="text-[#D5001C] w-6 h-6" />
                         <p className="text-[12px] tracking-widest uppercase font-black">Strong Rental Investment</p>
                       </div>
@@ -723,7 +723,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                       { label: 'Total Profit', value: formatCurrency(totalProfit), color: 'text-white' }
                     ].map((item, i) => (
                       <div key={i} className="bg-white/5 backdrop-blur-md border border-white/10 p-6 md:p-10 group hover:bg-white/10 transition-all duration-500">
-                        <p className="text-white/40 text-[10px] md:text-[11px] tracking-[0.2em] md:tracking-[0.4em] uppercase font-black mb-2 md:mb-4">{item.label}</p>
+                        <p className="text-white/70 text-[10px] md:text-[11px] tracking-[0.2em] md:tracking-[0.4em] uppercase font-black mb-2 md:mb-4">{item.label}</p>
                         <p className={`text-2xl md:text-4xl font-display font-black tracking-tighter ${item.color}`}>{item.value}</p>
                       </div>
                     ))}
@@ -746,7 +746,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                   {/* Charts */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-12">
                     <div className="bg-white/5 p-8 border border-white/10">
-                      <h4 className="text-[12px] tracking-[0.4em] uppercase font-black text-white/40 mb-10">Future Value Growth</h4>
+                      <h4 className="text-[12px] tracking-[0.4em] uppercase font-black text-white/70 mb-10">Future Value Growth</h4>
                       <div className="h-64">
                         <ResponsiveContainer width="100%" height="100%">
                           <AreaChart data={chartData}>
@@ -770,7 +770,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                     </div>
 
                     <div className="bg-white/5 p-8 border border-white/10">
-                      <h4 className="text-[12px] tracking-[0.4em] uppercase font-black text-white/40 mb-10">Profit Breakdown</h4>
+                      <h4 className="text-[12px] tracking-[0.4em] uppercase font-black text-white/70 mb-10">Profit Breakdown</h4>
                       <div className="h-64">
                         <ResponsiveContainer width="100%" height="100%">
                           <PieChart>
@@ -797,7 +797,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                         {pieData.map((entry, i) => (
                           <div key={i} className="flex items-center gap-2">
                             <div className="w-2 h-2" style={{ backgroundColor: COLORS[i] }}></div>
-                            <span className="text-[8px] tracking-widest uppercase text-white/40">{entry.name}</span>
+                            <span className="text-[8px] tracking-widest uppercase text-white/70">{entry.name}</span>
                           </div>
                         ))}
                       </div>
@@ -874,7 +874,7 @@ Total ROI: ${totalROI.toFixed(1)}%
               <div className="absolute top-0 left-0 w-full h-2 bg-porsche-red" />
               <button 
                 onClick={() => setIsExportModalOpen(false)}
-                className="absolute top-6 right-6 text-dark/20 hover:text-dark transition-colors"
+                className="absolute top-6 right-6 text-dark/60 hover:text-dark transition-colors"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -885,14 +885,14 @@ Total ROI: ${totalROI.toFixed(1)}%
                   Get Your<br />
                   <span className="text-porsche-red">Full Report.</span>
                 </h2>
-                <p className="mt-4 text-dark/40 text-sm font-light leading-relaxed">
+                <p className="mt-4 text-dark/65 text-sm font-light leading-relaxed">
                   Enter your details to receive the professional investment analysis via PDF, Email, and WhatsApp.
                 </p>
               </div>
 
               <form onSubmit={handleExport} className="space-y-6">
                 <div>
-                  <label className="block text-[10px] font-black tracking-widest uppercase text-dark/40 mb-3 ml-1">Full Name</label>
+                  <label className="block text-[10px] font-black tracking-widest uppercase text-dark/65 mb-3 ml-1">Full Name</label>
                   <div className="relative">
                     <User className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-porsche-red" />
                     <input 
@@ -907,7 +907,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black tracking-widest uppercase text-dark/40 mb-3 ml-1">Email Address</label>
+                  <label className="block text-[10px] font-black tracking-widest uppercase text-dark/65 mb-3 ml-1">Email Address</label>
                   <div className="relative">
                     <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-porsche-red" />
                     <input 
@@ -922,7 +922,7 @@ Total ROI: ${totalROI.toFixed(1)}%
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black tracking-widest uppercase text-dark/40 mb-3 ml-1">Mobile Number</label>
+                  <label className="block text-[10px] font-black tracking-widest uppercase text-dark/65 mb-3 ml-1">Mobile Number</label>
                   <div className="relative">
                     <Phone className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-porsche-red" />
                     <input 
@@ -968,24 +968,24 @@ const JourneyStep = ({ number, title, description, index }: { number: string; ti
   >
     {/* Phase Label */}
     <div className="h-12 flex items-center justify-center mb-6">
-      <span className="text-[#D5001C] text-[12px] tracking-[0.6em] font-black uppercase opacity-60 group-hover:opacity-100 transition-opacity duration-500">Phase {number}</span>
+      <span className="text-[#D5001C] text-[12px] tracking-[0.6em] font-black uppercase opacity-100 transition-opacity duration-500">Phase {number}</span>
     </div>
     
     {/* Node Container */}
     <div className="relative flex flex-col items-center mb-14 h-16 w-full">
-      <div className="w-16 h-16 bg-white border border-[#111111]/5 flex items-center justify-center z-10 shadow-2xl group-hover:border-[#D5001C]/30 transition-colors duration-500">
+      <div className="w-16 h-16 bg-white border border-[#111111]/5 flex items-center justify-center z-10 shadow-2xl group-hover:border-[#111111]/30 transition-colors duration-500">
         <div className="w-4 h-4 bg-[#111111] group-hover:bg-[#D5001C] transition-all duration-700 group-hover:rotate-45"></div>
       </div>
       
       {/* Technical Coordinates */}
       <div className="absolute -top-12 left-1/2 -translate-x-1/2 whitespace-nowrap">
-        <span className="text-[8px] font-mono text-[#111111]/10 tracking-[0.5em] uppercase group-hover:text-[#D5001C]/20 transition-colors duration-500">NODE_REF_0{number}</span>
+        <span className="text-[8px] font-mono text-[#111111]/50 tracking-[0.5em] uppercase group-hover:text-[#D5001C] transition-colors duration-500">NODE_REF_0{number}</span>
       </div>
     </div>
 
     {/* Content */}
     <h3 className="text-[#111111] font-display font-black text-2xl mb-6 tracking-tighter uppercase leading-none min-h-[3rem] flex items-center justify-center group-hover:text-[#D5001C] transition-colors duration-500">{title}</h3>
-    <p className="text-[#111111]/40 text-sm leading-relaxed font-light max-w-[240px] group-hover:text-[#111111]/60 transition-colors duration-500">
+    <p className="text-[#111111]/65 text-sm leading-relaxed font-light max-w-[240px] group-hover:text-[#111111]/60 transition-colors duration-500">
       {description}
     </p>
   </motion.div>
@@ -1764,7 +1764,7 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
         <div className="px-4 md:px-12 lg:px-24 py-6 flex items-center justify-between">
           <button 
             onClick={() => selectedId ? setSelectedId(null) : onBack()}
-            className="group flex items-center gap-3 text-white/40 hover:text-[#D5001C] transition-colors"
+            className="group flex items-center gap-3 text-white/70 hover:text-[#D5001C] transition-colors"
           >
             <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
             <span className="text-[12px] font-black tracking-[0.3em] uppercase">
@@ -1773,7 +1773,7 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
           </button>
           <div className="flex items-baseline gap-1">
             <span className="text-white font-display font-black text-2xl tracking-tighter">ROCK</span>
-            <span className="text-white/40 font-display font-light text-2xl tracking-tighter">DEALS</span>
+            <span className="text-white/70 font-display font-light text-2xl tracking-tighter">DEALS</span>
           </div>
         </div>
       </header>
@@ -1815,11 +1815,11 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
                       <h3 className="text-3xl md:text-4xl font-display font-black text-white uppercase tracking-tighter mb-4">{community.name}</h3>
                       <div className="flex items-center gap-6 md:gap-8">
                         <div>
-                          <p className="text-white/40 text-[8px] font-black tracking-widest uppercase mb-1">Avg ROI</p>
+                          <p className="text-white/70 text-[8px] font-black tracking-widest uppercase mb-1">Avg ROI</p>
                           <p className="text-white font-technical font-bold text-base md:text-lg">{community.roi}</p>
                         </div>
                         <div>
-                          <p className="text-white/40 text-[8px] font-black tracking-widest uppercase mb-1">Price/Sqft</p>
+                          <p className="text-white/70 text-[8px] font-black tracking-widest uppercase mb-1">Price/Sqft</p>
                           <p className="text-white font-technical font-bold text-base md:text-lg">{community.avgPrice}</p>
                         </div>
                       </div>
@@ -1867,7 +1867,7 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
                   {/* Highlights */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {selectedCommunity?.highlights.map((h, i) => (
-                      <div key={i} className="flex items-center gap-4 p-6 bg-white/5 rounded-2xl border border-white/5 hover:border-[#D5001C]/20 transition-all">
+                      <div key={i} className="flex items-center gap-4 p-6 bg-white/5 rounded-2xl border border-white/5 hover:border-[#111111]/25 transition-all">
                         <CheckCircle2 className="w-5 h-5 text-[#D5001C]" />
                         <span className="text-white font-technical font-bold text-xs uppercase tracking-widest">{h}</span>
                       </div>
@@ -1895,12 +1895,12 @@ const AreaGuide = ({ onBack }: { onBack: () => void }) => {
                       <div>
                         <p className="text-white/20 text-[10px] font-black tracking-widest uppercase mb-2">Investment Potential</p>
                         <p className="text-[#D5001C] font-display font-black text-4xl">{selectedCommunity?.roi}</p>
-                        <p className="text-white/40 text-[10px] font-light mt-1">Average Annual Rental Yield</p>
+                        <p className="text-white/70 text-[10px] font-light mt-1">Average Annual Rental Yield</p>
                       </div>
                       <div className="pt-8 border-t border-white/5">
                         <p className="text-white/20 text-[10px] font-black tracking-widest uppercase mb-2">Market Entry</p>
                         <p className="text-white font-display font-black text-3xl">{selectedCommunity?.avgPrice}</p>
-                        <p className="text-white/40 text-[10px] font-light mt-1">Average Price per Square Foot</p>
+                        <p className="text-white/70 text-[10px] font-light mt-1">Average Price per Square Foot</p>
                       </div>
                     </div>
                   </div>
@@ -2017,7 +2017,7 @@ const DevelopersView = ({ onBack, onEnquire }: { onBack: () => void; onEnquire: 
                 }
                 else onBack();
               }}
-              className="group flex items-center gap-2 md:gap-3 text-dark/40 hover:text-porsche-red transition-colors"
+              className="group flex items-center gap-2 md:gap-3 text-dark/65 hover:text-porsche-red transition-colors"
             >
               <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 group-hover:-translate-x-1 transition-transform" />
               <span className="text-[11px] md:text-[12px] font-black tracking-[0.2em] md:tracking-[0.3em] uppercase">
@@ -2026,7 +2026,7 @@ const DevelopersView = ({ onBack, onEnquire }: { onBack: () => void; onEnquire: 
             </button>
             <div className="flex items-baseline gap-1">
               <span className="text-dark font-display font-black text-xl md:text-2xl tracking-tighter">ROCK</span>
-              <span className="text-dark/40 font-display font-light text-xl md:text-2xl tracking-tighter">DEALS</span>
+              <span className="text-dark/65 font-display font-light text-xl md:text-2xl tracking-tighter">DEALS</span>
             </div>
           </div>
           
@@ -2081,7 +2081,7 @@ const DevelopersView = ({ onBack, onEnquire }: { onBack: () => void; onEnquire: 
                       <span className="text-porsche-red">.</span>
                     </h3>
                     <p className="text-porsche-red text-[10px] md:text-[11px] font-black tracking-[0.3em] uppercase mb-4">{dev.tagline}</p>
-                    <p className="text-dark/40 text-sm font-light leading-relaxed mb-8 md:mb-10 line-clamp-3">
+                    <p className="text-dark/65 text-sm font-light leading-relaxed mb-8 md:mb-10 line-clamp-3">
                       {dev.description}
                     </p>
                     <div className="mt-auto flex items-center justify-between">
@@ -2122,7 +2122,7 @@ const DevelopersView = ({ onBack, onEnquire }: { onBack: () => void; onEnquire: 
                 <div className="flex flex-col gap-6 w-full lg:w-auto">
                   {/* Search Bar */}
                   <div className="relative group">
-                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-dark/20 group-focus-within:text-porsche-red transition-colors" />
+                    <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-dark/60 group-focus-within:text-porsche-red transition-colors" />
                     <input 
                       type="text" 
                       placeholder="Search projects or locations..."
@@ -2247,12 +2247,12 @@ const DevelopersView = ({ onBack, onEnquire }: { onBack: () => void; onEnquire: 
                         </div>
                         
                         <div className="mt-auto flex items-center justify-between">
-                          <div className="flex items-center gap-2 text-dark/40 text-[10px] md:text-[11px] font-black tracking-widest uppercase">
+                          <div className="flex items-center gap-2 text-dark/65 text-[10px] md:text-[11px] font-black tracking-widest uppercase">
                             <Wallet className="w-3 h-3" />
                             <span>{project.paymentPlan}</span>
                           </div>
                           <div className="w-8 h-8 md:w-10 md:h-10 rounded-full border border-gray-100 flex items-center justify-center group-hover:bg-porsche-red group-hover:border-porsche-red transition-all duration-500">
-                            <ArrowRight className="w-4 h-4 text-dark/40 group-hover:text-white transition-colors" />
+                            <ArrowRight className="w-4 h-4 text-dark/65 group-hover:text-white transition-colors" />
                           </div>
                         </div>
                       </div>
@@ -2276,7 +2276,7 @@ const DevelopersView = ({ onBack, onEnquire }: { onBack: () => void; onEnquire: 
                         <button
                           key={number}
                           onClick={() => paginate(number)}
-                          className={`w-12 h-12 rounded-full text-[12px] font-black transition-all ${currentPage === number ? 'bg-porsche-red text-white shadow-lg shadow-porsche-red/20' : 'hover:bg-gray-50 text-dark/40'}`}
+                          className={`w-12 h-12 rounded-full text-[12px] font-black transition-all ${currentPage === number ? 'bg-porsche-red text-white shadow-lg shadow-porsche-red/20' : 'hover:bg-gray-50 text-dark/65'}`}
                         >
                           {number}
                         </button>
@@ -2390,7 +2390,7 @@ const DevelopersView = ({ onBack, onEnquire }: { onBack: () => void; onEnquire: 
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {selectedProject.highlights.map((highlight, i) => (
-                        <div key={i} className="flex items-center gap-4 p-6 bg-gray-50 rounded-2xl border border-transparent hover:border-porsche-red/10 transition-all">
+                        <div key={i} className="flex items-center gap-4 p-6 bg-gray-50 rounded-2xl border border-transparent hover:border-[#111111]/25 transition-all">
                           <CheckCircle2 className="w-5 h-5 text-porsche-red flex-shrink-0" />
                           <span className="text-dark font-technical font-bold text-xs uppercase tracking-widest">{highlight}</span>
                         </div>
@@ -2549,7 +2549,7 @@ This request was generated from the Rock Deals Smart Hub.
       <header className="px-6 md:px-8 lg:px-24 py-4 md:py-8 border-b border-gray-100 flex items-center justify-between sticky top-0 bg-white/80 backdrop-blur-xl z-[100]">
         <div className="flex items-baseline gap-1">
           <span className="text-dark font-display font-black text-xl md:text-2xl tracking-tighter">ROCK</span>
-          <span className="text-dark/40 font-display font-light text-xl md:text-2xl tracking-tighter">DEALS</span>
+          <span className="text-dark/65 font-display font-light text-xl md:text-2xl tracking-tighter">DEALS</span>
         </div>
         <button 
           onClick={onBack}
@@ -2566,7 +2566,7 @@ This request was generated from the Rock Deals Smart Hub.
             Free Pre-<br />
             <span className="text-porsche-red">Approval.</span>
           </h1>
-          <p className="mt-8 text-dark/40 text-lg md:text-xl font-light max-w-2xl leading-relaxed">
+          <p className="mt-8 text-dark/65 text-lg md:text-xl font-light max-w-2xl leading-relaxed">
             Secure your financing before you browse. Our experts work with top UAE banks to get you the best rates and terms.
           </p>
         </div>
@@ -2574,10 +2574,10 @@ This request was generated from the Rock Deals Smart Hub.
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-8">
           {/* Personal Info */}
           <div className="space-y-8">
-            <h3 className="text-[12px] tracking-[0.2em] md:tracking-[0.4em] uppercase font-black text-dark/20 border-b border-gray-100 pb-4">Personal Information</h3>
+            <h3 className="text-[12px] tracking-[0.2em] md:tracking-[0.4em] uppercase font-black text-dark/60 border-b border-gray-100 pb-4">Personal Information</h3>
             
             <div className="space-y-4">
-              <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/40">Full Name (As per Passport)</label>
+              <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/65">Full Name (As per Passport)</label>
               <input 
                 required
                 type="text" 
@@ -2589,7 +2589,7 @@ This request was generated from the Rock Deals Smart Hub.
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div className="space-y-4">
-                <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/40">Email Address</label>
+                <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/65">Email Address</label>
                 <input 
                   required
                   type="email" 
@@ -2599,7 +2599,7 @@ This request was generated from the Rock Deals Smart Hub.
                 />
               </div>
               <div className="space-y-4">
-                <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/40">Mobile Number</label>
+                <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/65">Mobile Number</label>
                 <input 
                   required
                   type="tel" 
@@ -2611,7 +2611,7 @@ This request was generated from the Rock Deals Smart Hub.
             </div>
 
             <div className="space-y-4">
-              <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/40">UAE Residency Status</label>
+              <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/65">UAE Residency Status</label>
               <div className="flex gap-4">
                 {['Resident', 'Non-Resident'].map((status) => (
                   <button 
@@ -2629,10 +2629,10 @@ This request was generated from the Rock Deals Smart Hub.
 
           {/* Income Info */}
           <div className="space-y-8">
-            <h3 className="text-[12px] tracking-[0.2em] md:tracking-[0.4em] uppercase font-black text-dark/20 border-b border-gray-100 pb-4">Income Details</h3>
+            <h3 className="text-[12px] tracking-[0.2em] md:tracking-[0.4em] uppercase font-black text-dark/60 border-b border-gray-100 pb-4">Income Details</h3>
             
             <div className="space-y-4">
-              <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/40">Employment Type</label>
+              <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/65">Employment Type</label>
               <div className="flex gap-4">
                 {['Salaried', 'Self-Employed'].map((type) => (
                   <button 
@@ -2648,7 +2648,7 @@ This request was generated from the Rock Deals Smart Hub.
             </div>
 
             <div className="space-y-4">
-              <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/40">Monthly Salary / Income (AED)</label>
+              <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/65">Monthly Salary / Income (AED)</label>
               <div className="relative">
                 <input 
                   required
@@ -2657,13 +2657,13 @@ This request was generated from the Rock Deals Smart Hub.
                   onChange={(e) => setFormData({...formData, salary: e.target.value})}
                   className="w-full bg-gray-50 border-b-2 border-gray-100 py-4 px-0 text-xl font-technical font-bold focus:border-porsche-red outline-none transition-all"
                 />
-                <div className="absolute right-0 bottom-4 text-dark/20 font-technical font-bold">AED</div>
+                <div className="absolute right-0 bottom-4 text-dark/60 font-technical font-bold">AED</div>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
               <div className="space-y-4">
-                <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/40">Company Name</label>
+                <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/65">Company Name</label>
                 <input 
                   required
                   type="text" 
@@ -2673,7 +2673,7 @@ This request was generated from the Rock Deals Smart Hub.
                 />
               </div>
               <div className="space-y-4">
-                <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/40">Primary Bank</label>
+                <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/65">Primary Bank</label>
                 <input 
                   required
                   type="text" 
@@ -2685,7 +2685,7 @@ This request was generated from the Rock Deals Smart Hub.
             </div>
 
             <div className="space-y-4">
-              <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/40">Other Monthly Income (Optional)</label>
+              <label className="text-[12px] tracking-[0.1em] md:tracking-[0.3em] uppercase font-black text-dark/65">Other Monthly Income (Optional)</label>
               <div className="relative">
                 <input 
                   type="number" 
@@ -2693,7 +2693,7 @@ This request was generated from the Rock Deals Smart Hub.
                   onChange={(e) => setFormData({...formData, otherIncome: e.target.value})}
                   className="w-full bg-gray-50 border-b-2 border-gray-100 py-4 px-0 text-lg font-technical font-bold focus:border-porsche-red outline-none transition-all"
                 />
-                <div className="absolute right-0 bottom-4 text-dark/20 font-technical font-bold">AED</div>
+                <div className="absolute right-0 bottom-4 text-dark/60 font-technical font-bold">AED</div>
               </div>
             </div>
           </div>
@@ -2973,7 +2973,7 @@ Furnish: ${searchFurnishStatus}
               <div className="flex flex-col leading-none">
                 <div className="flex items-baseline gap-1">
                   <span className={`${isScrolled ? 'text-dark text-xl' : 'text-white text-2xl'} font-display font-black tracking-tight transition-all duration-500`}>ROCK</span>
-                  <span className={`font-display font-light tracking-tight transition-all duration-500 ${isScrolled ? 'text-dark/40 text-xl' : 'text-white/40 text-2xl'}`}>DEALS</span>
+                  <span className={`font-display font-light tracking-tight transition-all duration-500 ${isScrolled ? 'text-dark/65 text-xl' : 'text-white/70 text-2xl'}`}>DEALS</span>
                 </div>
               </div>
             </a>
@@ -3014,11 +3014,7 @@ Furnish: ${searchFurnishStatus}
                       }
                     }}
                     className={`inline-flex items-center gap-1.5 tracking-[0.25em] uppercase font-black transition-all duration-300 cursor-pointer whitespace-nowrap border-b-2 py-2 ${
-                      item.isNewLaunch
-                        ? 'text-porsche-red border-porsche-red text-[12px] font-black'
-                        : item.isOffPlan
-                          ? isScrolled ? 'text-dark border-dark text-[11px] font-black' : 'text-white border-white/60 text-[12px] font-black'
-                          : isScrolled ? 'text-dark text-[11px] border-transparent hover:text-porsche-red' : 'text-white text-[12px] border-transparent hover:text-porsche-red'
+                      isScrolled ? 'text-dark text-[11px] border-transparent hover:text-porsche-red' : 'text-white text-[12px] border-transparent hover:text-porsche-red'
                     }`}
                   >
                     <span>{item.name}</span>
@@ -3147,7 +3143,7 @@ Furnish: ${searchFurnishStatus}
             src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&q=80&w=1920"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-black/45"></div>
+          <div className="absolute inset-0 bg-black/55"></div>
           
           {/* Technical Grid Overlay */}
           <div className="absolute inset-0 opacity-[0.05] pointer-events-none">
@@ -3184,7 +3180,7 @@ Furnish: ${searchFurnishStatus}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="text-white/60 text-[9px] sm:text-xs font-light tracking-[0.2em] sm:tracking-[0.35em] uppercase max-w-sm sm:max-w-none mx-auto"
+              className="text-white/90 text-[10px] sm:text-xs font-normal tracking-[0.2em] sm:tracking-[0.35em] uppercase max-w-sm sm:max-w-none mx-auto"
             >
               Premium Dubai residences and off-plan allocations, selected on evidence. Payment plans from 1%. Zero commission on direct developer deals.
             </motion.p>
@@ -3199,7 +3195,7 @@ Furnish: ${searchFurnishStatus}
             className="w-full max-w-6xl bg-black/35 backdrop-blur-3xl border border-white/15 rounded-2xl p-3 sm:p-4 md:p-5 shadow-[0_10px_50px_rgba(0,0,0,0.6)] relative z-10 group"
           >
             {/* Animated Border Glow */}
-            <div className="absolute inset-0 bg-gradient-to-r from-porsche-red/10 via-transparent to-porsche-red/10 opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none rounded-2xl"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-[#F0F0EE] via-transparent to-[#F0F0EE] opacity-0 group-hover:opacity-100 transition-opacity duration-1000 pointer-events-none rounded-2xl"></div>
             
             {/* Tabs - Single scrollable row on mobile for seamless thumb swiping */}
             <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1 mb-3 sm:mb-4 justify-start sm:justify-center relative z-10 -mx-1 px-1">
@@ -3244,7 +3240,7 @@ Furnish: ${searchFurnishStatus}
                   placeholder="Search Location..."
                   value={searchLocation}
                   onChange={(e) => setSearchLocation(e.target.value)}
-                  className="w-full h-11 sm:h-12 bg-white/10 border border-white/15 rounded-xl pl-10 pr-3 text-white text-[13px] sm:text-sm font-technical tracking-wider focus:outline-none focus:border-porsche-red transition-all placeholder:text-white/40"
+                  className="w-full h-11 sm:h-12 bg-white/10 border border-white/15 rounded-xl pl-10 pr-3 text-white text-[13px] sm:text-sm font-technical tracking-wider focus:outline-none focus:border-porsche-red transition-all placeholder:text-white/70"
                 />
               </div>
 
@@ -3256,9 +3252,9 @@ Furnish: ${searchFurnishStatus}
                     placeholder="Price (AED)"
                     value={searchPrice.max}
                     onChange={(e) => setSearchPrice({...searchPrice, max: e.target.value.replace(/[^0-9]/g, '')})}
-                    className="w-full h-full bg-white/10 border border-white/15 rounded-xl px-3.5 pr-10 text-white text-[13px] sm:text-sm font-technical tracking-wider focus:outline-none focus:border-porsche-red transition-all placeholder:text-white/40"
+                    className="w-full h-full bg-white/10 border border-white/15 rounded-xl px-3.5 pr-10 text-white text-[13px] sm:text-sm font-technical tracking-wider focus:outline-none focus:border-porsche-red transition-all placeholder:text-white/70"
                   />
-                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-white/40 pointer-events-none">AED</div>
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-white/70 pointer-events-none">AED</div>
                 </div>
               </div>
 
@@ -3273,7 +3269,7 @@ Furnish: ${searchFurnishStatus}
                      searchBeds.beds === 0 ? `Studio / ${searchBeds.baths}Ba` : 
                      `${searchBeds.beds}B / ${searchBeds.baths}Ba`}
                   </span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-white/40 transition-transform shrink-0 ml-1.5 ${activePopover === 'beds' ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-white/70 transition-transform shrink-0 ml-1.5 ${activePopover === 'beds' ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence>
                   {activePopover === 'beds' && (
@@ -3285,13 +3281,13 @@ Furnish: ${searchFurnishStatus}
                     >
                       <div className="space-y-5">
                         <div>
-                          <p className="text-white/50 text-[11px] font-technical font-bold tracking-widest uppercase mb-2.5">Bedrooms</p>
+                          <p className="text-white/75 text-[11px] font-technical font-bold tracking-widest uppercase mb-2.5">Bedrooms</p>
                           <div className="flex flex-wrap gap-1.5">
                             {['ST', 1, 2, 3, 4, 5, 6, 7, 8].map(n => (
                               <button 
                                 key={n}
                                 onClick={() => setSearchBeds({...searchBeds, beds: n === 'ST' ? 0 : Number(n)})}
-                                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-[11px] font-technical font-bold transition-all ${((n === 'ST' && searchBeds.beds === 0) || (typeof n === 'number' && searchBeds.beds === n)) ? 'bg-porsche-red text-white shadow-[0_0_15px_rgba(213,0,28,0.4)]' : 'bg-white/10 text-white/50 hover:bg-white/20'}`}
+                                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-[11px] font-technical font-bold transition-all ${((n === 'ST' && searchBeds.beds === 0) || (typeof n === 'number' && searchBeds.beds === n)) ? 'bg-porsche-red text-white shadow-[0_0_15px_rgba(213,0,28,0.4)]' : 'bg-white/10 text-white/75 hover:bg-white/20'}`}
                               >
                                 {n}
                               </button>
@@ -3299,13 +3295,13 @@ Furnish: ${searchFurnishStatus}
                           </div>
                         </div>
                         <div>
-                          <p className="text-white/50 text-[11px] font-technical font-bold tracking-widest uppercase mb-2.5">Bathrooms</p>
+                          <p className="text-white/75 text-[11px] font-technical font-bold tracking-widest uppercase mb-2.5">Bathrooms</p>
                           <div className="flex flex-wrap gap-1.5">
                             {[1, 2, 3, 4, 5, 6].map(n => (
                               <button 
                                 key={n}
                                 onClick={() => setSearchBeds({...searchBeds, baths: n})}
-                                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-[11px] font-technical font-bold transition-all ${searchBeds.baths === n ? 'bg-porsche-red text-white shadow-[0_0_15px_rgba(213,0,28,0.4)]' : 'bg-white/10 text-white/50 hover:bg-white/20'}`}
+                                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-[11px] font-technical font-bold transition-all ${searchBeds.baths === n ? 'bg-porsche-red text-white shadow-[0_0_15px_rgba(213,0,28,0.4)]' : 'bg-white/10 text-white/75 hover:bg-white/20'}`}
                               >
                                 {n}
                               </button>
@@ -3315,7 +3311,7 @@ Furnish: ${searchFurnishStatus}
                         <div className="flex items-center gap-2 pt-1">
                           <button 
                             onClick={() => { setSearchBeds({beds: 0, baths: 0}); setActivePopover(null); }}
-                            className="flex-1 py-2.5 bg-white/10 text-[11px] font-technical font-bold text-white/50 uppercase tracking-widest hover:bg-white/20 transition-all rounded-xl"
+                            className="flex-1 py-2.5 bg-white/10 text-[11px] font-technical font-bold text-white/75 uppercase tracking-widest hover:bg-white/20 transition-all rounded-xl"
                           >
                             Reset
                           </button>
@@ -3339,7 +3335,7 @@ Furnish: ${searchFurnishStatus}
                   className="w-full h-11 sm:h-12 bg-white/10 border border-white/15 rounded-xl px-3.5 text-white text-[13px] sm:text-sm font-technical tracking-wider flex items-center justify-between hover:bg-white/15 transition-all whitespace-nowrap overflow-hidden"
                 >
                   <span className="truncate">{searchPropertyType}</span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-white/40 transition-transform shrink-0 ml-1.5 ${activePopover === 'type' ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-white/70 transition-transform shrink-0 ml-1.5 ${activePopover === 'type' ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence>
                   {activePopover === 'type' && (
@@ -3370,7 +3366,7 @@ Furnish: ${searchFurnishStatus}
                   className="w-full h-11 sm:h-12 bg-white/10 border border-white/15 rounded-xl px-3.5 text-white text-[13px] sm:text-sm font-technical tracking-wider flex items-center justify-between hover:bg-white/15 transition-all whitespace-nowrap overflow-hidden"
                 >
                   <span className="truncate">{searchFurnishStatus}</span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-white/40 transition-transform shrink-0 ml-1.5 ${activePopover === 'furnish' ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3.5 h-3.5 text-white/70 transition-transform shrink-0 ml-1.5 ${activePopover === 'furnish' ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence>
                   {activePopover === 'furnish' && (
@@ -3490,7 +3486,7 @@ Furnish: ${searchFurnishStatus}
 
       <section 
         id="filters" 
-        className={`px-3 sm:px-6 md:px-8 lg:px-16 py-2.5 sm:py-3.5 bg-white/95 backdrop-blur-md border-b border-gray-100 sticky z-40 transition-all duration-300 ${isScrolled ? 'top-[56px] sm:top-[60px] shadow-md' : 'top-[56px] sm:top-[70px] md:top-[80px] shadow-sm'}`}
+        className={`px-3 sm:px-6 md:px-8 lg:px-16 py-2.5 sm:py-3.5 bg-white/95 backdrop-blur-md border-b border-gray-100 sticky z-40 transition-all duration-300 top-[60px] shadow-md`}
       >
         <div className="max-w-7xl mx-auto overflow-x-auto no-scrollbar -mx-4 px-4">
           <div className="flex items-center justify-start md:justify-center gap-3 min-w-max">
@@ -3510,20 +3506,16 @@ Furnish: ${searchFurnishStatus}
                   }
                 }}
                 className={`group flex items-center gap-2 rounded-full border font-black tracking-[0.2em] uppercase transition-all duration-500 shadow-sm hover:shadow-md whitespace-nowrap min-h-[40px] md:min-h-0
-                  ${filter === 'Developers' || filter === 'Off-Plan' || filter === 'New Launches'
-                    ? 'bg-porsche-red text-white border-porsche-red shadow-[0_0_15px_rgba(213,0,28,0.3)]' 
-                    : activeFilter === filter 
+                  ${activeFilter === filter 
                       ? 'bg-dark text-white border-dark' 
                       : 'bg-white text-dark border-gray-100 hover:bg-gray-50'
                   } 
                   ${isScrolled ? 'px-4 py-2 md:py-1.5 text-[10px] md:text-[9px]' : 'px-5 py-2.5 md:py-2 text-[11px] md:text-[10px]'}`}
               >
                 <span className={`rounded-full transition-all duration-300 
-                  ${filter === 'Developers' || filter === 'New Launches' || filter === 'Off-Plan'
-                    ? 'bg-white scale-125' 
-                    : activeFilter === filter 
-                      ? 'bg-white scale-125' 
-                      : 'bg-porsche-red group-hover:scale-125'
+                  ${activeFilter === filter
+                      ? 'bg-white scale-125'
+                      : 'bg-[#111111]/30 group-hover:scale-125'
                   } 
                   ${isScrolled ? 'w-1 h-1' : 'w-1.5 h-1.5'}`}
                 ></span>
@@ -3569,9 +3561,9 @@ Furnish: ${searchFurnishStatus}
               { label: 'Developer Standing', value: 'Checked' },
               { label: 'Verified Listings', value: 'DLD' }
             ].map((stat, i) => (
-              <div key={i} className="bg-white p-4 sm:p-8 md:p-12 hover:bg-[#F7F7F5] transition-colors group">
+              <div key={i} className="bg-white p-4 sm:p-7 md:p-8 hover:bg-[#F5F5F4] transition-colors group">
                 <div className="text-2xl sm:text-4xl md:text-5xl font-display font-black text-[#111111] mb-1 sm:mb-3 group-hover:text-[#D5001C] transition-colors">{stat.value}</div>
-                <div className="text-[#111111]/40 text-[9px] sm:text-[11px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-black">{stat.label}</div>
+                <div className="text-[#111111]/65 text-[9px] sm:text-[11px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-black">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -3579,13 +3571,13 @@ Furnish: ${searchFurnishStatus}
       </section>
 
       {/* Features — New Launches registry + The Instruments */}
-      <section id="features" className="px-4 sm:px-8 lg:px-24 py-14 sm:py-20 md:py-28 bg-[#F7F7F5]">
+      <section id="features" className="px-4 sm:px-8 lg:px-24 py-14 sm:py-20 md:py-28 bg-[#F5F5F4]">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 sm:mb-14 md:mb-16 gap-5 sm:gap-8 md:gap-12">
             <div className="max-w-2xl">
               <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
                 <div className="w-8 sm:w-12 h-[2px] bg-[#D5001C]"></div>
-                <span className="text-[#111111]/60 text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">New Launches</span>
+                <span className="text-[#D5001C] text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">New Launches</span>
               </div>
               <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-black text-[#111111] tracking-tighter leading-[0.92]">
                 NEW LAUNCHES,<br />READ PROPERLY.
@@ -3604,7 +3596,7 @@ Furnish: ${searchFurnishStatus}
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-3">
                 <span className="px-2.5 py-1 bg-[#D5001C] text-white text-[9px] font-black uppercase tracking-[0.25em] rounded-full">Live Registry</span>
-                <span className="text-[10px] sm:text-[11px] font-technical uppercase tracking-[0.25em] text-white/50">41 current releases</span>
+                <span className="text-[10px] sm:text-[11px] font-technical uppercase tracking-[0.25em] text-white/75">41 current releases</span>
               </div>
               <h3 className="text-xl sm:text-2xl md:text-3xl font-display font-black uppercase tracking-tight leading-tight">
                 Dubai &amp; Abu Dhabi Master Developer New Launches
@@ -3623,7 +3615,7 @@ Furnish: ${searchFurnishStatus}
             <div>
               <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-5">
                 <div className="w-8 sm:w-12 h-[2px] bg-[#D5001C]"></div>
-                <span className="text-[#111111]/60 text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">The Instruments</span>
+                <span className="text-[#D5001C] text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">The Instruments</span>
               </div>
               <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-black text-[#111111] tracking-tighter leading-[0.95]">
                 DECIDE WITH NUMBERS.
@@ -3689,7 +3681,7 @@ Furnish: ${searchFurnishStatus}
                   <button key={post.id} onClick={() => setView('blog')} className="w-full text-left group/post border-t border-[#111111]/10 py-4 first:border-t-0 first:pt-0">
                     <div className="flex items-center gap-3 mb-1.5">
                       <span className="text-[9px] sm:text-[10px] font-black tracking-[0.28em] uppercase text-[#D5001C]">{post.category}</span>
-                      <span className="text-[10px] font-technical uppercase tracking-widest text-[#111111]/40">{post.date} · {post.readTime}</span>
+                      <span className="text-[10px] font-technical uppercase tracking-widest text-[#111111]/65">{post.date} · {post.readTime}</span>
                     </div>
                     <p className="font-display font-bold text-base sm:text-lg leading-snug tracking-tight text-[#111111] group-hover/post:text-[#1A1A1A] transition-colors line-clamp-2">{post.title}</p>
                   </button>
@@ -3703,7 +3695,7 @@ Furnish: ${searchFurnishStatus}
               cta="Model a plan" onClick={() => setView('calculator')}
             >
               <div className="mb-3 flex items-baseline justify-between">
-                <span className="text-[10px] sm:text-[11px] font-black tracking-[0.28em] uppercase text-[#111111]/45">A typical structure</span>
+                <span className="text-[10px] sm:text-[11px] font-black tracking-[0.28em] uppercase text-[#111111]/65">A typical structure</span>
                 <span className="font-technical font-bold text-sm">1% monthly</span>
               </div>
               <div className="flex h-3 rounded-full overflow-hidden bg-[#111111]/8" role="img" aria-label="Typical payment plan: 10 percent booking, 1 percent monthly during construction, balance on handover">
@@ -3711,15 +3703,15 @@ Furnish: ${searchFurnishStatus}
                 <motion.div initial={{ width: 0 }} whileInView={{ width: '56%' }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }} className="bg-[#D5001C]" />
                 <motion.div initial={{ width: 0 }} whileInView={{ width: '30%' }} viewport={{ once: true }} transition={{ duration: 1.2, delay: 0.3, ease: [0.22, 1, 0.36, 1] }} className="bg-[#8A8A8A]" />
               </div>
-              <div className="grid grid-cols-3 gap-4 mt-5">
+              <div className="flex mt-5">
                 {[
                   { v: '10%', l: 'Booking' },
                   { v: '1% / mo', l: 'Construction' },
                   { v: 'Balance', l: 'On handover' },
-                ].map((s) => (
-                  <div key={s.l}>
+                ].map((s, i) => (
+                  <div key={s.l} style={{ width: ['14%','56%','30%'][i] }} className={i === 1 ? 'text-center' : i === 2 ? 'text-right' : ''}>
                     <div className="font-display font-black text-xl sm:text-2xl tracking-tighter">{s.v}</div>
-                    <div className="text-[9px] sm:text-[10px] font-black tracking-[0.25em] uppercase text-[#111111]/45 mt-1">{s.l}</div>
+                    <div className="text-[9px] sm:text-[10px] font-black tracking-[0.25em] uppercase text-[#111111]/65 mt-1">{s.l}</div>
                   </div>
                 ))}
               </div>
@@ -3733,9 +3725,9 @@ Furnish: ${searchFurnishStatus}
       </section>
 
       {/* The Journey - Mapped Blueprint */}
-      <section id="journey" className="px-4 sm:px-8 lg:px-24 py-10 sm:py-16 md:py-24 bg-white overflow-hidden">
+      <section id="journey" className="px-4 sm:px-8 lg:px-24 py-10 sm:py-14 md:py-16 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10 sm:mb-16 md:mb-24">
+          <div className="text-center mb-10 sm:mb-12 md:mb-14">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -3810,7 +3802,7 @@ Furnish: ${searchFurnishStatus}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 1.5 }}
-              className="flex flex-col items-center mt-12 sm:mt-20 md:mt-32"
+              className="flex flex-col items-center mt-10 sm:mt-12 md:mt-16"
             >
               <div className="w-7 h-7 sm:w-8 sm:h-8 bg-[#D5001C] rotate-45 mb-4 sm:mb-8 shadow-[0_16px_32px_-12px_rgba(213,0,28,0.55)] flex items-center justify-center">
                 <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rotate-45"></div>
@@ -3822,7 +3814,7 @@ Furnish: ${searchFurnishStatus}
       </section>
 
       {/* Area Guide Section - Interactive Map */}
-      <section id="explore" className="px-4 sm:px-8 lg:px-24 py-10 sm:py-16 md:py-24 bg-[#F7F7F5]">
+      <section id="explore" className="px-4 sm:px-8 lg:px-24 py-10 sm:py-16 md:py-24 bg-[#F5F5F4]">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 md:gap-12 mb-8 sm:mb-12 md:mb-20">
           <div className="max-w-3xl">
             <p className="text-porsche-red text-[10px] sm:text-[12px] tracking-[0.4em] sm:tracking-[0.5em] uppercase font-black mb-3 sm:mb-5">Location Intelligence</p>
@@ -3841,12 +3833,12 @@ Furnish: ${searchFurnishStatus}
 
       {/* Footer */}
       <footer id="contact" className="bg-white border-t border-gray-100 pb-16 sm:pb-0">
-        <div className="px-4 sm:px-8 lg:px-24 py-10 sm:py-16 md:py-20">
+        <div className="px-4 sm:px-8 lg:px-24 py-10 sm:py-14 md:py-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-20">
             <div className="md:col-span-4">
               <div className="flex items-baseline gap-1 mb-4">
                 <span className="text-dark font-display font-black text-3xl md:text-4xl tracking-tighter">ROCK</span>
-                <span className="text-dark/40 font-display font-light text-3xl md:text-4xl tracking-tighter">DEALS</span>
+                <span className="text-dark/65 font-display font-light text-3xl md:text-4xl tracking-tighter">DEALS</span>
               </div>
               <p className="text-porsche-red text-[11px] md:text-[12px] tracking-[0.4em] md:tracking-[0.5em] uppercase font-black mb-8 md:mb-12">
                 FIND • INVEST • GROW
@@ -3857,13 +3849,13 @@ Furnish: ${searchFurnishStatus}
               <div className="mb-8 md:mb-12 space-y-4">
                 <a href="tel:+971529178630" className="flex items-center gap-4 group min-h-[44px]">
                   <div className="w-10 h-10 rounded-full border border-dark/5 flex items-center justify-center group-hover:bg-porsche-red group-hover:border-porsche-red transition-all duration-500">
-                    <Phone className="w-4 h-4 text-dark/40 group-hover:text-white transition-colors" />
+                    <Phone className="w-4 h-4 text-dark/65 group-hover:text-white transition-colors" />
                   </div>
                   <span className="text-dark font-technical font-bold text-[16px] tracking-tight group-hover:text-porsche-red transition-colors">+971 529178630</span>
                 </a>
                 <a href="mailto:info@rock-deals.com" className="flex items-center gap-4 group min-h-[44px]">
                   <div className="w-10 h-10 rounded-full border border-dark/5 flex items-center justify-center group-hover:bg-porsche-red group-hover:border-porsche-red transition-all duration-500">
-                    <Mail className="w-4 h-4 text-dark/40 group-hover:text-white transition-colors" />
+                    <Mail className="w-4 h-4 text-dark/65 group-hover:text-white transition-colors" />
                   </div>
                   <span className="text-dark font-[Arial] font-bold text-[14px] tracking-tight group-hover:text-porsche-red transition-colors uppercase">info@rock-deals.com</span>
                 </a>
@@ -3881,7 +3873,7 @@ Furnish: ${searchFurnishStatus}
                     href={href}
                     target={href.startsWith('http') ? '_blank' : undefined}
                     rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className="text-dark/20 hover:text-porsche-red transition-all duration-300 cursor-pointer hover:scale-110"
+                    className="text-dark/60 hover:text-porsche-red transition-all duration-300 cursor-pointer hover:scale-110"
                   >
                     <Icon className="w-6 h-6" />
                   </a>
@@ -3909,7 +3901,7 @@ Furnish: ${searchFurnishStatus}
                           item.onClick();
                         }
                       }}
-                      className="text-dark/40 text-sm hover:text-porsche-red transition-colors font-light cursor-pointer"
+                      className="text-dark/65 text-sm hover:text-porsche-red transition-colors font-light cursor-pointer"
                     >
                       {item.name}
                     </a>
@@ -3937,7 +3929,7 @@ Furnish: ${searchFurnishStatus}
                           setActiveFilter(item);
                         }
                       }}
-                      className="text-dark/40 text-sm hover:text-porsche-red transition-colors font-light cursor-pointer"
+                      className="text-dark/65 text-sm hover:text-porsche-red transition-colors font-light cursor-pointer"
                     >
                       {item}
                     </a>
@@ -3948,19 +3940,19 @@ Furnish: ${searchFurnishStatus}
 
             <div className="md:col-span-3">
               <h4 className="text-dark text-[12px] tracking-[0.4em] uppercase font-black mb-10">Newsletter</h4>
-              <p className="text-dark/40 text-sm mb-8 font-light leading-relaxed">Stay updated with exclusive property launches and market intelligence.</p>
+              <p className="text-dark/65 text-sm mb-8 font-light leading-relaxed">Stay updated with exclusive property launches and market intelligence.</p>
               <div className="flex border-b border-dark/10 pb-4 group focus-within:border-porsche-red transition-colors">
-                <input type="email" placeholder="Email Address" className="bg-transparent border-none outline-none text-sm w-full placeholder:text-dark/20" />
-                <button className="text-dark/20 group-focus-within:text-porsche-red hover:text-porsche-red transition-colors"><ArrowRight className="w-6 h-6" /></button>
+                <input type="email" placeholder="Email Address" className="bg-transparent border-none outline-none text-sm w-full placeholder:text-dark/60" />
+                <button className="text-dark/60 group-focus-within:text-porsche-red hover:text-porsche-red transition-colors"><ArrowRight className="w-6 h-6" /></button>
               </div>
             </div>
           </div>
 
-          <div className="mt-32 pt-12 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-8">
-            <p className="text-dark/20 text-[12px] tracking-widest uppercase font-black">© 2026 Rock Deals Real Estate. All Rights Reserved.</p>
+          <div className="mt-16 pt-10 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-8">
+            <p className="text-dark/60 text-[12px] tracking-widest uppercase font-black">© 2026 Rock Deals Real Estate. All Rights Reserved.</p>
             <div className="flex items-center gap-12">
               {['Privacy Policy', 'Terms', 'Cookies'].map((item) => (
-                <a key={item} className="text-dark/20 text-[12px] tracking-widest uppercase font-black hover:text-dark transition-colors cursor-pointer">{item}</a>
+                <a key={item} className="text-dark/60 text-[12px] tracking-widest uppercase font-black hover:text-dark transition-colors cursor-pointer">{item}</a>
               ))}
             </div>
           </div>
@@ -3988,7 +3980,7 @@ Furnish: ${searchFurnishStatus}
               className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overflow-x-hidden overscroll-contain [-webkit-overflow-scrolling:touch] bg-white rounded-[2.5rem] p-6 sm:p-10 shadow-2xl"
             >
               {/* Decorative Background */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-porsche-red/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#F0F0EE] rounded-full -mr-16 -mt-16 blur-2xl"></div>
               
               <div className="relative z-10">
                 <div className="flex items-center justify-between mb-8">
@@ -3998,7 +3990,7 @@ Furnish: ${searchFurnishStatus}
                   </div>
                   <button 
                     onClick={() => setIsEnquiryModalOpen(false)}
-                    className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-dark/20 hover:text-porsche-red transition-colors"
+                    className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-dark/60 hover:text-porsche-red transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -4006,7 +3998,7 @@ Furnish: ${searchFurnishStatus}
 
                 <form onSubmit={handleEnquirySubmit} className="space-y-6">
                   <div>
-                    <label className="block text-[10px] font-black tracking-widest uppercase text-dark/40 mb-3 ml-1">Full Name</label>
+                    <label className="block text-[10px] font-black tracking-widest uppercase text-dark/65 mb-3 ml-1">Full Name</label>
                     <div className="relative">
                       <User className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-porsche-red" />
                       <input 
@@ -4021,7 +4013,7 @@ Furnish: ${searchFurnishStatus}
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-black tracking-widest uppercase text-dark/40 mb-3 ml-1">Email Address</label>
+                    <label className="block text-[10px] font-black tracking-widest uppercase text-dark/65 mb-3 ml-1">Email Address</label>
                     <div className="relative">
                       <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-porsche-red" />
                       <input 
@@ -4036,7 +4028,7 @@ Furnish: ${searchFurnishStatus}
                   </div>
 
                   <div>
-                    <label className="block text-[10px] font-black tracking-widest uppercase text-dark/40 mb-3 ml-1">Mobile Number</label>
+                    <label className="block text-[10px] font-black tracking-widest uppercase text-dark/65 mb-3 ml-1">Mobile Number</label>
                     <div className="relative">
                       <Phone className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-porsche-red" />
                       <input 
@@ -4061,7 +4053,7 @@ Furnish: ${searchFurnishStatus}
                     <div className="absolute inset-0 flex items-center">
                       <div className="w-full border-t border-gray-100"></div>
                     </div>
-                    <span className="relative bg-white px-4 text-[8px] font-black tracking-widest uppercase text-dark/20">or</span>
+                    <span className="relative bg-white px-4 text-[8px] font-black tracking-widest uppercase text-dark/60">or</span>
                   </div>
 
                   <a 
@@ -4073,7 +4065,7 @@ Furnish: ${searchFurnishStatus}
                     <MessageSquare className="w-4 h-4" /> Chat on WhatsApp
                   </a>
                   
-                  <p className="text-center text-[8px] text-dark/20 uppercase tracking-widest font-bold mt-4">
+                  <p className="text-center text-[8px] text-dark/60 uppercase tracking-widest font-bold mt-4">
                     By submitting, you agree to our privacy policy.
                   </p>
                 </form>
@@ -4106,7 +4098,7 @@ Furnish: ${searchFurnishStatus}
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D5001C] opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D5001C]"></span>
                 </span>
-                <span className="text-[9px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-black text-white/50">
+                <span className="text-[9px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-black text-white/75">
                   Market Note • {BLOG_POSTS[0].date}
                 </span>
               </div>
@@ -4116,7 +4108,7 @@ Furnish: ${searchFurnishStatus}
                   setShowNewsPopup(false);
                   localStorage.setItem('news-popup-dismissed-v2', 'true');
                 }}
-                className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/40 transition-colors hover:bg-white/5 hover:text-[#D5001C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
+                className="-mr-2 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/5 hover:text-[#D5001C] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C]"
                 aria-label="Dismiss news alert"
               >
                 <X className="w-4 h-4" />
@@ -4157,28 +4149,28 @@ Furnish: ${searchFurnishStatus}
       <nav className="sm:hidden fixed bottom-0 left-0 right-0 z-[120] bg-dark/95 backdrop-blur-2xl border-t border-white/10 px-2 py-1.5 flex items-center justify-around shadow-[0_-10px_30px_rgba(0,0,0,0.6)]">
         <button 
           onClick={() => { setView('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors ${view === 'home' ? 'text-porsche-red' : 'text-white/50 hover:text-white'}`}
+          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors ${view === 'home' ? 'text-porsche-red' : 'text-white/75 hover:text-white'}`}
         >
           <Home className="w-4 h-4 mb-0.5" />
           <span className="text-[9px] font-technical uppercase tracking-wider font-bold">Home</span>
         </button>
         <button 
           onClick={() => { setView('new-launches'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors ${view === 'new-launches' ? 'text-porsche-red' : 'text-white/50 hover:text-white'}`}
+          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors ${view === 'new-launches' ? 'text-porsche-red' : 'text-white/75 hover:text-white'}`}
         >
           <Zap className="w-4 h-4 mb-0.5" />
           <span className="text-[9px] font-technical uppercase tracking-wider font-bold">Launches</span>
         </button>
         <button 
           onClick={() => { setOffPlanInitialSearch(''); setView('off-plan'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors ${view === 'off-plan' ? 'text-porsche-red' : 'text-white/50 hover:text-white'}`}
+          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors ${view === 'off-plan' ? 'text-porsche-red' : 'text-white/75 hover:text-white'}`}
         >
           <Building2 className="w-4 h-4 mb-0.5" />
           <span className="text-[9px] font-technical uppercase tracking-wider font-bold">Off-Plan</span>
         </button>
         <button 
           onClick={() => { setView('calculator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors ${view === 'calculator' ? 'text-porsche-red' : 'text-white/50 hover:text-white'}`}
+          className={`flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors ${view === 'calculator' ? 'text-porsche-red' : 'text-white/75 hover:text-white'}`}
         >
           <Calculator className="w-4 h-4 mb-0.5" />
           <span className="text-[9px] font-technical uppercase tracking-wider font-bold">Finance</span>
@@ -4187,7 +4179,7 @@ Furnish: ${searchFurnishStatus}
           href="https://wa.me/971529178630?text=Hello%20Rock%20Deals%20VIP%20Desk,%20I%20am%20interested%20in%20Dubai%20properties"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 text-white/50 hover:text-porsche-red transition-colors"
+          className="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 text-white/75 hover:text-porsche-red transition-colors"
         >
           <Phone className="w-4 h-4 mb-0.5 text-porsche-red" />
           <span className="text-[9px] font-technical uppercase tracking-wider font-bold">VIP Desk</span>

@@ -298,7 +298,7 @@ const PropertyRow: React.FC<{
 
   return (
     <motion.div
-      className="relative mt-20 sm:mt-28"
+      className="relative mt-14 sm:mt-20"
       initial={reduceMotion ? false : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
@@ -328,7 +328,7 @@ const PropertyRow: React.FC<{
       </div>
 
       <div className="relative mx-auto mt-8 max-w-[1440px]">
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F7F7F5] to-transparent sm:w-24" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-6 bg-gradient-to-l from-[#F5F5F4] to-transparent sm:w-10" />
         <div
           ref={scroller}
           className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-pl-5 px-5 pb-6 pt-1 sm:scroll-pl-10 sm:px-10 lg:scroll-pl-16 lg:px-16"
@@ -367,7 +367,7 @@ const PropertyRow: React.FC<{
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.26em] text-[#111111]/50">
+                  <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.26em] text-[#111111]/70">
                     <MapPin className="h-3 w-3 shrink-0 text-[#D5001C]" />
                     <span className="truncate">{p.location}</span>
                   </p>
@@ -381,7 +381,7 @@ const PropertyRow: React.FC<{
                     <span className="whitespace-nowrap font-display text-[1.35rem] font-semibold tracking-tight text-[#111111]">
                       {shortPrice(p.price)}
                     </span>
-                    <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-[#111111]/50">
+                    <span className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.14em] text-[#111111]/70">
                       {p.bedrooms} · {p.builtUpArea}
                     </span>
                   </div>
@@ -477,7 +477,7 @@ const DetailSheet: React.FC<{
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 32, scale: 0.99 }}
             transition={{ duration: 0.65, ease: EASE }}
             ref={sheetRef}
-            className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] rounded-t-[2rem] border border-white/50 bg-[#FAFAF8]/90 shadow-[0_50px_120px_rgba(10,10,10,0.45)] backdrop-blur-2xl sm:rounded-[2rem]"
+            className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] rounded-t-[2rem] border border-white/50 bg-[#FAFAFA]/90 shadow-[0_50px_120px_rgba(10,10,10,0.45)] backdrop-blur-2xl sm:rounded-[2rem]"
           >
             <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[21/9]">
               <img
@@ -528,7 +528,7 @@ const DetailSheet: React.FC<{
               <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-[#111111]/[0.08] ring-1 ring-[#111111]/[0.08] sm:grid-cols-3">
                 {specs.map(({ icon: Icon, label, value }) => (
                   <div key={label} className="bg-white/80 px-5 py-5 backdrop-blur-md">
-                    <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#111111]/45">
+                    <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#111111]/65">
                       <Icon className="h-3.5 w-3.5 text-[#D5001C]" /> {label}
                     </p>
                     <p className="mt-2 break-words text-[15px] font-semibold leading-snug text-[#111111]">
@@ -540,7 +540,7 @@ const DetailSheet: React.FC<{
 
               {p.amenities.length > 0 && (
                 <div className="mt-8">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#111111]/45">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#111111]/65">
                     In the file
                   </p>
                   <div className="mt-3.5 flex flex-wrap gap-2">
@@ -568,13 +568,13 @@ const DetailSheet: React.FC<{
                   aria-pressed={comparing}
                   className={`inline-flex min-h-[46px] items-center gap-2 rounded-full border px-6 text-sm font-semibold transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D5001C] ${
                     comparing
-                      ? 'border-[#D5001C] bg-[#D5001C]/10 text-[#111111]'
+                      ? 'border-[#111111] bg-[#F0F0EE] text-[#111111]'
                       : 'border-[#111111]/20 bg-white/70 text-[#111111] backdrop-blur-md hover:border-[#111111]/50'
                   }`}
                 >
                   <Layers className="h-4 w-4" /> {comparing ? 'In comparison' : 'Compare'}
                 </button>
-                <p className="ml-auto hidden text-[10px] font-bold uppercase tracking-[0.32em] text-[#111111]/40 sm:block">
+                <p className="ml-auto hidden text-[10px] font-bold uppercase tracking-[0.32em] text-[#111111]/65 sm:block">
                   Find <span className="text-[#D5001C]">•</span> Invest{' '}
                   <span className="text-[#D5001C]">•</span> Grow
                 </p>
@@ -642,11 +642,11 @@ export const NetflixSelection: React.FC<NetflixSelectionProps> = ({
     <section
       id="selection"
       aria-label="Property selection"
-      className="relative overflow-hidden bg-[#F7F7F5] pb-24 pt-20 sm:pt-28"
+      className="relative overflow-hidden bg-[#F5F5F4] pb-16 pt-16 sm:pt-20"
     >
       {/* Canvas light: one warm source, very quiet */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_40%_at_50%_6%,rgba(213,0,28,0.10),transparent_65%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_40%_at_50%_6%,rgba(17,17,17,0.06),transparent_65%)]" />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#111111]/15 to-transparent" />
       </div>
 
@@ -688,7 +688,7 @@ export const NetflixSelection: React.FC<NetflixSelectionProps> = ({
       </div>
 
       <motion.div
-        className="relative mt-24 flex flex-col items-center gap-6 px-5 text-center"
+        className="relative mt-16 flex flex-col items-center gap-6 px-5 text-center"
         initial={reduceMotion ? false : { opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
@@ -714,7 +714,7 @@ export const NetflixSelection: React.FC<NetflixSelectionProps> = ({
             Off-plan registry
           </button>
         </div>
-        <p className="text-[10px] font-bold uppercase tracking-[0.36em] text-[#111111]/40">
+        <p className="text-[10px] font-bold uppercase tracking-[0.36em] text-[#111111]/65">
           Find <span className="text-[#D5001C]">•</span> Invest{' '}
           <span className="text-[#D5001C]">•</span> Grow
         </p>
