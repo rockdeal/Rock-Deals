@@ -75,6 +75,7 @@ import { NEW_LAUNCHES } from './data/newLaunches';
 import { SmartImage } from './components/SmartImage';
 import { PropertyCompareModal, PropertyItem } from './components/PropertyCompareModal';
 import { PropertyCompareBar } from './components/PropertyCompareBar';
+import { NetflixSelection } from './components/NetflixSelection';
 
 const NavLink = ({ href, children, active = false }: { href: string; children: React.ReactNode; active?: boolean }) => (
   <a 
@@ -4042,6 +4043,20 @@ Furnish: ${searchFurnishStatus}
           </motion.div>
         </div>
       </div>
+
+      <NetflixSelection
+        properties={PROPERTIES}
+        daily={dailyRotatedProperties.slice(0, 9)}
+        compareList={compareList}
+        onToggleCompare={toggleCompare}
+        onEnquire={() => setIsEnquiryModalOpen(true)}
+        onExploreAll={() => {
+          const el = document.getElementById('property-types');
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }}
+        onOpenOffPlan={() => { setOffPlanInitialSearch(''); setView('off-plan'); window.scrollTo({ top: 0 }); }}
+        onOpenNewLaunches={() => { setView('new-launches'); window.scrollTo({ top: 0 }); }}
+      />
 
       <section 
         id="filters" 
