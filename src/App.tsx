@@ -75,6 +75,7 @@ import { PropertyCompareModal, PropertyItem } from './components/PropertyCompare
 import { PropertyCompareBar } from './components/PropertyCompareBar';
 import { NetflixSelection } from './components/NetflixSelection';
 import { ZoneExplorer } from './components/ZoneMap';
+import { useScrollLock } from './hooks/useScrollLock';
 
 const NavLink = ({ href, children, active = false }: { href: string; children: React.ReactNode; active?: boolean }) => (
   <a 
@@ -324,6 +325,13 @@ const ROICalculator = ({ onBack }: { onBack: () => void }) => {
 
   const [showResults, setShowResults] = useState(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
+  useScrollLock(isExportModalOpen);
+  useEffect(() => {
+    if (!isExportModalOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsExportModalOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isExportModalOpen]);
   const [exportForm, setExportForm] = useState({ name: '', email: '', mobile: '' });
   const [isExporting, setIsExporting] = useState(false);
 
@@ -860,7 +868,8 @@ Total ROI: ${totalROI.toFixed(1)}%
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative w-full max-w-md bg-white rounded-[2.5rem] p-10 md:p-12 shadow-2xl overflow-hidden"
+              role="dialog" aria-modal="true" aria-label="Get your full report"
+              className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overflow-x-hidden overscroll-contain [-webkit-overflow-scrolling:touch] bg-white rounded-[2.5rem] p-6 sm:p-10 md:p-12 shadow-2xl"
             >
               <div className="absolute top-0 left-0 w-full h-2 bg-porsche-red" />
               <button 
@@ -2713,6 +2722,29 @@ export default function App() {
   const [showNewsPopup, setShowNewsPopup] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
+  useScrollLock(isMobileMenuOpen);
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    menuCloseRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+        menuButtonRef.current?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isMobileMenuOpen]);
+  const closeMenuAndGo = (href: string) => {
+    setIsMobileMenuOpen(false);
+    // Wait for the scroll lock to release, then jump to the section.
+    window.setTimeout(() => {
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
+      window.history.replaceState(null, '', href);
+    }, 60);
+  };
   const [activeFilter, setActiveFilter] = useState('All Properties');
 
   // Deterministic daily rotation seed based on calendar date so top 8-10 listings rotate fresh every single day
@@ -2820,6 +2852,13 @@ export default function App() {
 
   // Enquiry Modal State
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
+  useScrollLock(isEnquiryModalOpen);
+  useEffect(() => {
+    if (!isEnquiryModalOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsEnquiryModalOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isEnquiryModalOpen]);
   const [enquiryForm, setEnquiryForm] = useState({ name: '', email: '', mobile: '', property: '' });
 
   const handleEnquirySubmit = (e: React.FormEvent) => {
@@ -2993,10 +3032,15 @@ Furnish: ${searchFurnishStatus}
               </div>
             </div>
 
-            <button 
+            <button
+              ref={menuButtonRef}
+              type="button"
               className={`lg:hidden w-12 h-12 flex items-center justify-center cursor-pointer transition-colors ${isScrolled ? 'text-dark' : 'text-white'}`}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label="Toggle Menu"
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
+              aria-haspopup="dialog"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -3006,16 +3050,31 @@ Furnish: ${searchFurnishStatus}
         {/* Mobile Menu */}
         <AnimatePresence>
           {isMobileMenuOpen && (
-            <motion.div 
+            <motion.div
+              id="mobile-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Menu"
               initial={{ opacity: 0, x: '100%' }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: '100%' }}
-            className="fixed inset-0 bg-white z-[200] p-6 md:p-10 flex flex-col"
+              className="fixed inset-0 z-[200] flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden overscroll-contain bg-white"
             >
-              <div className="flex justify-end mb-12">
-                <button onClick={() => setIsMobileMenuOpen(false)} className="text-dark"><X className="w-8 h-8" /></button>
+              <div className="flex shrink-0 justify-end px-6 pt-6 md:px-10 md:pt-10">
+                <button
+                  ref={menuCloseRef}
+                  type="button"
+                  onClick={() => { setIsMobileMenuOpen(false); menuButtonRef.current?.focus({ preventScroll: true }); }}
+                  aria-label="Close menu"
+                  className="flex h-12 w-12 items-center justify-center text-dark"
+                >
+                  <X className="w-8 h-8" />
+                </button>
               </div>
-              <div className="flex flex-col gap-6 md:gap-8">
+              <nav
+                aria-label="Mobile"
+                className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-6 [-webkit-overflow-scrolling:touch] md:gap-8 md:px-10 md:pt-10"
+              >
                 {[
                   { name: 'Properties', href: '#selection' },
                   { name: 'NEW LAUNCHES (41 LIVE)', onClick: () => setView('new-launches'), highlight: true },
@@ -3037,12 +3096,16 @@ Furnish: ${searchFurnishStatus}
                     target={item.href?.startsWith('http') ? '_blank' : undefined}
                     rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
                     onClick={(e) => {
-                      setIsMobileMenuOpen(false);
+                      e.preventDefault();
                       if (item.onClick) {
-                        e.preventDefault();
+                        setIsMobileMenuOpen(false);
                         item.onClick();
+                      } else if (item.href) {
+                        closeMenuAndGo(item.href);
+                      } else {
+                        setIsMobileMenuOpen(false);
                       }
-                    }} 
+                    }}
                     className={`text-2xl md:text-3xl font-display font-black tracking-tight uppercase hover:text-porsche-red transition-colors flex items-center justify-between ${
                       item.highlight ? 'text-porsche-red' : 'text-dark'
                     }`}
@@ -3059,13 +3122,13 @@ Furnish: ${searchFurnishStatus}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
-                  href="#contact" 
-                  onClick={() => setIsMobileMenuOpen(false)} 
+                  href="#contact"
+                  onClick={(e) => { e.preventDefault(); closeMenuAndGo('#contact'); }}
                   className="mt-8 md:mt-12 bg-porsche-red text-white px-8 py-5 text-[12px] font-black tracking-[0.3em] uppercase text-center shadow-[0_15px_30px_rgba(213,0,28,0.2)] active:scale-95 transition-all"
                 >
                   Book Viewing
                 </motion.a>
-              </div>
+              </nav>
             </motion.div>
           )}
         </AnimatePresence>
@@ -3921,7 +3984,8 @@ Furnish: ${searchFurnishStatus}
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overflow-x-hidden bg-white rounded-[2.5rem] p-6 sm:p-10 shadow-2xl"
+              role="dialog" aria-modal="true" aria-label="Enquiry form"
+              className="relative w-full max-w-md max-h-[92dvh] overflow-y-auto overflow-x-hidden overscroll-contain [-webkit-overflow-scrolling:touch] bg-white rounded-[2.5rem] p-6 sm:p-10 shadow-2xl"
             >
               {/* Decorative Background */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-porsche-red/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>

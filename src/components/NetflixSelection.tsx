@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useScrollLock } from '../hooks/useScrollLock';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowRight, Bath, BedDouble, CalendarClock, ChevronLeft, ChevronRight,
@@ -416,6 +417,8 @@ const DetailSheet: React.FC<{
   const sheetRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
+  useScrollLock(!!p);
+
   useEffect(() => {
     if (!p) return;
     const opener = document.activeElement as HTMLElement | null;
@@ -434,11 +437,8 @@ const DetailSheet: React.FC<{
       }
     };
     document.addEventListener('keydown', onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prev;
       opener?.focus?.({ preventScroll: true });
     };
   }, [p, onClose]);
@@ -477,7 +477,7 @@ const DetailSheet: React.FC<{
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 32, scale: 0.99 }}
             transition={{ duration: 0.65, ease: EASE }}
             ref={sheetRef}
-            className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-t-[2rem] border border-white/50 bg-[#FAFAF8]/90 shadow-[0_50px_120px_rgba(10,10,10,0.45)] backdrop-blur-2xl sm:rounded-[2rem]"
+            className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto overscroll-contain [-webkit-overflow-scrolling:touch] rounded-t-[2rem] border border-white/50 bg-[#FAFAF8]/90 shadow-[0_50px_120px_rgba(10,10,10,0.45)] backdrop-blur-2xl sm:rounded-[2rem]"
           >
             <div className="relative aspect-[16/9] overflow-hidden sm:aspect-[21/9]">
               <img
