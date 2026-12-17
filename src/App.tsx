@@ -771,8 +771,8 @@ Total ROI: ${totalROI.toFixed(1)}%
                   {/* Lead Capture */}
                   <div className="bg-white p-16 mt-24">
                     <div className="max-w-xl mx-auto text-center">
-                      <h3 className="text-black font-display font-black text-4xl tracking-tighter uppercase mb-6">Want the best property deals in Dubai?</h3>
-                      <p className="text-black/50 text-sm font-light mb-12">Our AI-driven platform identifies high-yield opportunities before they hit the open market.</p>
+                      <h3 className="text-black font-display font-black text-4xl tracking-tighter uppercase mb-6">Request the file.</h3>
+                      <p className="text-black/50 text-sm font-light mb-12">We identify mispriced value before it reaches the open market. The evidence is in the file.</p>
                       
                       <form className="space-y-6" onSubmit={(e) => {
                         e.preventDefault();
@@ -962,7 +962,7 @@ const ZONES = [
     areas: ['The Fronds', 'The Crescent', 'Golden Mile', 'Atlantis', 'Palm Tower'],
     yield: '7.2%',
     pricePerSqft: '3,200 AED',
-    description: 'The world\'s most famous man-made island, offering ultra-luxury beachfront villas, branded residences, and direct private beach access on the Arabian Gulf.',
+    description: 'Iconic waterfront living. Ultra-luxury villas and branded residences on the Arabian Gulf. Scarcity is the thesis; the supply cannot be repeated.',
     image: 'https://images.unsplash.com/photo-1549944850-84e00be4203b?auto=format&fit=crop&q=80&w=1200',
     coords: { x: '24%', y: '50%' },
     link: 'https://www.bayut.com/mybayut/dubai-sales-market-report-h1-2023/'
@@ -3729,7 +3729,7 @@ Furnish: ${searchFurnishStatus}
             >
               <div className="w-6 sm:w-12 h-[2px] bg-porsche-red"></div>
               <p className="text-white text-[9px] sm:text-[11px] md:text-[12px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-technical font-bold opacity-75">
-                The New Standard of Luxury
+                ROCK DEALS — REAL ESTATE • DUBAI
               </p>
               <div className="w-6 sm:w-12 h-[2px] bg-porsche-red"></div>
             </motion.div>
@@ -3740,8 +3740,8 @@ Furnish: ${searchFurnishStatus}
               transition={{ delay: 0.2 }}
               className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-black text-white leading-[1.12] mb-3 sm:mb-6 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] uppercase text-center mx-auto text-balance"
             >
-              <span className="text-[0.8em] sm:text-[0.85em] md:text-[0.88em] font-extrabold tracking-[0.03em] sm:tracking-[0.05em] inline-block align-baseline">Best Property Deals in</span>{' '}
-              <span className="text-porsche-red glow-porsche tracking-normal sm:tracking-[0.02em] inline-block">Dubai.</span>
+              <span className="text-[0.8em] sm:text-[0.85em] md:text-[0.88em] font-extrabold tracking-[0.03em] sm:tracking-[0.05em] inline-block align-baseline">Access is the advantage.</span>{' '}
+              <span className="text-porsche-red glow-porsche tracking-normal sm:tracking-[0.02em] inline-block">We curate it daily.</span>
             </motion.h1>
 
             <motion.p
@@ -3750,7 +3750,7 @@ Furnish: ${searchFurnishStatus}
               transition={{ delay: 0.4 }}
               className="text-white/60 text-[9px] sm:text-xs font-light tracking-[0.2em] sm:tracking-[0.35em] uppercase max-w-sm sm:max-w-none mx-auto"
             >
-              Buy Property in Dubai with 1% Payment Plans and Zero Commission
+              Premium Dubai residences and off-plan allocations, selected on evidence. Payment plans from 1%. Zero commission on direct developer deals.
             </motion.p>
           </div>
 
@@ -3986,7 +3986,7 @@ Furnish: ${searchFurnishStatus}
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
                 <span className="text-white/70 font-technical text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">
-                  Today&apos;s Fresh Curation (8–10 Daily Rotated Units)
+                  Nine units. Selected this morning. Gone tomorrow.
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -4001,7 +4001,7 @@ Furnish: ${searchFurnishStatus}
                   className="px-2.5 sm:px-3 py-1 bg-white/10 hover:bg-porsche-red hover:text-white border border-white/15 rounded-full text-white/90 text-[10px] font-technical uppercase tracking-wider transition-all flex items-center gap-1 shadow-sm active:scale-95"
                 >
                   <Flame className="w-3 h-3 text-porsche-red" />
-                  <span>Fresh 9 Today</span>
+                  <span>View today&apos;s curation</span>
                 </button>
                 <button
                   type="button"
@@ -4103,12 +4103,12 @@ Furnish: ${searchFurnishStatus}
               <span className="text-porsche-red text-[10px] sm:text-[12px] tracking-[0.35em] uppercase font-black">Philosophy</span>
             </motion.div>
             <h2 className="text-3xl sm:text-5xl md:text-7xl font-display font-black text-dark leading-[0.95] mb-5 sm:mb-8 md:mb-12 tracking-tighter">
-              DUBAI<br />
-              <span className="text-porsche-red">REAL ESTATE</span><br />
-              DEALS.
+              THE MARKET<br />
+              <span className="text-porsche-red">REWARDS</span><br />
+              CLARITY.
             </h2>
             <p className="text-dark/60 text-sm sm:text-base md:text-xl leading-relaxed font-light max-w-xl mb-6 sm:mb-8 md:mb-12">
-              Rock Deals specializes in Dubai distress deals, off-plan properties, and high ROI investments. We provide a comprehensive Dubai property investment guide to help you find the cheapest property in Dubai with the best payment plans.
+              Rock Deals works where value is mispriced — distressed stock, early allocations, and off-plan releases before they reach the open market. Every unit is checked against DLD records, developer standing, and resale evidence. What we present, we can defend.
             </p>
             <motion.button
               whileHover={{ x: 10 }}
@@ -4121,7 +4121,7 @@ Furnish: ${searchFurnishStatus}
             {[
               { label: 'Legal Transparency', value: '100%' },
               { label: 'Expert Support', value: '24/7' },
-              { label: 'Smart Analytics', value: 'AI' },
+              { label: 'Developer Standing', value: 'Checked' },
               { label: 'Verified Listings', value: 'DLD' }
             ].map((stat, i) => (
               <div key={i} className="bg-white p-4 sm:p-8 md:p-12 hover:bg-gray-50 transition-colors group">
@@ -4147,20 +4147,20 @@ Furnish: ${searchFurnishStatus}
                 <span>
                   {showAllProperties
                     ? `Full Portfolio • All ${PROPERTIES.length} Verified Properties`
-                    : `Daily Fresh Curation • ${displayProperties.length} Handpicked Units • Rotates Every 24H`}
+                    : `Daily curation • ${displayProperties.length} units • Selected this morning`}
                 </span>
               </p>
             </div>
             <h2 className="text-4xl sm:text-6xl md:text-8xl lg:text-[10rem] font-display font-black text-dark tracking-tighter leading-[0.8]">
-              FEATURED<br />
-              <span className="text-porsche-red">LISTINGS.</span>
+              THE CURRENT<br />
+              <span className="text-porsche-red">FILE.</span>
             </h2>
           </div>
           <div className="flex flex-col items-start md:items-end gap-3">
             <p className="text-dark/50 text-xs sm:text-sm md:text-base max-w-md leading-relaxed font-light text-left md:text-right">
               {showAllProperties
                 ? `Browsing full inventory of ${PROPERTIES.length} verified UAE properties. Select up to 3 units to compare side-by-side.`
-                : `Showing today's ${displayProperties.length} curated luxury residences, rotated fresh every 24 hours to keep the interface fast and lightweight.`
+                : `Today's ${displayProperties.length}. Prices and availability confirmed with the developer or owner before publication. Terms are stated as they are. Nothing is dressed up.`
               }
             </p>
             <div className="flex items-center gap-2 flex-wrap">
@@ -4296,7 +4296,7 @@ Furnish: ${searchFurnishStatus}
               <ArrowRight className="w-4 h-4 text-porsche-red group-hover:text-white transition-colors group-hover:translate-x-1" />
             </button>
             <p className="text-dark/40 text-[11px] font-technical uppercase tracking-widest">
-              Daily Curation rotates automatically every 24 hours to keep options fresh
+              The list rotates every 24 hours. When a unit leaves the list, it has been taken or withdrawn.
             </p>
           </div>
         )}
@@ -4311,7 +4311,7 @@ Furnish: ${searchFurnishStatus}
               }}
               className="px-6 py-3 bg-gray-100 hover:bg-gray-200 text-dark text-xs font-technical font-bold tracking-[0.2em] uppercase rounded-xl transition-all active:scale-95"
             >
-              Collapse to Today&apos;s Top 9 Daily Fresh Deals
+              Collapse to today&apos;s nine
             </button>
           </div>
         )}
@@ -4321,13 +4321,13 @@ Furnish: ${searchFurnishStatus}
       <section id="features" className="px-4 sm:px-8 lg:px-24 py-10 sm:py-16 md:py-20 bg-gray-50/50">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-12 md:mb-16 gap-4 sm:gap-8 md:gap-12">
           <div className="max-w-2xl">
-            <p className="text-porsche-red text-[10px] sm:text-[12px] tracking-[0.4em] sm:tracking-[0.5em] uppercase font-black mb-3 sm:mb-5">Innovation</p>
+            <p className="text-porsche-red text-[10px] sm:text-[12px] tracking-[0.4em] sm:tracking-[0.5em] uppercase font-black mb-3 sm:mb-5">New Launches</p>
             <h2 className="text-3xl sm:text-6xl md:text-8xl font-display font-black text-dark tracking-tighter leading-[0.9]">
-              THE<br />SMART HUB.
+              NEW LAUNCHES,<br />READ PROPERLY.
             </h2>
           </div>
           <p className="text-dark/40 text-xs sm:text-sm md:text-base max-w-md font-light leading-relaxed">
-            Experience the Dubai property market through the lens of high-performance technology. Find the best off-plan projects in Dubai and new launch projects with high ROI.
+            41 current releases from Dubai and Abu Dhabi master developers — Nakheel, Binghatti, DAMAC and others — each reduced to what matters: location, payment plan, handover, and the case for and against. Launch prices are a claim. We check them against the record.
           </p>
         </div>
 
@@ -4346,19 +4346,19 @@ Furnish: ${searchFurnishStatus}
                   LIVE REGISTRY
                 </span>
                 <span className="text-[10px] sm:text-[11px] font-technical uppercase tracking-widest text-white/50">
-                  41 Newly Unveiled Developments
+                  41 current releases
                 </span>
               </div>
               <h3 className="text-base sm:text-xl md:text-2xl font-display font-black uppercase tracking-tight text-white group-hover:text-porsche-red transition-colors">
                 Dubai & Abu Dhabi Master Developer New Launches
               </h3>
               <p className="text-[11px] sm:text-xs text-white/60 font-light mt-0.5">
-                Direct access to Nakheel Palm Springs, Binghatti Starfall, DAMAC Chelsea, and 38+ brand-new pre-construction releases.
+                Nakheel, Binghatti, DAMAC and others. Location, payment plan, handover — and the case for and against.
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2 text-porsche-red text-[11px] sm:text-xs font-black tracking-widest uppercase shrink-0 group-hover:translate-x-1 transition-transform">
-            <span>Explore 41 Launches</span>
+            <span>Explore the registry</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </div>
         </div>
@@ -4405,7 +4405,7 @@ Furnish: ${searchFurnishStatus}
               viewport={{ once: true }}
               className="inline-block border border-dark/10 px-4 sm:px-8 md:px-10 py-2 sm:py-3 md:py-4 mb-4 sm:mb-8 md:mb-12"
             >
-              <span className="text-dark text-[10px] sm:text-[12px] md:text-[13px] tracking-[0.4em] sm:tracking-[0.6em] md:tracking-[0.8em] uppercase font-black">Technical_Process_Flow</span>
+              <span className="text-dark text-[10px] sm:text-[12px] md:text-[13px] tracking-[0.4em] sm:tracking-[0.6em] md:tracking-[0.8em] uppercase font-black">A Disciplined Process</span>
             </motion.div>
             <h2 className="text-4xl sm:text-6xl md:text-[8rem] lg:text-[11rem] font-display font-black text-dark tracking-tighter leading-none">
               THE<br />
@@ -4436,32 +4436,32 @@ Furnish: ${searchFurnishStatus}
               <div className="snap-center">
                 <JourneyStep 
                   number="01" 
-                  title="Browse & Shortlist" 
-                  description="Search our verified listings and save your favourites to a personal collection using our smart filtering engine." 
+                  title="Selection" 
+                  description="We shortlist against your mandate: budget, horizon, risk." 
                   index={0}
                 />
               </div>
               <div className="snap-center">
                 <JourneyStep 
                   number="02" 
-                  title="Consult Our Experts" 
-                  description="Speak to a dedicated consultant who knows your target market inside out, providing data-backed investment advice." 
+                  title="Verification" 
+                  description="Title, developer, payment terms, resale evidence." 
                   index={1}
                 />
               </div>
               <div className="snap-center">
                 <JourneyStep 
                   number="03" 
-                  title="Virtual or In-Person Tour" 
-                  description="Experience the property before committing — remotely via 4K virtual tours or in person with private transport." 
+                  title="Allocation" 
+                  description="Direct developer access. Zero commission where the developer pays us." 
                   index={2}
                 />
               </div>
               <div className="snap-center">
                 <JourneyStep 
                   number="04" 
-                  title="Secure the Deal" 
-                  description="We handle all legal, financial, and DLD registration steps end to end, ensuring a seamless ownership transfer." 
+                  title="Completion" 
+                  description="SPA, DLD registration, handover. We stay until the keys change hands." 
                   index={3}
                 />
               </div>
@@ -4478,7 +4478,7 @@ Furnish: ${searchFurnishStatus}
               <div className="w-7 h-7 sm:w-8 sm:h-8 bg-porsche-red rotate-45 mb-4 sm:mb-8 shadow-[0_0_30px_rgba(213,0,28,0.4)] flex items-center justify-center">
                 <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-white rotate-45"></div>
               </div>
-              <span className="text-dark font-display font-black text-[10px] sm:text-[11px] tracking-[0.4em] sm:tracking-[0.6em] uppercase">Destination Reached</span>
+              <span className="text-dark font-display font-black text-[10px] sm:text-[11px] tracking-[0.4em] sm:tracking-[0.6em] uppercase">Find • Invest • Grow</span>
             </motion.div>
           </div>
         </div>
@@ -4495,7 +4495,7 @@ Furnish: ${searchFurnishStatus}
             </h2>
           </div>
           <p className="text-white/50 text-xs sm:text-sm md:text-base max-w-md leading-relaxed font-light">
-            Navigate the most prestigious investment zones in the UAE. Our interactive map provides real-time yield data and district insights.
+            Location is a position. Take it deliberately. District intelligence across the UAE's investment zones — yields, supply, and who the buyer is at exit.
           </p>
         </div>
         
@@ -4512,10 +4512,10 @@ Furnish: ${searchFurnishStatus}
                 <span className="text-dark/40 font-display font-light text-3xl md:text-4xl tracking-tighter">DEALS</span>
               </div>
               <p className="text-porsche-red text-[11px] md:text-[12px] tracking-[0.4em] md:tracking-[0.5em] uppercase font-black mb-8 md:mb-12">
-                A DEAL FOR EVERYONE
+                FIND • INVEST • GROW
               </p>
               <p className="text-dark/50 text-sm md:text-base leading-relaxed mb-8 max-w-xs font-light">
-                Redefining luxury real estate in the UAE. Find Dubai real estate deals, luxury properties in Dubai, and apartments for sale in Dubai with zero commission.
+                A deal for everyone is a deal for no one. We find yours. Rock Deals. Premium Dubai real estate, selected on evidence.
               </p>
               <div className="mb-8 md:mb-12 space-y-4">
                 <a href="tel:+971529178630" className="flex items-center gap-4 group min-h-[44px]">
