@@ -3161,7 +3161,7 @@ Furnish: ${searchFurnishStatus}
             >
               <div className="w-6 sm:w-12 h-[2px] bg-porsche-red"></div>
               <p className="text-white text-[9px] sm:text-[11px] md:text-[12px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-technical font-bold opacity-75">
-                ROCK DEALS — REAL ESTATE • DUBAI
+                ROCK DEALS — REAL ASSETS OF DUBAI
               </p>
               <div className="w-6 sm:w-12 h-[2px] bg-porsche-red"></div>
             </motion.div>
@@ -3183,6 +3183,15 @@ Furnish: ${searchFurnishStatus}
               className="text-white/90 text-[10px] sm:text-xs font-normal tracking-[0.2em] sm:tracking-[0.35em] uppercase max-w-sm sm:max-w-none mx-auto"
             >
               Premium Dubai residences and off-plan allocations, selected on evidence. Payment plans from 1%. Zero commission on direct developer deals.
+            </motion.p>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55 }}
+              className="mt-4 sm:mt-5 text-white/70 text-[9px] sm:text-[10px] font-technical font-bold tracking-[0.45em] uppercase"
+            >
+              Find. <span className="text-porsche-red">Invest.</span> Grow.
             </motion.p>
           </div>
 
