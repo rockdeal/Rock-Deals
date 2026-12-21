@@ -2978,60 +2978,10 @@ Furnish: ${searchFurnishStatus}
               </div>
             </a>
 
-            <div className="hidden lg:flex items-center justify-end flex-1">
-              <div className={`flex items-center transition-all duration-500 ${isScrolled ? 'gap-6 xl:gap-10' : 'gap-8 xl:gap-12'}`}>
-                {[
-                  { name: 'Properties', href: '#selection' },
-                  { 
-                    name: 'NEW LAUNCHES', 
-                    onClick: () => setView('new-launches'),
-                    badge: '41 LIVE',
-                    isNewLaunch: true
-                  },
-                  { 
-                    name: 'OFF PLAN', 
-                    onClick: () => { setOffPlanInitialSearch(''); setView('off-plan'); },
-                    badge: '36 PROJECTS',
-                    isOffPlan: true
-                  },
-                  { name: 'Daily News', onClick: () => setView('blog') },
-                  { name: 'Area Guide', onClick: () => setView('area-guide') },
-                  { name: 'Developers', onClick: () => setView('developers') },
-                  { name: 'ROI Calculator', onClick: () => setView('roi-calculator') },
-                  { name: 'Payment Plans', onClick: () => setView('calculator') },
-                  { name: 'Enquire Now', onClick: () => setIsEnquiryModalOpen(true) },
-                  { name: 'Contact', href: '#contact' }
-                ].map((item) => (
-                  <a 
-                    key={item.name}
-                    href={item.href}
-                    target={item.href?.startsWith('http') ? '_blank' : undefined}
-                    rel={item.href?.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    onClick={(e) => {
-                      if (item.onClick) {
-                        e.preventDefault();
-                        item.onClick();
-                      }
-                    }}
-                    className={`inline-flex items-center gap-1.5 tracking-[0.25em] uppercase font-black transition-all duration-300 cursor-pointer whitespace-nowrap border-b-2 py-2 ${
-                      isScrolled ? 'text-dark text-[11px] border-transparent hover:text-porsche-red' : 'text-white text-[12px] border-transparent hover:text-porsche-red'
-                    }`}
-                  >
-                    <span>{item.name}</span>
-                    {item.badge && (
-                      <span className="px-1.5 py-0.5 text-[7px] font-technical font-black bg-porsche-red text-white rounded-full tracking-wider animate-pulse">
-                        {item.badge}
-                      </span>
-                    )}
-                  </a>
-                ))}
-              </div>
-            </div>
-
             <button
               ref={menuButtonRef}
               type="button"
-              className={`lg:hidden w-12 h-12 flex items-center justify-center cursor-pointer transition-colors ${isScrolled ? 'text-dark' : 'text-white'}`}
+              className={`ml-auto w-12 h-12 flex items-center justify-center cursor-pointer transition-colors ${isScrolled ? 'text-dark' : 'text-white'}`}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isMobileMenuOpen}
@@ -3076,6 +3026,7 @@ Furnish: ${searchFurnishStatus}
                   { name: 'NEW LAUNCHES (41 LIVE)', onClick: () => setView('new-launches'), highlight: true },
                   { name: 'OFF PLAN PROJECTS', onClick: () => { setOffPlanInitialSearch(''); setView('off-plan'); }, highlight: false },
                   { name: 'Daily News', onClick: () => setView('blog') },
+                  { name: 'Area Guide', onClick: () => setView('area-guide') },
                   { name: 'Developers', onClick: () => setView('developers') },
                   { name: 'ROI Calculator', onClick: () => setView('roi-calculator') },
                   { name: 'Payment Plans', onClick: () => setView('calculator') },
