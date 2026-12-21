@@ -3161,7 +3161,7 @@ Furnish: ${searchFurnishStatus}
             >
               <div className="w-6 sm:w-12 h-[2px] bg-porsche-red"></div>
               <p className="text-white text-[9px] sm:text-[11px] md:text-[12px] tracking-[0.25em] sm:tracking-[0.3em] uppercase font-technical font-bold opacity-75">
-                ROCK DEALS — REAL ASSETS OF DUBAI
+                ROCK DEALS
               </p>
               <div className="w-6 sm:w-12 h-[2px] bg-porsche-red"></div>
             </motion.div>
@@ -3172,7 +3172,7 @@ Furnish: ${searchFurnishStatus}
               transition={{ delay: 0.2 }}
               className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-black text-white leading-[1.12] mb-3 sm:mb-6 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] uppercase text-center mx-auto text-balance"
             >
-              <span className="text-[0.8em] sm:text-[0.85em] md:text-[0.88em] font-extrabold tracking-[0.03em] sm:tracking-[0.05em] inline-block align-baseline">Access is the advantage.</span>{' '}
+              <span className="text-[0.8em] sm:text-[0.85em] md:text-[0.88em] font-extrabold tracking-[0.03em] sm:tracking-[0.05em] inline-block align-baseline">Real Assets of Dubai.</span>{' '}
               <span className="text-porsche-red glow-porsche tracking-normal sm:tracking-[0.02em] inline-block">We curate it daily.</span>
             </motion.h1>
 
